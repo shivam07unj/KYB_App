@@ -1,0 +1,257 @@
+# ATANS — Adaptive Terrain-Aided Navigation System
+### A buildable hackathon design doc
+
+---
+
+## 1. One-line pitch
+
+> "We propose an enhanced TERCOM-based Terrain Aided Navigation framework that improves localization robustness through trajectory-aware confidence scoring and terrain-aware mission planning."
+
+Keep this exact sentence for your pitch deck. It's accurate, defensible, and doesn't overclaim.
+
+---
+
+## 2. Problem, restated tightly
+
+- INS drifts over time with no correction.
+- Classical TERCOM corrects drift by matching an observed elevation profile against a stored DEM — but it **always trusts the single best match**, even when that match is only "least bad," not actually good.
+- Flat, repetitive, or low-texture terrain produces **ambiguous matches** — multiple candidate positions score almost identically. Blindly resetting the INS to a wrong match is *worse* than not correcting at all, because it silently injects a large, confident-looking error.
+
+**Our fix:** don't treat each TERCOM cycle in isolation. Keep the top few candidates, score them using more than raw terrain similarity, and use a rolling memory of past confident fixes to reject physically impossible jumps and estimate the INS's own drift rate.
+
+---
+
+## 3. System architecture (refined)
+
+```
+                     ┌─────────────────────┐
+                     │   DEM Terrain Store   │  (synthetic Perlin noise,
+                     │                       │   or real SRTM tile)
+                     └──────────┬────────────┘
+                                │
+                     ┌──────────▼────────────┐
+                     │  Sensor Simulator      │
+                     │  - true trajectory     │
+                     │  - INS (drift+noise)   │
+                     │  - baro + radio alt    │
+                     │    (+ noise)           │
+                     └──────────┬────────────┘
+                                │  measured elevation profile (N samples)
+                     ┌──────────▼────────────┐
+                     │  TERCOM Matching Core  │
+                     │  MAD search over       │
+                     │  INS-uncertainty window│
+                     └──────────┬────────────┘
+                                │  top-K candidate positions + raw scores
+                     ┌──────────▼────────────┐
+                     │  Trajectory Confidence │  ◄── YOUR CORE CONTRIBUTION
+                     │  Engine (TCE)          │
+                     │  - terrain similarity  │
+                     │  - INS-distance        │
+                     │  - heading consistency │
+                     │  - speed consistency   │
+                     │  - historical continuity│
+                     └──────────┬────────────┘
+                                │  final position + confidence score
+                     ┌──────────▼────────────┐
+                     │  Fusion / Gate Logic   │
+                     │  HIGH  → full INS reset│
+                     │  MED   → partial reset │
+                     │  LOW   → hold, use     │
+                     │          drift-rate    │
+                     │          propagation   │
+                     └──────────┬────────────┘
+                                │
+                     ┌──────────▼────────────┐
+                     │  History Buffer        │  (feeds back into TCE
+                     │  (position, confidence,│   and drift-rate estimate)
+                     │   time, accepted?)     │
+                     └────────────────────────┘
+
+     (separate, offline, pre-flight)
+                     ┌────────────────────────┐
+                     │  Mission Planner        │
+                     │  Terrain Richness Score │
+                     │  per grid cell → route  │
+                     │  scoring / selection    │
+                     └────────────────────────┘
+```
+
+This matches your diagram, just made explicit about **which parts run in real time during flight** (top block) vs. **which run once, pre-flight** (bottom block, Objective 2). Judges will ask this — have the answer ready.
+
+---
+
+## 4. The core algorithm, in buildable detail
+
+### 4.1 TERCOM core (baseline, must work first)
+
+For each matching cycle:
+
+1. Collect **N** consecutive elevation estimates: `elevation[i] = baro[i] - radio_alt[i]`
+2. Define a search window around the current INS-predicted position, sized to the INS's accumulated uncertainty (e.g. 3σ of drift).
+3. For every candidate offset `(dx, dy)` in that window, extract the DEM's elevation profile along the same path shape, and compute:
+
+```
+MAD(dx, dy) = (1/N) * Σ |elevation_measured[i] - elevation_DEM[i + dx, i + dy]|
+```
+
+4. Instead of keeping only `argmin(MAD)`, keep the **top-K** (K = 3–5) lowest-MAD candidates. This is the one-line change that opens the door to everything else.
+
+### 4.2 Trajectory Confidence Engine (TCE) — the actual innovation
+
+For each of the K candidates, compute a **normalized sub-score** (0–1, higher = better) for each factor, then combine:
+
+| Factor | What it captures | Simple computation |
+|---|---|---|
+| **Terrain similarity** | Is this candidate's MAD good in absolute terms? | `1 - (MAD_candidate / MAD_worst_in_window)` |
+| **INS-distance** | Is the candidate near where INS thinks we are? | `1 - (distance_from_INS / search_window_radius)` |
+| **Heading consistency** | Does the implied motion (from last accepted position to this candidate) match the INS-reported heading? | `cos(angle_difference)`, clipped to [0,1] |
+| **Speed consistency** | Is the implied speed (distance / elapsed time) physically plausible for this vehicle? | `1` if within expected speed band, decays outside it |
+| **Historical continuity** | How well does this candidate fit the recent trajectory trend (extrapolated from last 2–3 accepted fixes)? | `1 - (deviation_from_extrapolated_position / tolerance)` |
+
+Weighted sum (your original weights are a fine starting point — tune empirically):
+
+```python
+confidence = (0.35 * terrain_similarity
+            + 0.25 * ins_distance_score
+            + 0.15 * heading_score
+            + 0.15 * speed_score
+            + 0.10 * historical_continuity_score)
+```
+
+Do this for **each of the K candidates**, pick the highest-confidence one as the current best estimate. This is a meaningfully different result from plain TERCOM whenever the *lowest-MAD* candidate isn't the *highest-confidence* one — that's your demo moment.
+
+### 4.3 Fusion / gating logic (builds on the confidence-gating idea you had earlier)
+
+```
+if confidence >= HIGH_THRESHOLD (e.g. 0.75):
+    → full INS reset to this position
+    → push to history buffer as "trusted"
+
+elif confidence >= MED_THRESHOLD (e.g. 0.5):
+    → partial reset: new_ins_pos = ins_pos + confidence * (candidate_pos - ins_pos)
+    → push to history buffer as "trusted", lower weight
+
+else:
+    → reject fix, do NOT touch INS directly
+    → estimate INS drift rate via linear regression over last k trusted
+      history points: drift_rate = Δ(INS_pos - accepted_pos) / Δt
+    → apply drift_rate correction to current INS estimate
+    → push to history buffer as "estimated" (not trusted)
+```
+
+### 4.4 History buffer — what to actually store
+
+```python
+TrackPoint = {
+    "t": float,
+    "ins_pos": (x, y),
+    "chosen_candidate_pos": (x, y),
+    "confidence": float,
+    "accepted": bool,       # True if HIGH or MED gate fired
+    "all_candidates": [...] # optional, useful for post-run analysis/plots
+}
+```
+
+This buffer feeds two things: the historical-continuity score in 4.2, and the drift-rate regression in 4.3. It also **is** one of your report deliverables directly — a full log per simulation run.
+
+### 4.5 Mission Planner (Objective 2 — keep this simpler than the real-time engine)
+
+This runs once, offline, over the DEM:
+
+1. Slide a window (matching your expected profile length N) across the whole DEM.
+2. Compute a **richness score** per cell — simplest defensible metric: local elevation variance/std-dev within the window. (Optional upgrade: also penalize windows whose profile shape closely resembles many other locations — i.e. actual ambiguity, not just "bumpy," using something like normalized cross-correlation against a sample of other windows. Do this only if time allows — variance alone is a fine MVP.)
+3. Produce a richness heatmap over the DEM.
+4. Given a start and end point, run a simple path search (A* is enough) where edge cost = `α * distance + β * (1 - richness)`, so the planner trades off distance against staying over TAN-friendly terrain.
+
+This does not need to be sophisticated to satisfy Objective 2 — a heatmap + one alternate route comparison ("shortest path" vs. "TAN-optimized path," with a plot of confidence-over-time for both) is a complete, convincing deliverable.
+
+---
+
+## 5. Tech stack — simplified and hackathon-realistic
+
+| Layer | Recommendation | Why |
+|---|---|---|
+| **Language** | Python 3 | Fast to write, huge ecosystem, your team already knows it |
+| **Terrain** | Synthetic terrain via `noise` (Perlin) or a simple diamond-square algorithm, primary | No install pain, fully controllable roughness for your 4 test terrains (mountain/hills/forest/desert-flat) |
+| **Terrain (stretch)** | Real SRTM tile via `rasterio`, only if time allows | Adds legitimacy but is not required to prove the algorithm |
+| **Core math** | `NumPy` + `SciPy` | Vectorized MAD search, linear regression for drift rate, all easily done here |
+| **Path search (planner)** | Plain Python A* (or `networkx` if you want it built-in) | No need for anything heavier |
+| **Visualization / demo** | `Plotly` (for 3D terrain surface + trajectory overlay) inside a `Streamlit` app | One `pip install`, a single `.py` file gets you sliders, live plots, and a shareable local web app — far faster than building a React frontend under time pressure |
+| **Version control** | Git + GitHub | Standard |
+
+**Explicitly cut from your original list:** GDAL as a hard dependency, React, Three.js, CesiumJS. None of these add to the core innovation, and all three carry real risk of eating a day of your limited time on setup/integration instead of on the algorithm. If your team has someone who's already fluent in React and wants a flashier demo *after* the core simulation works, it's a fine stretch goal — just don't let it block the MVP.
+
+---
+
+## 6. Suggested build order (assuming ~2 day hackathon)
+
+**Phase 1 — Get baseline TERCOM working (do this first, no shortcuts)**
+1. Synthetic DEM generator (Perlin noise, tunable roughness parameter)
+2. True trajectory generator (simple waypoint path)
+3. Sensor simulator: INS with drift+noise, baro+radio-alt with noise
+4. Brute-force MAD search over a window → single best-match position
+5. Plot: true path vs. INS-only path vs. TERCOM-corrected path, position error over time
+
+**Checkpoint:** if you had to stop here, you still have a working, demoable TERCOM implementation. Don't skip to Phase 2 until this plot looks right.
+
+**Phase 2 — Add the actual innovation (this is what makes it a hackathon-winning idea, not a repo clone)**
+6. Change search to keep top-K candidates instead of just the best
+7. Implement the 5-factor confidence scoring (Section 4.2)
+8. Implement history buffer + gating logic (Section 4.3)
+9. Re-run the same 4 terrain types, this time comparing **plain-TERCOM error** vs. **TCE-corrected error** — this comparison plot is your single most important demo asset
+
+**Phase 3 — Mission planner (Objective 2)**
+10. Richness heatmap over the DEM
+11. Simple A* route comparison: shortest path vs. TAN-optimized path
+12. Plot confidence-over-time for both routes
+
+**Phase 4 — Polish (only if time remains)**
+13. Streamlit dashboard wrapping all of the above with sliders (terrain roughness, sensor noise level, confidence thresholds) for a live interactive demo
+14. Stretch: swap in a real SRTM tile for one "real-world validation" run
+
+---
+
+## 7. Test scenarios (for your validation report)
+
+| Terrain type | Generation | Expected plain-TERCOM behavior | Expected TCE behavior |
+|---|---|---|---|
+| Mountains | High Perlin roughness | Sharp, unambiguous fixes | Same — TCE adds little here, good baseline check |
+| Hills | Medium roughness | Occasional ambiguous candidates | Noticeably fewer bad resets |
+| Forest/mixed | Medium-low roughness, some noise | Some false-fixes | Clear improvement, good headline number |
+| Desert/flat | Very low roughness | Frequent false-fixes / high error | System should mostly **withhold** fixes and lean on drift-rate propagation — error stays bounded instead of spiking |
+
+Report metrics to compute for each: RMS position error, fix acceptance rate, false-fix rate (candidate accepted but actually wrong), max error excursion.
+
+---
+
+## 8. What maps to your two deliverables
+
+| Deliverable | Where it comes from |
+|---|---|
+| Design, model, and source code of the TAN algorithm | Sections 4.1–4.4 + Phase 1–2 code |
+| Analysis reports and test results across terrain types | Section 7 table, run as an actual experiment, plotted and written up |
+| (Objective 2, implied deliverable) Mission planning output | Section 4.5 + Phase 3 — richness heatmap + route comparison |
+
+---
+
+## 9. Comparison table for your slides
+
+| Classical TERCOM | ATANS |
+|---|---|
+| Single best match only | Top-K candidates evaluated |
+| No memory between cycles | Rolling history buffer informs current decision |
+| Terrain similarity is the only signal | 5-factor weighted confidence score |
+| Fixed search window | Window sized to current INS uncertainty |
+| Always trusts the fix | Confidence-gated: full / partial / hold-and-propagate |
+| No mission-level terrain awareness | Pre-flight terrain richness map drives route choice |
+
+---
+
+## 10. Pitch framing (keep this)
+
+Use your own line, unchanged — it's the right level of claim:
+
+> "We propose an enhanced TERCOM-based Terrain Aided Navigation framework that improves localization robustness through trajectory-aware confidence scoring and terrain-aware mission planning."
+
+Frame the demo narrative as: *classical TERCOM fails silently on ambiguous terrain — here's the error spike; our system detects that ambiguity and either resolves it correctly or safely declines to correct, here's the bounded error.* That contrast is the whole pitch in one plot.
