@@ -11,6 +11,7 @@ import 'screens/main_shell.dart';
 import 'screens/product/product_result_screen.dart';
 import 'screens/search/search_screen.dart';
 import 'screens/scan/ocr_scanner_screen.dart';
+import 'screens/maintenance/maintenance_screen.dart';
 import 'models/product_model.dart';
 import 'data/db_loader.dart';
 
@@ -74,8 +75,18 @@ class KYBApp extends StatelessWidget {
             return _buildRoute(const SearchScreen(), settings);
           case '/ocr':
             return _buildRoute(const OcrScannerScreen(), settings);
+          case '/maintenance':
+            final args = settings.arguments as Map<String, String>?;
+            return _buildRoute(
+              MaintenanceScreen(
+                title: args?['title'] ?? 'Coming Soon',
+                subtitle: args?['subtitle'] ??
+                    'We are polishing something tasty. An upcoming version of KnowYourBite is on the way.',
+              ),
+              settings,
+            );
           default:
-            return _buildRoute(const SplashScreen(), settings);
+            return _buildRoute(const MaintenanceScreen(), settings);
         }
       },
     );
