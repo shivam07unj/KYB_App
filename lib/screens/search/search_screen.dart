@@ -152,7 +152,9 @@ class _SearchScreenState extends State<SearchScreen> {
                       ),
                       Expanded(
                         child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+                          height: 54,
+                          clipBehavior: Clip.antiAlias,
+                          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
                           decoration: BoxDecoration(
                             color: AppColors.card,
                             borderRadius: BorderRadius.circular(AppRadius.lg),
@@ -176,9 +178,22 @@ class _SearchScreenState extends State<SearchScreen> {
                             onSubmitted: _performSearch,
                             style: const TextStyle(color: AppColors.textPrimary, fontSize: 16),
                             decoration: InputDecoration(
+                              isDense: true,
+                              contentPadding: const EdgeInsets.symmetric(vertical: 14),
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(AppRadius.lg),
+                                borderSide: BorderSide.none,
+                              ),
+                              enabledBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(AppRadius.lg),
+                                borderSide: BorderSide.none,
+                              ),
+                              focusedBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(AppRadius.lg),
+                                borderSide: BorderSide.none,
+                              ),
                               hintText: 'Search products...',
                               hintStyle: const TextStyle(color: AppColors.textHint, fontSize: 15),
-                              border: InputBorder.none,
                               prefixIcon: const Icon(Icons.search_rounded, color: AppColors.textHint, size: 20),
                               prefixIconConstraints: const BoxConstraints(minWidth: 40),
                               suffixIcon: _searchController.text.isNotEmpty

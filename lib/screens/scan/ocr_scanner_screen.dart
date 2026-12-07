@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:typed_data';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -12,6 +13,7 @@ import '../../theme/app_theme.dart';
 import '../../widgets/scan/scanner_overlay_widget.dart';
 import '../../widgets/kyb_loading_widget.dart';
 import '../../services/api_service.dart';
+import '../../services/ocr_recognizer.dart';
 
 class OcrScannerScreen extends StatefulWidget {
   final OcrFallbackContext? fallbackContext;
@@ -58,7 +60,12 @@ class _OcrScannerScreenState extends State<OcrScannerScreen>
       _nameController.text = initialName;
     }
 
-    if (_isWebFallback) {
+    if (kIsWeb) {
+      // Web label OCR is photo based: launch the browser camera/file capture
+      // control instead of keeping a live scanner preview open.
+      _isCheckingPermission = false;
+      _useManualTextFallback = true;
+    } else if (widget.forceWebFallback == true) {
       _isCheckingPermission = false;
       _useManualTextFallback = true;
     } else {
@@ -91,7 +98,6 @@ class _OcrScannerScreenState extends State<OcrScannerScreen>
   }
 
   Future<void> _initCamera() async {
-    if (_isWebFallback) return;
     try {
       final cameras = await availableCameras();
       if (cameras.isEmpty) return;
@@ -108,9 +114,17 @@ class _OcrScannerScreenState extends State<OcrScannerScreen>
       );
 
       await _cameraController!.initialize();
-      if (mounted) setState(() {});
+      if (mounted) setState(() {
+        _isCheckingPermission = false;
+        _cameraStatus = PermissionStatus.granted;
+        _useManualTextFallback = false;
+      });
     } catch (e) {
       debugPrint('Camera block error: $e');
+      if (mounted) setState(() {
+        _isCheckingPermission = false;
+        _useManualTextFallback = true;
+      });
     }
   }
 
@@ -133,7 +147,7 @@ class _OcrScannerScreenState extends State<OcrScannerScreen>
 
   @override
   void dispose() {
-    if (!_isWebFallback) {
+    if (kIsWeb || widget.forceWebFallback != true) {
       WidgetsBinding.instance.removeObserver(this);
     }
     _cameraController?.dispose();
@@ -151,6 +165,10 @@ class _OcrScannerScreenState extends State<OcrScannerScreen>
     try {
       HapticFeedback.mediumImpact();
       final XFile image = await _cameraController!.takePicture();
+      if (kIsWeb) {
+        await _processWebImage(image);
+        return;
+      }
       _cropImage(File(image.path));
     } catch (e) {
       _showError('Failed to capture image');
@@ -162,10 +180,51 @@ class _OcrScannerScreenState extends State<OcrScannerScreen>
       final XFile? image =
           await _imagePicker.pickImage(source: ImageSource.gallery);
       if (image != null) {
+        if (kIsWeb || widget.forceWebFallback == true) {
+          await _processWebImage(image);
+          return;
+        }
         _cropImage(File(image.path));
       }
     } catch (e) {
       _showError('Failed to pick from gallery');
+    }
+  }
+
+  Future<void> _captureWebImage() async {
+    try {
+      final bytes = await captureLabelPhoto();
+      await _processWebBytes(bytes);
+    } catch (_) {
+      _showError(
+          'Could not open the browser camera. Try choosing a photo or typing the label.');
+    }
+  }
+
+  Future<void> _processWebImage(XFile image) async {
+    await _processWebBytes(await image.readAsBytes());
+  }
+
+  Future<void> _processWebBytes(Uint8List bytes) async {
+    setState(() => _isProcessingImage = true);
+    try {
+      final text = await recognizeLabel(bytes);
+      if (!mounted) return;
+      setState(() {
+        _textEditingController.text =
+            text.replaceAll(RegExp(r'\s+'), ' ').trim();
+        _extractedText = _textEditingController.text;
+        _isProcessingImage = false;
+      });
+      if (_textEditingController.text.isEmpty)
+        _showError(
+            'No text was detected. Retake the photo in better light or type the ingredients.');
+    } catch (_) {
+      if (mounted) {
+        setState(() => _isProcessingImage = false);
+        _showError(
+            'Browser OCR failed. Try a clearer photo or type the ingredients.');
+      }
     }
   }
 
@@ -253,8 +312,8 @@ class _OcrScannerScreenState extends State<OcrScannerScreen>
         content: Text(message, style: const TextStyle(color: Colors.white)),
         backgroundColor: AppColors.error,
         duration: const Duration(seconds: 4),
-        action:
-            SnackBarAction(label: 'OK', textColor: Colors.white, onPressed: () {}),
+        action: SnackBarAction(
+            label: 'OK', textColor: Colors.white, onPressed: () {}),
       ),
     );
   }
@@ -272,7 +331,8 @@ class _OcrScannerScreenState extends State<OcrScannerScreen>
     setState(() {
       _capturedImage = null;
       _extractedText = null;
-      if (_cameraController == null || !_cameraController!.value.isInitialized) {
+      if (_cameraController == null ||
+          !_cameraController!.value.isInitialized) {
         _initCamera();
       }
     });
@@ -314,7 +374,8 @@ class _OcrScannerScreenState extends State<OcrScannerScreen>
         scanSource: 'label photo',
       );
       if (!mounted) return;
-      Navigator.of(context).pushReplacementNamed('/product', arguments: product);
+      Navigator.of(context)
+          .pushReplacementNamed('/product', arguments: product);
     } catch (e) {
       if (!mounted) return;
       _showError('Analysis failed: $e');
@@ -326,6 +387,18 @@ class _OcrScannerScreenState extends State<OcrScannerScreen>
 
   @override
   Widget build(BuildContext context) {
+    if (kIsWeb && _isCheckingPermission) {
+      return const Scaffold(
+        backgroundColor: Colors.black,
+        body: Center(child: CircularProgressIndicator(color: AppColors.primary)),
+      );
+    }
+    if (kIsWeb && !_useManualTextFallback && !_isCheckingPermission) {
+      if (_cameraController?.value.isInitialized == true) {
+        return _buildCameraView();
+      }
+      return _buildTextFallbackView();
+    }
     if (_isWebFallback || _useManualTextFallback) {
       return _buildTextFallbackView();
     }
@@ -333,7 +406,8 @@ class _OcrScannerScreenState extends State<OcrScannerScreen>
     if (_isCheckingPermission) {
       return const Scaffold(
         backgroundColor: Colors.black,
-        body: Center(child: CircularProgressIndicator(color: AppColors.primary)),
+        body:
+            Center(child: CircularProgressIndicator(color: AppColors.primary)),
       );
     }
 
@@ -366,8 +440,7 @@ class _OcrScannerScreenState extends State<OcrScannerScreen>
                       fontWeight: FontWeight.w800,
                       color: AppColors.textPrimary)),
               const SizedBox(height: AppSpacing.md),
-              const Text(
-                  'KYB needs camera access to read ingredient labels.',
+              const Text('KYB needs camera access to read ingredient labels.',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                       fontSize: 16,
@@ -505,6 +578,26 @@ class _OcrScannerScreenState extends State<OcrScannerScreen>
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   _buildOffMergeBanner(),
+                  if (_isWebFallback) ...[
+                    SizedBox(
+                      width: double.infinity,
+                      child: ElevatedButton.icon(
+                        onPressed: _isProcessingImage ? null : _captureWebImage,
+                        icon: const Icon(Icons.camera_alt),
+                        label: const Text('Take label photo and read text'),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    SizedBox(
+                      width: double.infinity,
+                      child: OutlinedButton.icon(
+                        onPressed: _isProcessingImage ? null : _pickFromGallery,
+                        icon: const Icon(Icons.photo_library),
+                        label: const Text('Choose label photo'),
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.md),
+                  ],
                   Container(
                     padding: const EdgeInsets.all(AppSpacing.md),
                     decoration: BoxDecoration(
@@ -520,7 +613,7 @@ class _OcrScannerScreenState extends State<OcrScannerScreen>
                         Expanded(
                           child: Text(
                             _isWebFallback
-                                ? 'Label camera OCR is not available on Web. Paste or type the ingredients from the product label below.'
+            ? 'Take a photo of the ingredients label or choose an existing photo. KYB will read the text for you.'
                                 : 'Paste or type the ingredients from the product label below.',
                             style: const TextStyle(
                               fontSize: 13,
@@ -592,7 +685,8 @@ class _OcrScannerScreenState extends State<OcrScannerScreen>
                     width: double.infinity,
                     height: 56,
                     child: ElevatedButton(
-                      onPressed: _isProcessingImage ? null : _analyzeIngredients,
+                      onPressed:
+                          _isProcessingImage ? null : _analyzeIngredients,
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.primary,
                         shape: RoundedRectangleBorder(
@@ -627,7 +721,8 @@ class _OcrScannerScreenState extends State<OcrScannerScreen>
       body: Stack(
         children: [
           // Live Camera
-          if (_cameraController != null && _cameraController!.value.isInitialized)
+          if (_cameraController != null &&
+              _cameraController!.value.isInitialized)
             SizedBox.expand(
               child: FittedBox(
                 fit: BoxFit.cover,
@@ -796,8 +891,7 @@ class _OcrScannerScreenState extends State<OcrScannerScreen>
                             height: 72,
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
-                              border:
-                                  Border.all(color: Colors.white, width: 4),
+                              border: Border.all(color: Colors.white, width: 4),
                             ),
                             child: Center(
                               child: Container(
@@ -922,8 +1016,7 @@ class _OcrScannerScreenState extends State<OcrScannerScreen>
                           padding: const EdgeInsets.symmetric(horizontal: 4),
                           decoration: BoxDecoration(
                             color: AppColors.card,
-                            borderRadius:
-                                BorderRadius.circular(AppRadius.base),
+                            borderRadius: BorderRadius.circular(AppRadius.base),
                             border: Border.all(color: AppColors.border),
                           ),
                           child: TextField(

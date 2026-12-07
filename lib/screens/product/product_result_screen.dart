@@ -689,11 +689,6 @@ class _ProductResultScreenState extends State<ProductResultScreen> {
                       score: product.analysis!.nutriScore,
                       sourceNote: _nutriScoreSourceNote(product.analysis!),
                     ),
-                    if (product.analysis!.offData != null &&
-                        product.analysis!.offData!.isNotEmpty) ...[
-                      const SizedBox(height: AppSpacing.md),
-                      _buildOffCrossCheckCard(product.analysis!.offData!),
-                    ],
                     const SizedBox(height: AppSpacing.xl),
 
                     // 6. NUTRITION TABLE (New Widget)
@@ -706,6 +701,11 @@ class _ProductResultScreenState extends State<ProductResultScreen> {
                     // 7. INGREDIENTS SECTION (Redesigned)
                     IngredientsSection(analysisResult: product.analysis!),
                     const SizedBox(height: AppSpacing.xl),
+                    if (product.analysis!.offData != null &&
+                        product.analysis!.offData!.isNotEmpty) ...[
+                      _buildOffCrossCheckCard(product.analysis!.offData!),
+                      const SizedBox(height: AppSpacing.xl),
+                    ],
                   ],
 
                   // 8 & 9. PROS AND CONS

@@ -836,7 +836,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         )
                       : Text(
                           _currentStep < 3
-                              ? 'Continue'
+                              ? 'Continue to ${_steps[_currentStep + 1]}'
                               : 'Complete Personalization',
                           style: const TextStyle(
                             fontSize: 16,

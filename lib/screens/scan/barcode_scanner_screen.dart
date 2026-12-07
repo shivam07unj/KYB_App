@@ -21,12 +21,12 @@ class BarcodeScannerScreen extends StatefulWidget {
 class _BarcodeScannerScreenState extends State<BarcodeScannerScreen>
     with WidgetsBindingObserver {
   late final MobileScannerController _scannerController;
-  
+
   PermissionStatus _cameraStatus = PermissionStatus.denied;
   bool _isCheckingPermission = true;
   bool _isProcessing = false;
   bool _isTorchOn = false;
-  
+
   // Shake/Stability detection logic
   Timer? _stabilityTimer;
   Timer? _hintCycleTimer;
@@ -56,7 +56,8 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen>
     if (kIsWeb) {
       if (mounted) {
         setState(() {
-          _cameraStatus = PermissionStatus.denied;
+          // mobile_scanner requests browser camera permission through getUserMedia.
+          _cameraStatus = PermissionStatus.granted;
           _isCheckingPermission = false;
         });
       }
@@ -97,7 +98,7 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen>
     _hintCycleTimer?.cancel();
     _showStabilityHints = false;
     _currentHintIndex = 0;
-    
+
     _stabilityTimer = Timer(const Duration(seconds: 4), () {
       if (mounted && !_isProcessing) {
         setState(() {
@@ -121,7 +122,7 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (!_scannerController.value.isInitialized) return;
-    
+
     switch (state) {
       case AppLifecycleState.detached:
       case AppLifecycleState.hidden:
@@ -154,14 +155,14 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen>
 
     final List<Barcode> barcodes = capture.barcodes;
     if (barcodes.isEmpty || barcodes.first.rawValue == null) return;
-    
+
     final barcode = barcodes.first.rawValue!;
     if (barcode.trim().isEmpty) return;
 
     // Scan lock engaged
     setState(() => _isProcessing = true);
     HapticFeedback.mediumImpact();
-    
+
     _scannerController.stop();
     _stabilityTimer?.cancel();
     _hintCycleTimer?.cancel();
@@ -173,14 +174,14 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen>
       final product = await ApiService.scanBarcode(
         barcode: barcode,
       );
-      
+
       if (!mounted) return;
       HapticFeedback.lightImpact();
       Navigator.of(context).pop(); // Close mini sheet
-      
+
       // Successfully got product, navigate to result
-      Navigator.of(context).pushReplacementNamed('/product', arguments: product);
-      
+      Navigator.of(context)
+          .pushReplacementNamed('/product', arguments: product);
     } on ProductNotFoundException catch (_) {
       if (!mounted) return;
       Navigator.of(context).pop(); // Close mini sheet
@@ -199,7 +200,8 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen>
       if (!mounted) return;
       Navigator.of(context).pop(); // Close mini sheet
       HapticFeedback.heavyImpact();
-      _showErrorSheet('Network error or server unavailable. Please check your internet connection and try again.');
+      _showErrorSheet(
+          'Network error or server unavailable. Please check your internet connection and try again.');
     }
   }
 
@@ -213,7 +215,8 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen>
         padding: const EdgeInsets.all(AppSpacing.xl),
         decoration: BoxDecoration(
           color: AppColors.card,
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(AppRadius.xl)),
+          borderRadius:
+              const BorderRadius.vertical(top: Radius.circular(AppRadius.xl)),
         ),
         child: SafeArea(
           child: Column(
@@ -265,7 +268,7 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen>
         if (_isProcessing) {
           setState(() => _isProcessing = false);
         }
-        if (!kIsWeb && _cameraStatus.isGranted) {
+        if (_cameraStatus.isGranted) {
           _scannerController.start();
           _startStabilityTimer();
         }
@@ -281,18 +284,21 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen>
         padding: const EdgeInsets.all(AppSpacing.xxl),
         decoration: BoxDecoration(
           color: AppColors.card,
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(AppRadius.xl)),
+          borderRadius:
+              const BorderRadius.vertical(top: Radius.circular(AppRadius.xl)),
         ),
         child: SafeArea(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.wifi_off_rounded, color: AppColors.error, size: 48),
+              const Icon(Icons.wifi_off_rounded,
+                  color: AppColors.error, size: 48),
               const SizedBox(height: AppSpacing.md),
               Text(
                 message,
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: AppColors.textPrimary, fontSize: 16),
+                style:
+                    const TextStyle(color: AppColors.textPrimary, fontSize: 16),
               ),
               const SizedBox(height: AppSpacing.xl),
               SizedBox(
@@ -303,7 +309,8 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen>
                     backgroundColor: AppColors.primary,
                     padding: const EdgeInsets.symmetric(vertical: 16),
                   ),
-                  child: const Text('Dismiss', style: TextStyle(color: Colors.white)),
+                  child: const Text('Dismiss',
+                      style: TextStyle(color: Colors.white)),
                 ),
               ),
             ],
@@ -319,25 +326,35 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen>
 
   void _openManualEntrySheet() {
     final TextEditingController manualController = TextEditingController();
-    
+
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (ctx) => Container(
-        padding: EdgeInsets.fromLTRB(AppSpacing.xl, AppSpacing.xl, AppSpacing.xl, MediaQuery.of(ctx).viewInsets.bottom + AppSpacing.xl),
+        padding: EdgeInsets.fromLTRB(
+            AppSpacing.xl,
+            AppSpacing.xl,
+            AppSpacing.xl,
+            MediaQuery.of(ctx).viewInsets.bottom + AppSpacing.xl),
         decoration: BoxDecoration(
           color: AppColors.card,
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(AppRadius.xl)),
+          borderRadius:
+              const BorderRadius.vertical(top: Radius.circular(AppRadius.xl)),
         ),
         child: SafeArea(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('Enter barcode', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
+              const Text('Enter barcode',
+                  style: TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.textPrimary)),
               const SizedBox(height: AppSpacing.sm),
-              const Text('Type the number below the barcode', style: TextStyle(color: AppColors.textSecondary)),
+              const Text('Type the number below the barcode',
+                  style: TextStyle(color: AppColors.textSecondary)),
               const SizedBox(height: AppSpacing.xl),
               TextField(
                 controller: manualController,
@@ -362,16 +379,22 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen>
                     final text = manualController.text.trim();
                     if (text.isEmpty) return;
                     Navigator.pop(ctx);
-                    
+
                     // Simulate scan with manual barcode
                     setState(() => _isProcessing = false);
-                    _handleBarcodeDetected(BarcodeCapture(barcodes: [Barcode(rawValue: text)]));
+                    _handleBarcodeDetected(
+                        BarcodeCapture(barcodes: [Barcode(rawValue: text)]));
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.primary,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.lg)),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(AppRadius.lg)),
                   ),
-                  child: const Text('Search', style: TextStyle(fontSize: 16, color: Colors.white, fontWeight: FontWeight.w600)),
+                  child: const Text('Search',
+                      style: TextStyle(
+                          fontSize: 16,
+                          color: Colors.white,
+                          fontWeight: FontWeight.w600)),
                 ),
               )
             ],
@@ -391,14 +414,18 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen>
     if (_isCheckingPermission) {
       return const Scaffold(
         backgroundColor: Colors.black,
-        body: Center(child: CircularProgressIndicator(color: AppColors.primary)),
+        body:
+            Center(child: CircularProgressIndicator(color: AppColors.primary)),
       );
     }
 
     if (!_cameraStatus.isGranted) {
       return Scaffold(
         backgroundColor: AppColors.background,
-        appBar: AppBar(backgroundColor: Colors.transparent, elevation: 0, iconTheme: const IconThemeData(color: AppColors.textPrimary)),
+        appBar: AppBar(
+            backgroundColor: Colors.transparent,
+            elevation: 0,
+            iconTheme: const IconThemeData(color: AppColors.textPrimary)),
         body: _buildPermissionDeniedView(),
       );
     }
@@ -412,26 +439,30 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen>
             controller: _scannerController,
             onDetect: _handleBarcodeDetected,
             errorBuilder: (context, error, child) {
-              return Center(child: Text('Scanner error: $error', style: const TextStyle(color: Colors.white)));
+              return Center(
+                  child: Text('Scanner error: $error',
+                      style: const TextStyle(color: Colors.white)));
             },
           ),
-          
+
           // 2. Animated Overlay Frame
           ScannerOverlayWidget(
             cutoutWidth: 280,
             cutoutHeight: 280,
             isScanning: !_isProcessing,
           ),
-          
+
           // 3. Top Action Bar
           SafeArea(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm),
+              padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.md, vertical: AppSpacing.sm),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   IconButton(
-                    icon: const Icon(Icons.close_rounded, color: Colors.white, size: 28),
+                    icon: const Icon(Icons.close_rounded,
+                        color: Colors.white, size: 28),
                     onPressed: () => Navigator.of(context).pop(),
                   ),
                   const Text(
@@ -445,8 +476,10 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen>
                   ),
                   IconButton(
                     icon: Icon(
-                      _isTorchOn ? Icons.flashlight_on_rounded : Icons.flashlight_off_rounded,
-                      color: Colors.white, 
+                      _isTorchOn
+                          ? Icons.flashlight_on_rounded
+                          : Icons.flashlight_off_rounded,
+                      color: Colors.white,
                       size: 26,
                     ),
                     onPressed: () {
@@ -458,7 +491,7 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen>
               ),
             ),
           ),
-          
+
           // 4. Bottom Panel (Solid)
           Align(
             alignment: Alignment.bottomCenter,
@@ -481,26 +514,46 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen>
                           child: _showStabilityHints
                               ? AnimatedSwitcher(
                                   duration: const Duration(milliseconds: 400),
-                                  transitionBuilder: (child, animation) => FadeTransition(opacity: animation, child: SlideTransition(position: Tween<Offset>(begin: const Offset(0, 0.2), end: Offset.zero).animate(animation), child: child)),
+                                  transitionBuilder: (child, animation) =>
+                                      FadeTransition(
+                                          opacity: animation,
+                                          child: SlideTransition(
+                                              position: Tween<Offset>(
+                                                      begin:
+                                                          const Offset(0, 0.2),
+                                                      end: Offset.zero)
+                                                  .animate(animation),
+                                              child: child)),
                                   child: GestureDetector(
                                     key: ValueKey<int>(_currentHintIndex),
-                                    onTap: _currentHintIndex == 3 ? _openManualEntrySheet : null,
+                                    onTap: _currentHintIndex == 3
+                                        ? _openManualEntrySheet
+                                        : null,
                                     child: Column(
-                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
                                       children: [
                                         Icon(
-                                          _hints[_currentHintIndex]['icon'] as IconData,
+                                          _hints[_currentHintIndex]['icon']
+                                              as IconData,
                                           size: 36,
-                                          color: _currentHintIndex == 3 ? AppColors.primary : AppColors.textHint,
+                                          color: _currentHintIndex == 3
+                                              ? AppColors.primary
+                                              : AppColors.textHint,
                                         ),
                                         const SizedBox(height: 12),
                                         Text(
-                                          _hints[_currentHintIndex]['text'] as String,
+                                          _hints[_currentHintIndex]['text']
+                                              as String,
                                           textAlign: TextAlign.center,
                                           style: TextStyle(
                                             fontSize: 16,
-                                            fontWeight: _currentHintIndex == 3 ? FontWeight.w600 : FontWeight.w500,
-                                            color: _currentHintIndex == 3 ? AppColors.primary : AppColors.textSecondary,
+                                            fontWeight: _currentHintIndex == 3
+                                                ? FontWeight.w600
+                                                : FontWeight.w500,
+                                            color: _currentHintIndex == 3
+                                                ? AppColors.primary
+                                                : AppColors.textSecondary,
                                           ),
                                         ),
                                       ],
@@ -510,22 +563,30 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen>
                               : Column(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: const [
-                                    Icon(Icons.qr_code_scanner_rounded, size: 36, color: AppColors.primary),
+                                    Icon(Icons.qr_code_scanner_rounded,
+                                        size: 36, color: AppColors.primary),
                                     SizedBox(height: 12),
-                                    Text('Looking for barcode...', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: AppColors.textPrimary)),
+                                    Text('Looking for barcode...',
+                                        style: TextStyle(
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.w600,
+                                            color: AppColors.textPrimary)),
                                   ],
                                 ),
                         ),
                       ),
-                      
+
                       const Divider(height: 32),
-                      
+
                       // Manual Entry Shortcut
                       TextButton(
                         onPressed: _openManualEntrySheet,
                         child: const Text(
                           'Enter barcode number instead →',
-                          style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.primary),
+                          style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.primary),
                         ),
                       ),
                     ],
@@ -551,18 +612,23 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen>
               color: AppColors.primary.withOpacity(0.08),
               shape: BoxShape.circle,
             ),
-            child: const Icon(Icons.camera_alt_rounded, size: 80, color: AppColors.primary),
+            child: const Icon(Icons.camera_alt_rounded,
+                size: 80, color: AppColors.primary),
           ),
           const SizedBox(height: AppSpacing.xxl),
           const Text(
             'Camera access needed',
-            style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: AppColors.textPrimary),
+            style: TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.w800,
+                color: AppColors.textPrimary),
           ),
           const SizedBox(height: AppSpacing.md),
           const Text(
             'KYB needs camera access to scan barcodes and read ingredient labels safely on your device.',
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 16, color: AppColors.textSecondary, height: 1.4),
+            style: TextStyle(
+                fontSize: 16, color: AppColors.textSecondary, height: 1.4),
           ),
           const SizedBox(height: AppSpacing.xxl),
           SizedBox(
@@ -580,7 +646,8 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen>
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.primary,
                 padding: const EdgeInsets.symmetric(vertical: 16),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.lg)),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(AppRadius.lg)),
               ),
               child: Text(
                 kIsWeb
@@ -588,7 +655,10 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen>
                     : (_cameraStatus.isPermanentlyDenied
                         ? 'Open Settings'
                         : 'Allow Camera Access'),
-                style: const TextStyle(fontSize: 16, color: Colors.white, fontWeight: FontWeight.w600),
+                style: const TextStyle(
+                    fontSize: 16,
+                    color: Colors.white,
+                    fontWeight: FontWeight.w600),
               ),
             ),
           ),
@@ -606,14 +676,19 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen>
             child: TextButton(
               onPressed: () =>
                   Navigator.of(context).pushReplacementNamed('/ocr'),
-              child: const Text('Scan or paste label ingredients instead', style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.w600)),
+              child: const Text('Scan or paste label ingredients instead',
+                  style: TextStyle(
+                      color: AppColors.primary, fontWeight: FontWeight.w600)),
             ),
           ),
           SizedBox(
             width: double.infinity,
             child: TextButton(
               onPressed: () => Navigator.of(context).pop(),
-              child: const Text('Back', style: TextStyle(color: AppColors.textSecondary, fontWeight: FontWeight.w600)),
+              child: const Text('Back',
+                  style: TextStyle(
+                      color: AppColors.textSecondary,
+                      fontWeight: FontWeight.w600)),
             ),
           ),
         ],

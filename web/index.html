@@ -35,6 +35,58 @@
   <!-- image_cropper web support -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script>
+    window.kybRecognizeImage = async function (imageUrl) {
+      const result = await Tesseract.recognize(imageUrl, 'eng');
+      return result.data.text || '';
+    };
+    window.kybCaptureLabelPhoto = async function () {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: false,
+        video: { facingMode: { ideal: 'environment' } }
+      });
+      try {
+        return await new Promise((resolve, reject) => {
+          const overlay = document.createElement('div');
+          Object.assign(overlay.style, {
+            position: 'fixed', inset: '0', zIndex: '2147483647',
+            background: '#000', display: 'flex', flexDirection: 'column',
+            justifyContent: 'center', alignItems: 'center', padding: '16px'
+          });
+          const video = document.createElement('video');
+          video.autoplay = true; video.playsInline = true; video.srcObject = stream;
+          Object.assign(video.style, { width: '100%', maxHeight: '80vh', objectFit: 'contain' });
+          const capture = document.createElement('button');
+          capture.textContent = 'Capture label photo';
+          Object.assign(capture.style, { margin: '16px', padding: '14px 22px', fontSize: '18px' });
+          const cancel = document.createElement('button');
+          cancel.textContent = 'Cancel';
+          Object.assign(cancel.style, { padding: '10px 18px', fontSize: '16px' });
+          const close = () => { overlay.remove(); stream.getTracks().forEach(track => track.stop()); };
+          cancel.onclick = () => { close(); reject(new Error('Capture cancelled')); };
+          capture.onclick = () => {
+            const canvas = document.createElement('canvas');
+            canvas.width = video.videoWidth; canvas.height = video.videoHeight;
+            canvas.getContext('2d').drawImage(video, 0, 0);
+            const photo = canvas.toDataURL('image/jpeg', 0.92);
+            close(); resolve(photo);
+          };
+          overlay.append(video, capture, cancel); document.body.appendChild(overlay);
+          video.play().catch(reject);
+        });
+      } finally {
+        stream.getTracks().forEach(track => track.stop());
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script>
+    window.kybRecognizeImage = async function (imageUrl) {
+      const result = await Tesseract.recognize(imageUrl, 'eng');
+      return result.data.text || '';
+    };
+  </script>
 </head>
 <body>
   <script src="flutter_bootstrap.js" async></script>
