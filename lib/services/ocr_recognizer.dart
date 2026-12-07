@@ -6,3 +6,5 @@ Future<String> recognizeLabel(Uint8List bytes) =>
     platform.recognizeLabel(bytes);
 
 Future<Uint8List> captureLabelPhoto() => platform.captureLabelPhoto();
+
+Future<String> scanWebBarcode() => platform.scanWebBarcode();

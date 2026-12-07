@@ -35,8 +35,60 @@
   <!-- image_cropper web support -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="https://unpkg.com/@zxing/browser@0.1.5/umd/index.min.js"></script>
   <script>
+    window.kybScanBarcode = async function () {
+      if (!window.ZXingBrowser || !ZXingBrowser.BrowserMultiFormatReader) {
+        throw new Error('Barcode decoder library did not load. Refresh the page and try again.');
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        throw new Error('Camera access needs HTTPS and a browser that supports camera capture.');
+      }
+      // This function is called directly by the user's button tap, so the
+      // browser permission prompt is triggered from a user gesture.
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: false,
+        video: { facingMode: { ideal: 'environment' } }
+      });
+      const overlay = document.createElement('div');
+      Object.assign(overlay.style, { position:'fixed', inset:'0', zIndex:'2147483647', background:'#000', color:'#fff', display:'flex', flexDirection:'column', justifyContent:'center', alignItems:'center', padding:'16px' });
+      const video = document.createElement('video'); video.autoplay=true; video.playsInline=true;
+      Object.assign(video.style, { width:'100%', maxHeight:'75vh', objectFit:'contain' });
+      const cancel = document.createElement('button'); cancel.textContent='Cancel';
+      Object.assign(cancel.style, { margin:'16px', padding:'12px 24px', fontSize:'18px' });
+      const status = document.createElement('div'); status.textContent='Starting camera…';
+      const photoLabel = document.createElement('label'); photoLabel.textContent='Scan barcode from photo';
+      Object.assign(photoLabel.style,{color:'#fff',padding:'12px',fontSize:'16px',textDecoration:'underline'});
+      const photoInput=document.createElement('input'); photoInput.type='file'; photoInput.accept='image/*'; photoInput.style.display='none';
+      photoLabel.appendChild(photoInput);
+      overlay.append(video,status,photoLabel,cancel); document.body.appendChild(overlay);
+      const reader = new ZXingBrowser.BrowserMultiFormatReader();
+      let controls;
+      try {
+        return await new Promise((resolve,reject) => {
+          let done=false;
+          const finish=(value,error)=>{ if(done)return; done=true; controls?.stop(); stream.getTracks().forEach(track=>track.stop()); overlay.remove(); error?reject(error):resolve(value); };
+          cancel.onclick=()=>finish(null,new Error('Scan cancelled'));
+          photoInput.onchange=async()=>{
+            const file=photoInput.files?.[0]; if(!file)return;
+            status.textContent='Reading barcode from photo…';
+            const image=new Image(); image.src=URL.createObjectURL(file);
+            try { await image.decode(); const result=await reader.decodeFromImageElement(image); finish(result.getText()); }
+            catch(e){ status.textContent='Barcode not found in photo. Try closer, brighter framing.'; }
+            finally { URL.revokeObjectURL(image.src); }
+          };
+          video.srcObject=stream;
+          video.play().then(()=>{
+            status.textContent='Camera active. Center the full barcode in the frame.';
+            return reader.decodeFromStream(stream,video,(result,error,c)=>{
+            controls=c;
+            if(result) finish(result.getText());
+            else if(error && error.name!=='NotFoundException') status.textContent='Hold the barcode steady in the frame. You can also scan a photo.';
+            });
+          }).then(c=>{ controls=c; }).catch(error=>finish(null,error));
+        });
+      } finally { controls?.stop(); stream.getTracks().forEach(track=>track.stop()); reader.reset(); overlay.remove(); }
+    };
     window.kybRecognizeImage = async function (imageUrl) {
       const result = await Tesseract.recognize(imageUrl, 'eng');
       return result.data.text || '';
@@ -70,7 +122,27 @@
             canvas.width = video.videoWidth; canvas.height = video.videoHeight;
             canvas.getContext('2d').drawImage(video, 0, 0);
             const photo = canvas.toDataURL('image/jpeg', 0.92);
-            close(); resolve(photo);
+            video.pause(); stream.getTracks().forEach(track => track.stop());
+            video.remove(); capture.remove();
+            const image = document.createElement('img');
+            image.src = photo;
+            Object.assign(image.style, { display: 'block', maxWidth: '100%', maxHeight: '72vh' });
+            const useCrop = document.createElement('button');
+            useCrop.textContent = 'Use ingredients crop';
+            Object.assign(useCrop.style, { margin: '12px', padding: '14px 22px', fontSize: '18px' });
+            let cropper;
+            image.onload = () => {
+              cropper = new Cropper(image, { viewMode: 1, autoCropArea: 0.72, responsive: true });
+            };
+            useCrop.onclick = () => {
+              if (!cropper) return;
+              const cropped = cropper.getCroppedCanvas({ maxWidth: 2200, maxHeight: 2200 })
+                .toDataURL('image/jpeg', 0.92);
+              cropper.destroy(); close(); resolve(cropped);
+            };
+            overlay.insertBefore(image, cancel);
+            overlay.insertBefore(useCrop, cancel);
+            cancel.textContent = 'Cancel crop';
           };
           overlay.append(video, capture, cancel); document.body.appendChild(overlay);
           video.play().catch(reject);

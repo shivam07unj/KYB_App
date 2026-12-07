@@ -10,6 +10,7 @@ import '../../widgets/scan/missing_ingredients_sheet.dart';
 import '../../models/ocr_fallback_context.dart';
 import '../../services/api_service.dart';
 import '../../services/openfoodfacts_service.dart';
+import '../../services/ocr_recognizer.dart';
 
 class BarcodeScannerScreen extends StatefulWidget {
   const BarcodeScannerScreen({super.key});
@@ -48,6 +49,15 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen>
       detectionSpeed: DetectionSpeed.noDuplicates,
       facing: CameraFacing.back,
       torchEnabled: false,
+      formats: const [
+        BarcodeFormat.ean13,
+        BarcodeFormat.ean8,
+        BarcodeFormat.upcA,
+        BarcodeFormat.upcE,
+        BarcodeFormat.code128,
+        BarcodeFormat.code39,
+        BarcodeFormat.qrCode,
+      ],
     );
     _checkPermissionAndStart();
   }
@@ -59,6 +69,9 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen>
           // mobile_scanner requests browser camera permission through getUserMedia.
           _cameraStatus = PermissionStatus.granted;
           _isCheckingPermission = false;
+        });
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) _scannerController.start();
         });
       }
       return;
@@ -409,6 +422,19 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen>
     });
   }
 
+  Future<void> _scanBarcodeOnWeb() async {
+    try {
+      final value = await scanWebBarcode();
+      if (!mounted || value.trim().isEmpty) return;
+      await _handleBarcodeDetected(
+          BarcodeCapture(barcodes: [Barcode(rawValue: value.trim())]));
+    } catch (error) {
+      if (!mounted || error.toString().contains('cancelled')) return;
+      _showErrorSheet(
+          'Camera scan failed: $error\n\nCheck that this page is open over HTTPS and allow camera access, or enter the barcode manually.');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     if (_isCheckingPermission) {
@@ -430,6 +456,41 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen>
       );
     }
 
+    if (kIsWeb) {
+      return Scaffold(
+        backgroundColor: AppColors.background,
+        appBar: AppBar(title: const Text('Scan Barcode')),
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.xl),
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              const Icon(Icons.qr_code_scanner,
+                  size: 72, color: AppColors.primary),
+              const SizedBox(height: AppSpacing.md),
+              const Text(
+                  'Scan the barcode with your camera or enter it manually.',
+                  textAlign: TextAlign.center),
+              const SizedBox(height: AppSpacing.lg),
+              SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton.icon(
+                    onPressed: _isProcessing ? null : _scanBarcodeOnWeb,
+                    icon: const Icon(Icons.camera_alt),
+                    label: const Text('Start barcode scan'),
+                  )),
+              SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton.icon(
+                    onPressed: _openManualEntrySheet,
+                    icon: const Icon(Icons.keyboard),
+                    label: const Text('Enter barcode manually'),
+                  )),
+            ]),
+          ),
+        ),
+      );
+    }
+
     return Scaffold(
       backgroundColor: Colors.black,
       body: Stack(
@@ -438,6 +499,7 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen>
           MobileScanner(
             controller: _scannerController,
             onDetect: _handleBarcodeDetected,
+            fit: BoxFit.cover,
             errorBuilder: (context, error, child) {
               return Center(
                   child: Text('Scanner error: $error',

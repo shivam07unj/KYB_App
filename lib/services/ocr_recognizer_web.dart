@@ -14,9 +14,15 @@ Future<String> recognizeLabel(Uint8List bytes) async {
 }
 
 Future<Uint8List> captureLabelPhoto() async {
-  final promise = js_util.callMethod<Object>(
-      html.window, 'kybCaptureLabelPhoto', const []);
+  final promise =
+      js_util.callMethod<Object>(html.window, 'kybCaptureLabelPhoto', const []);
   final dataUrl = await js_util.promiseToFuture<String>(promise);
   final encoded = dataUrl.split(',').last;
   return Uint8List.fromList(html.window.atob(encoded).codeUnits);
+}
+
+Future<String> scanWebBarcode() async {
+  final promise =
+      js_util.callMethod<Object>(html.window, 'kybScanBarcode', const []);
+  return js_util.promiseToFuture<String>(promise);
 }

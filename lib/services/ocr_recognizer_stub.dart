@@ -5,3 +5,6 @@ Future<String> recognizeLabel(Uint8List bytes) =>
 
 Future<Uint8List> captureLabelPhoto() =>
     Future.error(UnsupportedError('Browser camera is only available on web.'));
+
+Future<String> scanWebBarcode() => Future.error(
+    UnsupportedError('Browser barcode scanning is only available on web.'));
