@@ -199,11 +199,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             _buildSettingsTile(Icons.help_outline_rounded,
                                 'Help & Support', 
                                 () => _showComingSoon('Help & Support Center')),
-                            _buildSettingsTile(
-                                Icons.rocket_launch_outlined, 'Upcoming version',
-                                () => Navigator.of(context).pushNamed(
-                                      '/maintenance',
-                                    )),
                           ],
                         ),
                       ).animate(delay: 250.ms).fadeIn(duration: 400.ms),
@@ -251,13 +246,33 @@ class _ProfileScreenState extends State<ProfileScreen> {
   void _showComingSoon(String feature) {
     if (!mounted) return;
     HapticFeedback.lightImpact();
-    Navigator.of(context).pushNamed(
-      '/maintenance',
-      arguments: {
-        'title': feature,
-        'subtitle':
-            'This area is still under construction. It will land in an upcoming version of KnowYourBite.',
-      },
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (ctx) => Container(
+        padding: const EdgeInsets.all(AppSpacing.xxl),
+        decoration: const BoxDecoration(
+          color: AppColors.background,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xl)),
+        ),
+        child: SafeArea(
+          top: false,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(width: 40, height: 4, decoration: BoxDecoration(color: AppColors.divider, borderRadius: BorderRadius.circular(2))),
+              const SizedBox(height: AppSpacing.xl),
+              Container(padding: const EdgeInsets.all(16), decoration: BoxDecoration(color: AppColors.primary.withOpacity(0.1), shape: BoxShape.circle), child: const Icon(Icons.build_circle_outlined, size: 48, color: AppColors.primary)),
+              const SizedBox(height: AppSpacing.lg),
+              Text(feature, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
+              const SizedBox(height: AppSpacing.sm),
+              const Text('This feature is coming in a future update!', textAlign: TextAlign.center, style: TextStyle(color: AppColors.textSecondary, fontSize: 14)),
+              const SizedBox(height: AppSpacing.xxl),
+              SizedBox(width: double.infinity, height: 50, child: ElevatedButton(onPressed: () => Navigator.pop(ctx), style: ElevatedButton.styleFrom(backgroundColor: AppColors.primary, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.base))), child: const Text('Got it', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w600, fontSize: 16)))),
+            ],
+          ),
+        ),
+      ),
     );
   }
 
