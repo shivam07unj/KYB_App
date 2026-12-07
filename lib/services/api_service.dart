@@ -89,7 +89,8 @@ class ApiService {
     required String barcode,
   }) async {
     final off = await _off.fetchByBarcode(barcode);
-    if (off.ingredientsText.trim().length < minOffIngredientsLength) {
+    if (!off.ingredientsNotInEnglish &&
+        off.ingredientsText.trim().length < minOffIngredientsLength) {
       throw MissingIngredientsException(barcode: barcode, offProduct: off);
     }
 
@@ -212,6 +213,8 @@ class ApiService {
       isMealEstimate: product.analysis?.isMealEstimate ?? false,
       mealSource: product.analysis?.mealSource ?? '',
       mealPortionG: product.analysis?.mealPortionG,
+      ingredientsNotInEnglish:
+          product.analysis?.ingredientsNotInEnglish ?? false,
     );
     return _toProductModel(
       result,

@@ -3,6 +3,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../services/auth_service.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/glass_container.dart';
+import 'login_screen.dart';
+import '../../services/user_profile_service.dart';
 
 class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});
@@ -44,6 +46,15 @@ class _SignupScreenState extends State<SignupScreen> {
     try {
       await _auth.registerUser(email: email, password: password);
       if (mounted) {
+        final destination = ModalRoute.of(context)?.settings.arguments;
+        if (destination is AuthReturnDestination) {
+          final service = UserProfileService();
+          await service.getProfile(forceRefresh: true);
+          if (mounted) Navigator.of(context).pushNamedAndRemoveUntil(
+            destination.route, (route) => route.isFirst,
+            arguments: destination.arguments);
+          return;
+        }
         // After successful registration → health onboarding
         Navigator.of(context).pushReplacementNamed('/onboarding');
       }

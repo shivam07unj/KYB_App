@@ -8,6 +8,7 @@ import '../engine/nutriscore_calculator.dart';
 import '../engine/allergen_detector.dart';
 import '../engine/diet_classifier.dart';
 import '../models/analysis_result.dart';
+import '../models/ingredient_model.dart';
 import '../models/user_profile_model.dart';
 import '../models/verdict.dart';
 import 'openfoodfacts_service.dart';
@@ -63,6 +64,7 @@ class AnalysisService {
     bool isMealEstimate = false,
     String mealSource = '',
     int? mealPortionG,
+    bool ingredientsNotInEnglish = false,
   }) async {
     final profile = await UserProfileService().current();
     return analyze(
@@ -79,6 +81,7 @@ class AnalysisService {
       isMealEstimate: isMealEstimate,
       mealSource: mealSource,
       mealPortionG: mealPortionG,
+      ingredientsNotInEnglish: ingredientsNotInEnglish,
     );
   }
 
@@ -101,6 +104,7 @@ class AnalysisService {
     bool isMealEstimate = false,
     String mealSource = '',
     int? mealPortionG,
+    bool ingredientsNotInEnglish = false,
   }) {
     try {
       return _doAnalyze(
@@ -117,6 +121,7 @@ class AnalysisService {
         isMealEstimate: isMealEstimate,
         mealSource: mealSource,
         mealPortionG: mealPortionG,
+        ingredientsNotInEnglish: ingredientsNotInEnglish,
       );
     } catch (_) {
       // Absolute safety net — never crash the app
@@ -153,6 +158,7 @@ class AnalysisService {
     bool isMealEstimate = false,
     String mealSource = '',
     int? mealPortionG,
+    bool ingredientsNotInEnglish = false,
   }) {
     // ─ Step 1: Run allergen detection on RAW text first, then parse ─
     final parseResult = IngredientParser(_db).parse(ingredientsText);
@@ -180,11 +186,13 @@ class AnalysisService {
       productName: productName,
       rawText: ingredientsText,
     );
+    final proxyPenalty = _proxyScorePenalty(matched, nutritionAvailable);
+    final adjustedScore = (scoreResult.score - proxyPenalty).clamp(0, 100).toInt();
 
     // ─ Step 4: Personalise & Resolve Final Verdict (Rules 1→2→3) ─
     final hasPersonalData = userProfile.hasPersonalData;
     final verdictResult = _personalizer.resolveVerdict(
-      qualityScore: scoreResult.score,
+      qualityScore: adjustedScore,
       ingredients: matched,
       nutritionFlags: nutritionFlags,
       profile: userProfile,
@@ -227,7 +235,8 @@ class AnalysisService {
       nutriments: nutriments,
       warnings: warnings,
       personalWarnings: personalWarnings,
-      healthScore: scoreResult.score,
+      healthScore: adjustedScore,
+      estimatedProxyPenalty: proxyPenalty,
       verdict: verdictResult.verdict,
       verdictReasons: verdictResult.verdictReasons,
       pros: scoreResult.pros,
@@ -247,7 +256,38 @@ class AnalysisService {
       isMealEstimate: isMealEstimate,
       mealSource: mealSource,
       mealPortionG: mealPortionG,
+      ingredientsNotInEnglish:
+          (offProduct?.ingredientsNotInEnglish ?? false) ||
+              ingredientsNotInEnglish,
     );
+  }
+
+  int _proxyScorePenalty(List<IngredientModel> ingredients, bool hasNutrition) {
+    if (hasNutrition) return 0;
+    var penalty = 0;
+    if (ingredients.asMap().entries.any((e) =>
+        e.key < 3 && e.value.tags.contains('sugar_source'))) penalty += 10;
+    final fats = ingredients.asMap().entries.where((e) =>
+        e.key < 5 && e.value.tags.contains('fat_source')).toList();
+    final eligibleFats = fats.where((e) {
+      final name = e.value.name.toLowerCase();
+      return name.contains('palm oil') || name.contains('hydrogenated') ||
+          name.contains('butter');
+    }).toList();
+    if (eligibleFats.any((e) => e.value.name.toLowerCase().contains('palm oil'))) {
+      penalty += 8;
+    } else if (eligibleFats.isNotEmpty) {
+      penalty += 6;
+    }
+    if (ingredients.asMap().entries.any((e) =>
+        e.key < 5 && e.value.tags.contains('sodium_source'))) penalty += 6;
+    final additiveCount = ingredients.where((i) {
+      final type = i.type.toLowerCase().trim();
+      return !i.tags.contains('whole_food') && type != 'whole food' &&
+          type != 'compound' && type != 'neutral food ingredient';
+    }).length;
+    if (additiveCount >= 3) penalty += 10;
+    return penalty;
   }
 
   OffCrossCheck _buildOffCrossCheck({

@@ -85,18 +85,21 @@ class OffCrossCheck {
 
   factory OffCrossCheck.fromJson(Map<String, dynamic> json) {
     return OffCrossCheck(
-      novaGroup: (json['nova_group'] as num?)?.toInt(),
-      nutriScoreGrade: json['nutriscore_grade'] as String?,
-      additivesTags: List<String>.from(json['additives_tags'] as List? ?? []),
-      allergensTags: List<String>.from(json['allergens_tags'] as List? ?? []),
-      tracesTags: List<String>.from(json['traces_tags'] as List? ?? []),
-      ingredientsAnalysisTags:
-          List<String>.from(json['ingredients_analysis_tags'] as List? ?? []),
+      novaGroup: int.tryParse(json['nova_group']?.toString() ?? ''),
+      nutriScoreGrade: json['nutriscore_grade']?.toString(),
+      additivesTags: _safeStrings(json['additives_tags']),
+      allergensTags: _safeStrings(json['allergens_tags']),
+      tracesTags: _safeStrings(json['traces_tags']),
+      ingredientsAnalysisTags: _safeStrings(json['ingredients_analysis_tags']),
       tokenNotes: (json['token_notes'] as List<dynamic>? ?? [])
           .map((e) => OffTokenNote.fromJson(e as Map<String, dynamic>))
           .toList(),
     );
   }
+
+  static List<String> _safeStrings(dynamic value) => value is List
+      ? value.where((e) => e != null).map((e) => e.toString()).toList()
+      : const [];
 }
 
 /// AnalysisResult
@@ -124,11 +127,14 @@ class AnalysisResult {
   /// Personalised health warnings based on UserProfile (formatted strings)
   final List<String> warnings;
 
-  /// Structured personalised warnings `{type, severity, target, reason}`
+  /// Structured warnings `{type, severity, target, reason, measured, conditions}`
   final List<PersonalWarning> personalWarnings;
 
   /// Composite quality score 0–100 ("Product Quality")
   final int healthScore;
+
+  /// Ingredient-proxy deductions applied when nutrition is unavailable.
+  final int estimatedProxyPenalty;
 
   /// Final three-level verdict: safe | caution | avoid
   final Verdict verdict;
@@ -191,6 +197,9 @@ class AnalysisResult {
   /// Typical serving size in grams for a meal estimate.
   final int? mealPortionG;
 
+  /// True when OFF returned non-English ingredients with no `ingredients_text_en`.
+  final bool ingredientsNotInEnglish;
+
   String get displayScanSource {
     if (scanSource.isNotEmpty) return scanSource;
     if (isMealEstimate) return 'meal estimate';
@@ -222,6 +231,7 @@ class AnalysisResult {
     required this.warnings,
     this.personalWarnings = const [],
     required this.healthScore,
+    this.estimatedProxyPenalty = 0,
     required this.verdict,
     this.verdictReasons = const [],
     required this.pros,
@@ -241,6 +251,7 @@ class AnalysisResult {
     this.isMealEstimate = false,
     this.mealSource = '',
     this.mealPortionG,
+    this.ingredientsNotInEnglish = false,
   });
 
   // ── Serialisation ────────────────────────────────────────────────
@@ -256,6 +267,7 @@ class AnalysisResult {
         'warnings': warnings,
         'personalWarnings': personalWarnings.map((w) => w.toJson()).toList(),
         'healthScore': healthScore,
+        'estimatedProxyPenalty': estimatedProxyPenalty,
         'verdict': verdict.name,
         'verdictReasons': verdictReasons,
         'pros': pros,
@@ -275,6 +287,8 @@ class AnalysisResult {
         if (isMealEstimate) 'isMealEstimate': isMealEstimate,
         if (mealSource.isNotEmpty) 'mealSource': mealSource,
         if (mealPortionG != null) 'mealPortionG': mealPortionG,
+        if (ingredientsNotInEnglish)
+          'ingredientsNotInEnglish': ingredientsNotInEnglish,
       };
 
   /// JSON string for storage in SQLite TEXT column
@@ -314,6 +328,7 @@ class AnalysisResult {
           .map((e) => PersonalWarning.fromJson(e as Map<String, dynamic>))
           .toList(),
       healthScore: json['healthScore'] as int? ?? 50,
+      estimatedProxyPenalty: json['estimatedProxyPenalty'] as int? ?? 0,
       verdict: verdictFromString(json['verdict'] as String?),
       verdictReasons:
           List<String>.from(json['verdictReasons'] as List? ?? []),
@@ -339,6 +354,8 @@ class AnalysisResult {
       isMealEstimate: json['isMealEstimate'] as bool? ?? false,
       mealSource: json['mealSource'] as String? ?? '',
       mealPortionG: (json['mealPortionG'] as num?)?.toInt(),
+      ingredientsNotInEnglish:
+          json['ingredientsNotInEnglish'] as bool? ?? false,
     );
   }
 

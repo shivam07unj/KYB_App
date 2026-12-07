@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../theme/app_theme.dart';
@@ -399,7 +400,9 @@ class _ScanScreenState extends State<ScanScreen> {
                   // Option 2: OCR Scanner
                   _buildOptionCard(
                     title: 'Scan Label',
-                    subtitle: 'Point camera at the ingredients list on the pack',
+                    subtitle: kIsWeb
+                        ? 'Paste the ingredients from the label'
+                        : 'Point camera at the ingredients list on the pack',
                     tagText: 'Works without barcode',
                     tagColor: Colors.blueAccent,
                     icon: Icons.document_scanner_rounded,

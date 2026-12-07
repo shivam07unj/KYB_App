@@ -1,10 +1,16 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../models/user_profile_model.dart';
 import '../../services/auth_service.dart';
+import '../../services/history_service.dart';
+import '../../services/profile_calculator.dart';
 import '../../services/user_profile_service.dart';
 import '../../theme/app_theme.dart';
+import '../auth/onboarding_screen.dart';
+import '../auth/login_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -20,11 +26,26 @@ class _ProfileScreenState extends State<ProfileScreen> {
   UserProfileModel? _profile;
   bool _isLoading = true;
   bool _isSigningOut = false;
+  StreamSubscription<AuthState>? _authSub;
+  bool get _isAuthenticated => _profileService.isAuthenticated;
 
   @override
   void initState() {
     super.initState();
     _loadProfile();
+    try {
+      _authSub = _auth.onAuthStateChange.listen((_) {
+        if (mounted) _loadProfile();
+      });
+    } catch (_) {
+      // Supabase not initialized in isolated unit tests
+    }
+  }
+
+  @override
+  void dispose() {
+    _authSub?.cancel();
+    super.dispose();
   }
 
   Future<void> _loadProfile() async {
@@ -36,10 +57,60 @@ class _ProfileScreenState extends State<ProfileScreen> {
           _profile = profile;
           _isLoading = false;
         });
+        if (_isAuthenticated && _profileService.pendingGuestTransfer != null) {
+          final pending = _profileService.pendingGuestTransfer!;
+          _profileService.pendingGuestTransfer = null;
+          _promptGuestTransfer(pending);
+        }
       }
     } catch (_) {
       if (mounted) setState(() => _isLoading = false);
     }
+  }
+
+  Future<void> _promptGuestTransfer(UserProfileModel guest) async {
+    if (!mounted) return;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Transfer Guest Preferences?'),
+        content: const Text(
+          'You explored Know Your Bite as a guest before signing in. Would you like to transfer those guest preferences to your account?',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Keep Account Profile'),
+          ),
+          ElevatedButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.primary,
+              foregroundColor: Colors.white,
+            ),
+            child: const Text('Transfer'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true && mounted) {
+      await _profileService.saveProfile(
+        guest.copyWith(onboardingCompleted: true),
+      );
+      await _loadProfile();
+    }
+  }
+
+  Future<void> _signInToPersonalize() async {
+    final guest = await _profileService.readLocalGuestProfile();
+    if (guest != null && (guest.hasPersonalData || guest.hasHealthData)) {
+      _profileService.pendingGuestTransfer = guest;
+    }
+    if (!mounted) return;
+    Navigator.of(context)
+        .pushNamed('/login',
+            arguments: const AuthReturnDestination(route: '/main', arguments: 3))
+        .then((_) => _loadProfile());
   }
 
   Future<void> _signOut() async {
@@ -54,10 +125,23 @@ class _ProfileScreenState extends State<ProfileScreen> {
     }
   }
 
-  void _editProfile() {
+  void _editProfile() => _editSection(0);
+
+  void _editSection(int step) {
     Navigator.of(context)
-        .pushNamed('/onboarding')
-        .then((_) => _loadProfile());
+        .pushNamed(
+          '/onboarding',
+          arguments: _profile != null
+              ? OnboardingArgs(
+                  mode: OnboardingMode.editSection,
+                  editStep: step,
+                  initialProfile: _profile,
+                )
+              : null,
+        )
+        .then((changed) {
+          if (changed == true) _loadProfile();
+        });
   }
 
   @override
@@ -92,8 +176,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             ),
                           ),
                           const Spacer(),
-                          GestureDetector(
-                            onTap: _editProfile,
+                          if (_isAuthenticated)
+                            GestureDetector(
+                              onTap: _editProfile,
                               child: Container(
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 16, vertical: 8),
@@ -122,61 +207,235 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                   ],
                                 ),
                               ),
+                            )
+                          else
+                            ElevatedButton.icon(
+                              onPressed: _signInToPersonalize,
+                              icon: const Icon(Icons.login_rounded, size: 15),
+                              label: const Text('Sign in to personalize'),
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: AppColors.primary,
+                                foregroundColor: Colors.white,
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 14, vertical: 8),
+                                textStyle: const TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius:
+                                      BorderRadius.circular(AppRadius.full),
+                                ),
+                              ),
                             ),
                         ],
                       ),
                       const SizedBox(height: AppSpacing.xl),
 
-                      // Profile hero card
+                      if (!_isAuthenticated) ...[
+                        Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.all(AppSpacing.base),
+                          decoration: BoxDecoration(
+                            color: AppColors.primary.withValues(alpha: 0.08),
+                            borderRadius: BorderRadius.circular(AppRadius.base),
+                            border: Border.all(
+                              color: AppColors.primary.withValues(alpha: 0.25),
+                            ),
+                          ),
+                          child: Row(
+                            children: [
+                              const Icon(Icons.person_outline_rounded,
+                                  color: AppColors.primary),
+                              const SizedBox(width: 12),
+                              const Expanded(
+                                child: Text(
+                                  'Guest mode: Sign in to personalize and save your health profile.',
+                                  style: TextStyle(
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w600,
+                                    color: AppColors.textPrimary,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: AppSpacing.lg),
+                      ],
+
+                      // Profile hero card (Physical Profile)
                       _buildProfileCard()
                           .animate()
                           .fadeIn(duration: 400.ms)
                           .slideY(begin: 0.05, end: 0),
 
-                      const SizedBox(height: AppSpacing.xxl),
+                      if (_profile?.updatedAt != null) ...[
+                        const SizedBox(height: 8),
+                        Text(
+                          'Last updated: ${_formatTimestamp(_profile!.updatedAt!)}',
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: AppColors.textHint,
+                          ),
+                        ),
+                      ],
 
-                      // BMI Card (if available)
-                      if (_profile?.bmi != null)
-                        _buildBMICard(_profile!.bmi!)
+                      const SizedBox(height: AppSpacing.xl),
+
+                      // BMI & Energy Context Card
+                      if (_profile?.computedBmi != null)
+                        _buildBMICard(_profile!.computedBmi!)
                             .animate(delay: 100.ms)
                             .fadeIn(duration: 400.ms),
 
-                      if (_profile?.bmi != null)
-                        const SizedBox(height: AppSpacing.xxl),
+                      if (_profile?.computedBmi != null)
+                        const SizedBox(height: AppSpacing.xl),
 
-                      // Health Conditions
-                      if (_profile?.healthConditions.isNotEmpty == true)
-                        _buildSection(
-                          title: 'Health Conditions',
-                          child: Wrap(
-                            spacing: 10,
-                            runSpacing: 10,
-                            children: _profile!.healthConditions
-                                .map((c) => _buildConditionChip(c))
-                                .toList(),
-                          ),
-                        ).animate(delay: 150.ms).fadeIn(duration: 400.ms),
+                      // Diet & Food Preferences Card
+                          _buildEditableSummaryCard(
+                        title: 'Diet & Food Preferences',
+                        icon: Icons.restaurant_menu_rounded,
+                        onEdit: () => _editSection(1), showEdit: _isAuthenticated,
+                        children: [
+                          _infoRow('Diet Type', _profile?.dietType ?? 'Standard'),
+                          if (_profile?.mealsPerDay != null)
+                            _infoRow('Meals / Day', '${_profile!.mealsPerDay} meals'),
+                          if (_profile?.preferredCuisines.isNotEmpty == true)
+                            _infoRow('Cuisines',
+                                _profile!.preferredCuisines.join(', ')),
+                          if (_profile?.dietaryRestrictions.isNotEmpty == true)
+                            _infoRow('Restrictions',
+                                _profile!.dietaryRestrictions.join(', ')),
+                          if (_profile?.additionalFoodPreferences.isNotEmpty ==
+                              true)
+                            _infoRow('Notes',
+                                _profile!.additionalFoodPreferences),
+                        ],
+                      ),
 
-                      if (_profile?.healthConditions.isNotEmpty == true)
-                        const SizedBox(height: AppSpacing.xxl),
+                      const SizedBox(height: AppSpacing.xl),
 
-                      // Allergies
-                      _buildSection(
-                        title: 'Allergens to Watch',
-                        child: _profile?.allergies.isNotEmpty == true
-                            ? Wrap(
-                                spacing: 10,
-                                runSpacing: 10,
-                                children: _profile!.allergies
-                                    .map((a) => _buildAllergenChip(a))
-                                    .toList(),
-                              )
-                            : Text(
-                                'No allergies added',
+                      // Allergies, Intolerances & Health Conditions
+                      _buildEditableSummaryCard(
+                        title: 'Allergies, Intolerances & Conditions',
+                        icon: Icons.health_and_safety_outlined,
+                        onEdit: () => _editSection(1), showEdit: _isAuthenticated,
+                        children: [
+                          if (_profile?.allergies.isNotEmpty == true) ...[
+                            const Text('Allergies',
                                 style: TextStyle(
-                                    color: AppColors.textHint, fontSize: 14),
-                              ),
-                      ).animate(delay: 200.ms).fadeIn(duration: 400.ms),
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w600,
+                                    color: AppColors.textSecondary)),
+                            const SizedBox(height: 6),
+                            Wrap(
+                              spacing: 8,
+                              runSpacing: 8,
+                              children: _profile!.allergies
+                                  .map((a) => _buildAllergenChip(a))
+                                  .toList(),
+                            ),
+                            const SizedBox(height: 12),
+                          ],
+                          if (_profile?.foodIntolerances.isNotEmpty == true) ...[
+                            const Text('Food Intolerances',
+                                style: TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w600,
+                                    color: AppColors.textSecondary)),
+                            const SizedBox(height: 6),
+                            Wrap(
+                              spacing: 8,
+                              runSpacing: 8,
+                              children: _profile!.foodIntolerances
+                                  .map((i) => _buildConditionChip(i))
+                                  .toList(),
+                            ),
+                            const SizedBox(height: 12),
+                          ],
+                          if (_profile?.foodsToAvoid.isNotEmpty == true)
+                            _infoRow('Foods to Avoid',
+                                _profile!.foodsToAvoid.join(', ')),
+                          if (_profile?.healthConditions.isNotEmpty == true) ...[
+                            const SizedBox(height: 8),
+                            const Text('Health Conditions',
+                                style: TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w600,
+                                    color: AppColors.textSecondary)),
+                            const SizedBox(height: 6),
+                            Wrap(
+                              spacing: 8,
+                              runSpacing: 8,
+                              children: _profile!.healthConditions
+                                  .map((c) => _buildConditionChip(c))
+                                  .toList(),
+                            ),
+                          ],
+                          if ((_profile?.allergies.isEmpty ?? true) &&
+                              (_profile?.foodIntolerances.isEmpty ?? true) &&
+                              (_profile?.foodsToAvoid.isEmpty ?? true) &&
+                              (_profile?.healthConditions.isEmpty ?? true))
+                            Text(
+                              'No allergies, intolerances, or conditions added',
+                              style: TextStyle(
+                                  color: AppColors.textHint, fontSize: 14),
+                            ),
+                        ],
+                      ),
+
+                      const SizedBox(height: AppSpacing.xl),
+
+                      // Activity & Lifestyle Card
+                      _buildEditableSummaryCard(
+                        title: 'Activity & Lifestyle',
+                        icon: Icons.directions_run_rounded,
+                        onEdit: () => _editSection(2), showEdit: _isAuthenticated,
+                        children: [
+                          _infoRow('Activity Level',
+                              _profile?.activityLevel ?? 'Not set'),
+                          if (_profile?.dailySteps != null)
+                            _infoRow('Daily Steps', _profile!.dailySteps!),
+                          if (_profile?.exerciseFrequency != null)
+                            _infoRow('Exercise Frequency',
+                                '${_profile!.exerciseFrequency} days/week'),
+                          if (_profile?.exerciseTypes.isNotEmpty == true)
+                            _infoRow('Exercise Types',
+                                _profile!.exerciseTypes.join(', ')),
+                          if (_profile?.workoutDurationMin != null)
+                            _infoRow('Workout Duration',
+                                '${_profile!.workoutDurationMin} min'),
+                          if (_profile?.occupationActivity != null)
+                            _infoRow('Occupation',
+                                _profile!.occupationActivity!),
+                          if (_profile?.sleepDurationHrs != null)
+                            _infoRow('Avg Sleep',
+                                '${_profile!.sleepDurationHrs!.toStringAsFixed(1)} hrs'),
+                        ],
+                      ),
+
+                      const SizedBox(height: AppSpacing.xl),
+
+                      // Goals & Dietary Strictness Card
+                      _buildEditableSummaryCard(
+                        title: 'Primary Goal & Strictness',
+                        icon: Icons.flag_outlined,
+                        onEdit: () => _editSection(3), showEdit: _isAuthenticated,
+                        children: [
+                          _infoRow('Primary Goal',
+                              _profile?.effectiveGoal ?? 'Weight maintenance'),
+                          if (_profile?.targetWeightKg != null)
+                            _infoRow('Target Weight',
+                                '${_profile!.targetWeightKg!.toStringAsFixed(1)} kg'),
+                          if (_profile?.goalPace != null)
+                            _infoRow('Progress Pace', _profile!.goalPace!),
+                          _infoRow('Dietary Strictness',
+                              _profile?.strictnessLabel ?? 'Balanced'),
+                          if (_profile?.goalContext.isNotEmpty == true)
+                            _infoRow('Context', _profile!.goalContext),
+                        ],
+                      ),
 
                       const SizedBox(height: AppSpacing.xxl),
 
@@ -204,6 +463,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       const SizedBox(height: AppSpacing.xl),
 
                       // Sign Out
+                      if (!_isAuthenticated)
+                        SizedBox(width: double.infinity, child: FilledButton.icon(
+                          onPressed: _signInToPersonalize,
+                          icon: const Icon(Icons.login),
+                          label: const Text('Sign in to personalize'),
+                        )),
+                      if (_isAuthenticated)
                       SizedBox(
                         width: double.infinity,
                         height: 56,
@@ -229,6 +495,32 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             shape: RoundedRectangleBorder(
                               borderRadius:
                                   BorderRadius.circular(AppRadius.lg),
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: AppSpacing.md),
+                      SizedBox(
+                        width: double.infinity,
+                        height: 50,
+                        child: TextButton.icon(
+                          onPressed: () async {
+                            await HistoryService.clearHistory();
+                            if (!context.mounted) return;
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text('Scan history cleared'),
+                              ),
+                            );
+                          },
+                          icon: const Icon(Icons.delete_outline_rounded,
+                              size: 20, color: AppColors.textSecondary),
+                          label: const Text(
+                            'Clear history',
+                            style: TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.textSecondary,
                             ),
                           ),
                         ),
@@ -465,9 +757,131 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   style: TextStyle(fontSize: 10, color: AppColors.textHint)),
             ],
           ),
+          const SizedBox(height: 12),
+          Text(
+            ProfileCalculator.bmiExplanation(bmi),
+            style: const TextStyle(
+              fontSize: 12,
+              color: AppColors.textSecondary,
+              height: 1.4,
+            ),
+          ),
+          if (_profile != null &&
+              ProfileCalculator.estimateDailyEnergy(_profile!) != null) ...[
+            const SizedBox(height: 10),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: AppColors.primary.withValues(alpha: 0.06),
+                borderRadius: BorderRadius.circular(AppRadius.sm),
+              ),
+              child: Text(
+                ProfileCalculator.estimateDailyEnergy(_profile!)!.note,
+                style: const TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w500,
+                  color: AppColors.textPrimary,
+                ),
+              ),
+            ),
+          ],
         ],
       ),
     );
+  }
+
+  Widget _buildEditableSummaryCard({
+    required String title,
+    required IconData icon,
+    required VoidCallback onEdit,
+    required bool showEdit,
+    required List<Widget> children,
+  }) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(AppSpacing.lg),
+      decoration: BoxDecoration(
+        color: AppColors.card,
+        borderRadius: BorderRadius.circular(AppRadius.lg),
+        border: Border.all(color: AppColors.border),
+        boxShadow: AppShadows.soft,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(icon, size: 18, color: AppColors.primary),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  title,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.textPrimary,
+                  ),
+                ),
+              ),
+              if (showEdit) TextButton.icon(
+                onPressed: onEdit,
+                icon: const Icon(Icons.edit_outlined, size: 14),
+                label: const Text('Edit'),
+                style: TextButton.styleFrom(
+                  foregroundColor: AppColors.primary,
+                  visualDensity: VisualDensity.compact,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          ...children,
+        ],
+      ),
+    );
+  }
+
+  Widget _infoRow(String label, String value) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 6),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            width: 130,
+            child: Text(
+              label,
+              style: const TextStyle(
+                fontSize: 13,
+                color: AppColors.textSecondary,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ),
+          Expanded(
+            child: Text(
+              value,
+              style: const TextStyle(
+                fontSize: 13,
+                color: AppColors.textPrimary,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  String _formatTimestamp(DateTime dt) {
+    final local = dt.toLocal();
+    final y = local.year.toString().padLeft(4, '0');
+    final m = local.month.toString().padLeft(2, '0');
+    final d = local.day.toString().padLeft(2, '0');
+    final hh = local.hour.toString().padLeft(2, '0');
+    final mm = local.minute.toString().padLeft(2, '0');
+    return '$y-$m-$d $hh:$mm';
   }
 
   Color _bmiColor(String label) {

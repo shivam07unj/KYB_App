@@ -30,10 +30,10 @@ class _SplashScreenState extends State<SplashScreen> {
     }
 
     // Logged in — check if onboarding is done
-    final hasProfile = await UserProfileService().hasProfile();
+    final completed = await UserProfileService().isOnboardingCompleted();
     if (!mounted) return;
 
-    if (hasProfile) {
+    if (completed) {
       Navigator.of(context).pushReplacementNamed('/main');
     } else {
       Navigator.of(context).pushReplacementNamed('/onboarding');

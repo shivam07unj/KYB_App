@@ -42,6 +42,19 @@ class IngredientParser {
     caseSensitive: false,
   );
 
+  static final Set<String> _sectionHeadings = {
+    'soup', 'powder', 'seasoning', 'sauce', 'topping', 'noodle', 'base',
+  };
+  static final Set<String> _functionalClasses = {
+    'acidity regulator', 'thickener', 'stabilizer', 'emulsifier',
+    'antioxidant', 'flavour enhancer', 'colour', 'preservative',
+    'raising agent', 'humectant', 'firming agent',
+  };
+  static final RegExp _functionalClassPrefix = RegExp(
+    r'^(?:acidity\s+regulator|thickener|stabilizer|emulsifier|antioxidant|flavour\s+enhancer|colour|preservative|raising\s+agent|humectant|firming\s+agent)(?:\s+\([^)]*\))?\s*$',
+    caseSensitive: false,
+  );
+
   ParseResult parse(String rawText) {
     if (rawText.trim().isEmpty) {
       return const ParseResult(matched: [], unmatched: []);
@@ -56,7 +69,7 @@ class IngredientParser {
     // definite ingredients (AllergenDetector parses them from untouched rawText).
     text = text.replaceAll(_advisoryClauseRegex, ',');
     // Expand parenthesised sub-ingredient lists into comma-separated tokens.
-    text = text.replaceAll(RegExp(r'[\(\)\[\]]'), ',');
+    text = text.replaceAll(RegExp(r'[{}\[\]()]'), ',');
     // Remove sentence-ending periods (e.g. after items) while keeping decimals.
     text = text.replaceAllMapped(
       RegExp(r'([a-z])\.([a-z])'),
@@ -73,6 +86,7 @@ class IngredientParser {
         RegExp(r'\b(?:e|ins)\s*(\d{3,4}[a-z]?)\b', caseSensitive: false);
 
     final matchedIds = <String>{};
+    final unmatchedKeys = <String>{};
     final tokens = text.split(',');
 
     for (final token in tokens) {
@@ -83,6 +97,13 @@ class IngredientParser {
           .replaceAll(RegExp(r'\s+'), ' ');
 
       if (clean.isEmpty || clean.length < 3) continue;
+
+      // These are section labels or functional class descriptors, not
+      // ingredients. Their parenthesized contents remain separate tokens.
+      final normalized = _normalizePlural(clean);
+      if (_sectionHeadings.contains(normalized)) continue;
+      if (_functionalClasses.contains(normalized) ||
+          _functionalClassPrefix.hasMatch(normalized)) continue;
       if (RegExp(r'^\d+(\.\d+)?%?$').hasMatch(clean)) continue;
       if (_freeFromClaimRegex.hasMatch(clean)) continue;
       // Strip inline free-from qualifiers (e.g. "gluten-free oats" -> "oats",
@@ -117,7 +138,10 @@ class IngredientParser {
               matchedIds.add(ingredient.id);
             }
           } else {
-            unmatched.add(match.group(0)!.trim());
+          final unknownCode = match.group(0)!.trim();
+          if (unmatchedKeys.add(unknownCode.toLowerCase())) {
+            unmatched.add(unknownCode);
+          }
           }
         }
         continue;
@@ -131,7 +155,7 @@ class IngredientParser {
         }
       } else {
         if (!clean.contains(RegExp(r'\d'))) {
-          unmatched.add(clean);
+          if (unmatchedKeys.add(normalized)) unmatched.add(normalized);
         }
       }
     }
@@ -140,13 +164,21 @@ class IngredientParser {
   }
 
   IngredientModel? _lookupByNameOrAlias(String token) {
-    final direct = _db.getByName(token) ?? _db.getByAlias(token);
+    final normalized = _normalizePlural(token);
+    final direct = _db.getByName(normalized) ?? _db.getByAlias(normalized);
     if (direct != null) return direct;
     if (token.contains('-')) {
       final unhyphenated = token.replaceAll('-', ' ').replaceAll(RegExp(r'\s+'), ' ').trim();
       return _db.getByName(unhyphenated) ?? _db.getByAlias(unhyphenated);
     }
     return null;
+  }
+
+  String _normalizePlural(String token) {
+    final value = token.trim().toLowerCase();
+    if (value == 'lecithins') return 'lecithin';
+    if (value == 'carbonates') return 'carbonate';
+    return value;
   }
 }
 

@@ -1,11 +1,11 @@
 {
-    "name": "kyb_app",
-    "short_name": "kyb_app",
+    "name": "Know Your Bite",
+    "short_name": "KYB",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#FFFFFF",
     "theme_color": "#1FAF38",
-    "description": "A new Flutter project.",
+    "description": "Know what is in your food.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

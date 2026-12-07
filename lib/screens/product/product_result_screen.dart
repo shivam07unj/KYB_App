@@ -8,8 +8,12 @@ import '../../widgets/info_card.dart';
 import '../../models/analysis_result.dart';
 import '../../models/product_model.dart';
 import '../../models/verdict.dart';
+import '../../models/user_profile_model.dart';
+import '../../services/allergy_checker.dart';
 import '../../services/api_service.dart';
+import '../../services/goal_evaluator.dart';
 import '../../services/history_service.dart';
+import '../../services/meal_recommendation_service.dart';
 import '../../services/user_profile_service.dart';
 import '../../widgets/result/nova_score_card.dart';
 import '../../widgets/result/nutri_score_widget.dart';
@@ -19,6 +23,11 @@ import '../../widgets/result/nutrition_section.dart';
 import '../../widgets/result/nutrition_table_widget.dart';
 import '../../engine/scorer.dart';
 import '../../models/nutrition_flag.dart';
+import '../../data/db_loader.dart';
+import '../../models/ingredient_model.dart';
+import '../../widgets/result/ingredient_detail_sheet.dart';
+import '../../services/auth_service.dart';
+import '../auth/login_screen.dart';
 
 class ProductResultScreen extends StatefulWidget {
   final ProductModel product;
@@ -34,6 +43,7 @@ class _ProductResultScreenState extends State<ProductResultScreen> {
   bool _saving = false;
   late ProductModel _displayProduct;
   bool _hasPersonalData = false;
+  UserProfileModel? _userProfile;
 
   ProductModel get product => _displayProduct;
 
@@ -52,6 +62,7 @@ class _ProductResultScreenState extends State<ProductResultScreen> {
     if (!mounted) return;
     setState(() {
       _displayProduct = refreshed;
+      _userProfile = profile;
       _hasPersonalData = profile.hasPersonalData;
     });
   }
@@ -104,13 +115,46 @@ class _ProductResultScreenState extends State<ProductResultScreen> {
   String _generateSummarySentence() {
     if (product.analysis == null) return 'Review the ingredients below for details.';
     final a = product.analysis!;
-    if (a.novaScore == 4 && a.healthScore < 50) return 'This is a heavily processed product with concerning additives.';
-    if (a.allergens.isNotEmpty) return 'Contains ${a.allergens.join(', ')}. Check if this affects you.';
+    final displayNova = _effectiveDisplayNova(a);
+    if (displayNova == 4 && a.healthScore < 50) return 'This is a heavily processed product with concerning additives.';
     final hasRedFlags = a.nutritionFlags.any((f) => f.severity == NutritionSeverity.red);
     final redFlagNames = a.nutritionFlags.where((f) => f.severity == NutritionSeverity.red).map((f) => f.label.toLowerCase()).join(' and ');
-    if (hasRedFlags && a.novaScore >= 3) return 'High in $redFlagNames and moderately processed.';
+    if (hasRedFlags && displayNova >= 3) return 'High in $redFlagNames and moderately processed.';
     if (a.healthScore >= 75) return 'Relatively clean ingredient list. ${a.safeCount} safe ingredients found.';
     return 'Mixed profile — review the ingredients below for details.';
+  }
+
+  /// UI-only NOVA consistency: does not alter stored analysis score.
+  int _effectiveDisplayNova(AnalysisResult a) {
+    final text = [
+      ...a.ingredients.map((i) => i.name),
+      ...a.unknownIngredients,
+      ...(a.offData?.additivesTags ?? const <String>[]),
+    ].join(' ').toLowerCase();
+
+    final industrialMatches = RegExp(r'\be(?:1|4)\d{2}[a-z]?\b')
+        .allMatches(text)
+        .map((m) => m.group(0)!)
+        .toSet();
+
+    int nova = a.novaScore;
+    if (industrialMatches.length >= 2) {
+      if (nova < 4) nova = 4;
+    } else if (industrialMatches.isNotEmpty || a.offData?.novaGroup != null) {
+      final offNova = a.offData?.novaGroup ?? 0;
+      final floor = offNova >= 4 ? 4 : 3;
+      if (nova < floor) nova = floor;
+    }
+    return nova.clamp(1, 4);
+  }
+
+  String? _nutriScoreSourceNote(AnalysisResult a) {
+    final offGrade = a.offData?.nutriScoreGrade?.trim().toLowerCase() ?? '';
+    if (a.nutriScore.isNotEmpty &&
+        (offGrade.isEmpty || offGrade == 'unknown' || offGrade == 'not-applicable')) {
+      return 'calculated by KYB';
+    }
+    return null;
   }
 
   @override
@@ -360,10 +404,14 @@ class _ProductResultScreenState extends State<ProductResultScreen> {
           ),
 
           SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.all(AppSpacing.xl),
-              child: Column(
-                children: [
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 640),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: 16, vertical: 20),
+                  child: Column(
+                    children: [
                   // Badges row
                   if (product.analysis != null)
                     Container(
@@ -565,6 +613,15 @@ class _ProductResultScreenState extends State<ProductResultScreen> {
                                       ),
                                     ),
                                   ],
+                                  const SizedBox(height: 6),
+                                  const Text(
+                                    'Never assume a meal is allergen- or restriction-safe solely because an ingredient was not detected or listed.',
+                                    style: TextStyle(
+                                      fontSize: 11,
+                                      fontStyle: FontStyle.italic,
+                                      color: AppColors.textSecondary,
+                                    ),
+                                  ),
                                 ],
                               ),
                             ),
@@ -601,19 +658,37 @@ class _ProductResultScreenState extends State<ProductResultScreen> {
 
                   // 3c. PERSONAL VERDICT OR SETUP BANNER
                   _buildPersonalSection(),
+                  if (product.analysis != null &&
+                      _userProfile != null &&
+                      (product.analysis!.isMealEstimate ||
+                          _userProfile!.hasPersonalData ||
+                          _userProfile!.hasHealthData)) ...[
+                    const SizedBox(height: AppSpacing.md),
+                    _buildPersonalizedNutritionContext(
+                      product.analysis!,
+                      _userProfile!,
+                    ),
+                  ],
                   const SizedBox(height: AppSpacing.md),
 
                   if (product.analysis != null) ...[
                     // 4. ALLERGEN BANNER (only if not empty)
                     if (product.analysis!.allergens.isNotEmpty) ...[
-                      AllergenBanner(allergens: product.analysis!.allergens),
+                      AllergenBanner(
+                        allergens: product.analysis!.allergens,
+                        userAllergies: _userProfile?.allergies ?? const [],
+                      ),
                       const SizedBox(height: AppSpacing.md),
                     ],
 
                     // 5. NOVA + NUTRI-SCORE
-                    NovaScoreCard(novaScore: product.analysis!.novaScore),
+                    NovaScoreCard(
+                        novaScore: _effectiveDisplayNova(product.analysis!)),
                     const SizedBox(height: AppSpacing.md),
-                    NutriScoreWidget(score: product.analysis!.nutriScore),
+                    NutriScoreWidget(
+                      score: product.analysis!.nutriScore,
+                      sourceNote: _nutriScoreSourceNote(product.analysis!),
+                    ),
                     if (product.analysis!.offData != null &&
                         product.analysis!.offData!.isNotEmpty) ...[
                       const SizedBox(height: AppSpacing.md),
@@ -739,6 +814,8 @@ class _ProductResultScreenState extends State<ProductResultScreen> {
               ),
             ),
           ),
+        ),
+      ),
         ],
       ),
     );
@@ -898,9 +975,9 @@ class _ProductResultScreenState extends State<ProductResultScreen> {
         if (!_hasPersonalData) ...[
           const SizedBox(height: AppSpacing.md),
           GestureDetector(
-            onTap: () => Navigator.of(context)
-                .pushNamed('/onboarding')
-                .then((_) => _refreshForCurrentProfile()),
+            onTap: () => AuthService().isLoggedIn
+                ? Navigator.of(context).pushNamed('/onboarding').then((_) => _refreshForCurrentProfile())
+                : Navigator.of(context).pushNamed('/login', arguments: AuthReturnDestination(route: '/product', arguments: widget.product)),
             child: Container(
               width: double.infinity,
               padding: const EdgeInsets.all(AppSpacing.base),
@@ -949,20 +1026,41 @@ class _ProductResultScreenState extends State<ProductResultScreen> {
   }
 
   Widget _buildOffCrossCheckCard(OffCrossCheck off) {
+    final result = product.analysis;
     final parts = <String>[
       if (off.novaGroup != null) 'NOVA ${off.novaGroup}',
       if (off.nutriScoreGrade != null && off.nutriScoreGrade!.isNotEmpty)
         'Nutri-Score ${off.nutriScoreGrade!.toUpperCase()}',
     ];
-    final cleanTags = (List<String> tags) => tags
-        .map((t) => t.contains(':') ? t.split(':').last : t)
-        .map((t) => t.replaceAll('-', ' '))
-        .where((t) => t.isNotEmpty)
-        .toList();
+    String cleanTag(String tag) {
+      var value = tag.trim();
+      if (value.startsWith('en:')) value = value.substring(3);
+      value = value.replaceAll('-', ' ').replaceAll('_', ' ').trim();
+      return value.isEmpty ? '' : value[0].toUpperCase() + value.substring(1);
+    }
+    final cleanTags = (List<String> tags) => tags.map(cleanTag).where((t) => t.isNotEmpty).toList();
 
     final additives = cleanTags(off.additivesTags);
     final allergens = cleanTags(off.allergensTags);
     final analysisTags = cleanTags(off.ingredientsAnalysisTags);
+    final traces = cleanTags(off.tracesTags);
+    final db = IngredientDB();
+    final additiveRows = off.additivesTags.map((raw) {
+      final code = cleanTag(raw).replaceAll(' ', '').toUpperCase();
+      final baseCode = code.replaceFirst(RegExp(r'[A-Z]{1,2}$'), '');
+      final ingredient = db.getByCode(code) ?? db.getByCode(baseCode);
+      return (code: code, ingredient: ingredient);
+    }).toList();
+    final detectedAllergens = (result?.allergens ?? const <String>[])
+        .map((e) => e.toLowerCase()).toSet();
+    final offAllergens = off.allergensTags.map((t) => cleanTag(t).toLowerCase()).toList();
+    final missed = offAllergens.where((a) => !detectedAllergens.contains(a)).toList();
+    final userAllergies = (_userProfile?.allergies ?? const <String>[])
+        .map((a) => a.toLowerCase()).toSet();
+    final offNova = off.novaGroup?.toString() ?? 'unknown';
+    final kybNova = result?.novaScore.toString() ?? 'unknown';
+    final vegOff = analysisTags.firstWhere((t) => t.toLowerCase().contains('vegetarian'), orElse: () => 'not provided');
+    final vegKyb = result == null ? 'unknown' : result.isVegetarian ? 'yes' : 'no';
 
     return Container(
       width: double.infinity,
@@ -985,7 +1083,7 @@ class _ProductResultScreenState extends State<ProductResultScreen> {
                   borderRadius: BorderRadius.circular(AppRadius.full),
                 ),
                 child: const Text(
-                  'OFF data',
+                  'OFF reports',
                   style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
@@ -1009,7 +1107,7 @@ class _ProductResultScreenState extends State<ProductResultScreen> {
           if (parts.isNotEmpty) ...[
             const SizedBox(height: 8),
             Text(
-              parts.join(' • '),
+              'OFF reports: ${parts.join(' • ')}',
               style: const TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
@@ -1017,26 +1115,40 @@ class _ProductResultScreenState extends State<ProductResultScreen> {
               ),
             ),
           ],
-          if (additives.isNotEmpty) ...[
-            const SizedBox(height: 6),
-            Text(
-              'Additives tags: ${additives.join(', ')}',
-              style: const TextStyle(
-                fontSize: 12,
-                color: AppColors.textSecondary,
-              ),
-            ),
+          if (additiveRows.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            const Text('Additives (from Open Food Facts)', style: TextStyle(fontWeight: FontWeight.w700)),
+            ...additiveRows.map((row) {
+              final ing = row.ingredient;
+              final color = ing == null ? AppColors.textHint : _riskColor(ing.risk);
+              return ListTile(
+                dense: true, contentPadding: EdgeInsets.zero,
+                leading: Icon(Icons.circle, size: 10, color: color),
+                title: Text(ing == null ? '${row.code} - Not in KYB database' : '${row.code} - ${ing.name} (${ing.type})', style: TextStyle(color: color)),
+                onTap: ing == null || result == null ? null : () => IngredientDetailSheet.show(context, ing, result),
+              );
+            }),
           ],
           if (allergens.isNotEmpty) ...[
             const SizedBox(height: 4),
             Text(
-              'Allergens tags: ${allergens.join(', ')}',
+              'OFF vs KYB',
               style: const TextStyle(
                 fontSize: 12,
                 color: AppColors.textSecondary,
               ),
             ),
           ],
+          Wrap(spacing: 6, children: [
+            _offChip('NOVA $offNova vs $kybNova'),
+            _offChip('Vegetarian $vegOff vs $vegKyb'),
+            _offChip('Allergens ${allergens.length} vs ${result?.allergens.length ?? 0}'),
+          ]),
+          ...missed.map((a) {
+            final prominent = userAllergies.any((u) => a.contains(u) || u.contains(a));
+            return Container(margin: const EdgeInsets.only(top: 6), padding: const EdgeInsets.all(8), decoration: BoxDecoration(color: AppColors.warning.withOpacity(prominent ? .2 : .08), borderRadius: BorderRadius.circular(8), border: prominent ? Border.all(color: AppColors.warning) : null), child: Text('Open Food Facts also lists $a. KYB did not detect it; check the label.', style: TextStyle(color: AppColors.warning, fontWeight: prominent ? FontWeight.w700 : FontWeight.w500)));
+          }),
+          if (traces.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 6), child: Text('May contain (traces): ${traces.join(', ')}', style: const TextStyle(fontSize: 12, color: AppColors.textSecondary))),
           if (analysisTags.isNotEmpty) ...[
             const SizedBox(height: 4),
             Text(
@@ -1059,6 +1171,14 @@ class _ProductResultScreenState extends State<ProductResultScreen> {
       ),
     );
   }
+
+  Widget _offChip(String label) => Chip(label: Text(label, style: const TextStyle(fontSize: 10)), visualDensity: VisualDensity.compact, padding: EdgeInsets.zero);
+
+  Color _riskColor(RiskLevel risk) => switch (risk) {
+    RiskLevel.safe => AppColors.success,
+    RiskLevel.caution => AppColors.warning,
+    RiskLevel.avoid => AppColors.error,
+  };
 
   Widget _buildScoreBreakdownRow(dynamic breakdown) {
     final nutritionText =
@@ -1143,4 +1263,202 @@ class _ProductResultScreenState extends State<ProductResultScreen> {
     );
   }
 
+  Widget _buildPersonalizedNutritionContext(
+    AnalysisResult analysis,
+    UserProfileModel profile,
+  ) {
+    final report = MealRecommendationService.evaluate(
+      analysis: analysis,
+      profile: profile,
+    );
+    final goalEval = report.goalEvaluation;
+    final meal = report.nutrition;
+    final allergy = report.allergyReport;
+
+    final String pillText = goalEval.personalizedScore != null
+        ? 'Goal fit ${goalEval.personalizedScore}/100'
+        : 'Goal fit N/A';
+
+    Widget macroChip(String label, String val) {
+      return Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+        decoration: BoxDecoration(
+          color: AppColors.background,
+          borderRadius: BorderRadius.circular(AppRadius.sm),
+          border: Border.all(color: AppColors.border),
+        ),
+        child: Text(
+          '$label $val',
+          style: const TextStyle(
+            fontSize: 11.5,
+            fontWeight: FontWeight.w600,
+            color: AppColors.textPrimary,
+          ),
+        ),
+      );
+    }
+
+    Widget compactExpansion(String title, List<String> items) {
+      if (items.isEmpty) return const SizedBox.shrink();
+      final preview = items.take(2).toList();
+      return Theme(
+        data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+        child: ExpansionTile(
+          tilePadding: EdgeInsets.zero,
+          childrenPadding: const EdgeInsets.only(bottom: 6),
+          dense: true,
+          initiallyExpanded: false,
+          title: Text(
+            title,
+            style: const TextStyle(
+              fontSize: 12.5,
+              fontWeight: FontWeight.w700,
+              color: AppColors.textPrimary,
+            ),
+          ),
+          children: preview
+              .map(
+                (item) => Align(
+                  alignment: Alignment.centerLeft,
+                  child: Padding(
+                    padding: const EdgeInsets.only(bottom: 4),
+                    child: Text(
+                      '• $item',
+                      style: const TextStyle(
+                        fontSize: 12,
+                        color: AppColors.textSecondary,
+                        height: 1.35,
+                      ),
+                    ),
+                  ),
+                ),
+              )
+              .toList(),
+        ),
+      );
+    }
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppColors.card,
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: AppShadows.soft,
+        border: Border.all(color: AppColors.border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Expanded(
+                child: Text(
+                  'Your goal fit',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.textPrimary,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                decoration: BoxDecoration(
+                  color: Colors.blueGrey.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(AppRadius.full),
+                ),
+                child: Text(
+                  pillText,
+                  style: TextStyle(
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w700,
+                    color: Colors.blueGrey.shade700,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          Text(
+            goalEval.summaryHeadline,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              fontSize: 12.5,
+              color: AppColors.textSecondary,
+            ),
+          ),
+          if (meal.caloriesKcal != null ||
+              meal.proteinG != null ||
+              meal.fiberG != null ||
+              meal.sodiumMg != null) ...[
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                if (meal.caloriesKcal != null)
+                  macroChip(
+                      'Energy', '${meal.caloriesKcal!.toStringAsFixed(0)} kcal'),
+                if (meal.proteinG != null)
+                  macroChip('Protein', '${meal.proteinG!.toStringAsFixed(1)} g'),
+                if (meal.fiberG != null)
+                  macroChip('Fibre', '${meal.fiberG!.toStringAsFixed(1)} g'),
+                if (meal.sodiumMg != null)
+                  macroChip('Sodium', '${meal.sodiumMg!.toStringAsFixed(0)} mg'),
+              ],
+            ),
+          ],
+          if (allergy.alerts.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Text(
+              allergy.alerts.first.explanation,
+              style: const TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+                color: AppColors.textPrimary,
+              ),
+            ),
+          ],
+          compactExpansion('Considerations', goalEval.considerations),
+          compactExpansion('Suggestions', goalEval.suggestions),
+          if (goalEval.dailyContributionPct.isNotEmpty)
+            Theme(
+              data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+              child: ExpansionTile(
+                tilePadding: EdgeInsets.zero,
+                childrenPadding: const EdgeInsets.only(bottom: 4),
+                dense: true,
+                initiallyExpanded: false,
+                title: const Text(
+                  'Details',
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.textSecondary,
+                  ),
+                ),
+                children: [
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      'Daily target contribution: ${goalEval.dailyContributionPct.entries.map((e) => '${e.key} ~${e.value}%').join(' • ')}',
+                      style: const TextStyle(
+                        fontSize: 12,
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
 }

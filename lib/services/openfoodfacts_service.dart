@@ -21,6 +21,7 @@ class OFFProduct {
   final List<String> ingredientsTags;
   final int? novaGroup;
   final String? nutriscoreGrade;
+  final bool ingredientsNotInEnglish;
 
   const OFFProduct({
     required this.name,
@@ -35,6 +36,7 @@ class OFFProduct {
     this.ingredientsTags = const [],
     this.novaGroup,
     this.nutriscoreGrade,
+    this.ingredientsNotInEnglish = false,
   });
 
   Map<String, dynamic> toJson() => {
@@ -50,6 +52,7 @@ class OFFProduct {
         'ingredients_tags': ingredientsTags,
         if (novaGroup != null) 'nova_group': novaGroup,
         if (nutriscoreGrade != null) 'nutriscore_grade': nutriscoreGrade,
+        if (ingredientsNotInEnglish) 'ingredients_not_in_english': true,
       };
 
   factory OFFProduct.fromJson(Map<String, dynamic> json) {
@@ -68,6 +71,8 @@ class OFFProduct {
           List<String>.from(json['ingredients_tags'] as List? ?? []),
       novaGroup: (json['nova_group'] as num?)?.toInt(),
       nutriscoreGrade: json['nutriscore_grade'] as String?,
+      ingredientsNotInEnglish:
+          json['ingredients_not_in_english'] as bool? ?? false,
     );
   }
 }
@@ -202,16 +207,19 @@ class OpenFoodFactsService {
     }
 
     final product = body['product'] as Map<String, dynamic>? ?? {};
+    final lang = _str(product['lang'])?.toLowerCase();
+    final ingredientsEn = _str(product['ingredients_text_en']);
+    final rawIngredients = _str(product['ingredients_text']);
+    final notInEnglish =
+        ingredientsEn == null && rawIngredients != null && lang != null && lang != 'en';
 
     final parsed = OFFProduct(
-      name: _str(product['product_name']) ??
-          _str(product['product_name_en']) ??
+      name: _str(product['product_name_en']) ??
+          _str(product['product_name']) ??
           '',
       brand: _str(product['brands']) ?? '',
       imageUrl: _str(product['image_front_url']) ?? _str(product['image_url']),
-      ingredientsText: _str(product['ingredients_text']) ??
-          _str(product['ingredients_text_en']) ??
-          '',
+      ingredientsText: ingredientsEn ?? (notInEnglish ? '' : (rawIngredients ?? '')),
       nutriments:
           Map<String, dynamic>.from(product['nutriments'] as Map? ?? {}),
       additivesTags: _strList(product['additives_tags']),
@@ -222,6 +230,7 @@ class OpenFoodFactsService {
       ingredientsTags: _strList(product['ingredients_tags']),
       novaGroup: _parseInt(product['nova_group']),
       nutriscoreGrade: _str(product['nutriscore_grade'])?.toUpperCase(),
+      ingredientsNotInEnglish: notInEnglish,
     );
 
     await _writeBarcodeCache(cleanBarcode, parsed);
@@ -366,60 +375,118 @@ class OpenFoodFactsService {
     return results;
   }
 
-  /// Searches OpenFoodFacts for [query].
+  static const _searchFields =
+      'code,product_name,product_name_en,brands,image_front_small_url,ingredients_text_en,lang,countries_tags,allergens_tags';
+
+  final Map<String, List<SearchResultModel>> _searchSessionCache = {};
+
+  /// Searches OpenFoodFacts for [query] in two passes:
+  ///   1. Products sold in India (`countries_tags_en=india`), sorted by
+  ///      popularity (`sort_by=unique_scans_n`), `page_size=40`.
+  ///   2. If fewer than 6 usable English results, falls back to a global search
+  ///      (`sort_by=unique_scans_n`, `page_size=40`) and merges unique codes.
   ///
-  /// Returns up to 8 [SearchResultModel] results.
-  /// Gracefully returns an empty list on errors or timeouts to prevent UI crashes.
+  /// Retries once on transient 503/429 within the 8-second cap and caches
+  /// session results to avoid redundant OFF calls.
   Future<List<SearchResultModel>> searchProducts(String query) async {
     final trimmed = query.trim();
     if (trimmed.isEmpty) return [];
 
-    // Attempt 1: Precise search
-    List<SearchResultModel> results = await _executeSearch(trimmed);
+    final cacheKey = trimmed.toLowerCase();
+    final cached = _searchSessionCache[cacheKey];
+    if (cached != null) return cached;
 
-    // Attempt 2: Fuzzy Fallback (if no results and original had special chars)
-    if (results.isEmpty && trimmed.contains(RegExp(r'[^a-zA-Z0-9 ]'))) {
-      final flattened = trimmed
-          .replaceAll(RegExp(r'[^a-zA-Z0-9 ]'), ' ')
-          .replaceAll(RegExp(r'\s+'), ' ');
-      if (flattened != trimmed) {
-        results = await _executeSearch(flattened);
-      }
+    final deadline = DateTime.now().add(networkTimeout);
+
+    // Pass 1: India-filtered popularity search
+    final indiaResults =
+        await _executeSearch(trimmed, indiaOnly: true, deadline: deadline);
+    if (indiaResults.length >= 6) {
+      _searchSessionCache[cacheKey] = indiaResults;
+      return indiaResults;
     }
 
-    return results;
+    // Pass 2: Global popularity fallback if < 6 usable India results
+    final globalResults =
+        await _executeSearch(trimmed, indiaOnly: false, deadline: deadline);
+    final seenCodes = <String>{for (final r in indiaResults) r.code};
+    final merged = <SearchResultModel>[...indiaResults];
+    for (final r in globalResults) {
+      if (seenCodes.add(r.code)) {
+        merged.add(r);
+      }
+    }
+    _searchSessionCache[cacheKey] = merged;
+    return merged;
   }
 
-  Future<List<SearchResultModel>> _executeSearch(String query) async {
-    final uri =
-        Uri.parse('https://world.openfoodfacts.org/cgi/search.pl').replace(
-      queryParameters: {
-        'search_terms': query,
-        'search_simple': '1',
-        'action': 'process',
-        'json': '1',
-        'page_size': '24',
-      },
-    );
+  Future<List<SearchResultModel>> _executeSearch(
+    String query, {
+    required bool indiaOnly,
+    required DateTime deadline,
+  }) async {
+    final params = <String, String>{
+      'search_terms': query,
+      'search_simple': '1',
+      'action': 'process',
+      'json': '1',
+      'page_size': '40',
+      'sort_by': 'unique_scans_n',
+      'fields': _searchFields,
+      if (indiaOnly) 'countries_tags_en': 'india',
+    };
+    final uri = Uri.parse('https://world.openfoodfacts.org/cgi/search.pl')
+        .replace(queryParameters: params);
+
+    http.Response? response;
+    for (int attempt = 0; attempt < 2; attempt++) {
+      final remaining = deadline.difference(DateTime.now());
+      if (remaining <= const Duration(milliseconds: 200)) {
+        throw Exception(
+          'Could not reach Open Food Facts within 8 seconds. Please check your connection and try again.',
+        );
+      }
+      try {
+        response = await _client
+            .get(uri, headers: {'User-Agent': _userAgent})
+            .timeout(remaining);
+      } catch (_) {
+        throw Exception(
+          'Could not reach Open Food Facts within 8 seconds. Please check your connection and try again.',
+        );
+      }
+
+      if (response.statusCode == 200) break;
+      if ((response.statusCode == 503 || response.statusCode == 429) &&
+          attempt == 0 &&
+          deadline.difference(DateTime.now()) >
+              const Duration(milliseconds: 800)) {
+        await Future.delayed(const Duration(milliseconds: 400));
+        continue;
+      }
+      if (response.statusCode == 503 || response.statusCode == 429) {
+        throw Exception(
+          'Open Food Facts is temporarily busy (${response.statusCode}). Please wait a moment and tap Try again.',
+        );
+      }
+      throw Exception(
+        'Open Food Facts search is temporarily unavailable (HTTP ${response.statusCode}).',
+      );
+    }
 
     try {
-      final response = await _client
-          .get(uri, headers: {'User-Agent': _userAgent})
-          .timeout(networkTimeout);
-
-      if (response.statusCode == 200) {
-        final body = json.decode(response.body) as Map<String, dynamic>;
-        final products = body['products'] as List<dynamic>? ?? [];
-        return products
-            .map((p) => SearchResultModel.fromJson(p as Map<String, dynamic>))
-            .where((p) => p.code.isNotEmpty && p.productName != 'Unknown Product')
-            .take(8)
-            .toList();
-      }
+      final body = json.decode(response!.body) as Map<String, dynamic>;
+      final products = body['products'] as List<dynamic>? ?? [];
+      return products
+          .whereType<Map<String, dynamic>>()
+          .map(SearchResultModel.fromJson)
+          .where((p) => p.isUsable)
+          .toList();
     } catch (_) {
-      // Quietly return empty on network/json errors
+      throw Exception(
+        'Received an unexpected response from Open Food Facts. Please try again.',
+      );
     }
-    return [];
   }
 
   // ── Cache helpers ─────────────────────────────────────────────

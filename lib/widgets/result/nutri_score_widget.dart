@@ -3,8 +3,13 @@ import '../../../theme/app_theme.dart';
 
 class NutriScoreWidget extends StatelessWidget {
   final String score;
+  final String? sourceNote;
 
-  const NutriScoreWidget({super.key, required this.score});
+  const NutriScoreWidget({
+    super.key,
+    required this.score,
+    this.sourceNote,
+  });
 
   static const _colors = {
     'A': Color(0xFF038141),
@@ -39,13 +44,28 @@ class NutriScoreWidget extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            'Nutri-Score',
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w600,
-              color: AppColors.textPrimary,
-            ),
+          Row(
+            children: [
+              const Text(
+                'Nutri-Score',
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.textPrimary,
+                ),
+              ),
+              if (sourceNote != null && sourceNote!.isNotEmpty) ...[
+                const SizedBox(width: 8),
+                Text(
+                  '($sourceNote)',
+                  style: const TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.textSecondary,
+                  ),
+                ),
+              ],
+            ],
           ),
           const SizedBox(height: AppSpacing.lg),
           Row(

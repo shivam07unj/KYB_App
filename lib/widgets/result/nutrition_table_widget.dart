@@ -14,7 +14,9 @@ class NutritionTableWidget extends StatelessWidget {
 
   NutritionSeverity _getSeverityFor(String label) {
     for (final flag in flags) {
-      if (flag.label.toLowerCase() == label.toLowerCase()) {
+      if (flag.label.toLowerCase() == label.toLowerCase() ||
+          (label.toLowerCase() == 'salt' &&
+              flag.nutrientKey == 'sodium_100g')) {
         return flag.severity;
       }
     }

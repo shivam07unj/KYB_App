@@ -51,16 +51,6 @@ class Personalizer {
     bool? nutritionAvailable,
   }) {
     final hasNutrition = nutritionAvailable ?? nutritionFlags.isNotEmpty;
-
-    if (!profile.hasPersonalData) {
-      return _resolveGeneralVerdict(
-        qualityScore: qualityScore,
-        ingredients: ingredients,
-        nutritionFlags: nutritionFlags,
-        hasNutrition: hasNutrition,
-      );
-    }
-
     final warnings = evaluate(
       ingredients: ingredients,
       nutritionFlags: nutritionFlags,
@@ -69,268 +59,36 @@ class Personalizer {
       allergenResult: allergenResult,
       nutritionAvailable: hasNutrition,
     );
-
-    final conditions = profile.healthConditions
-        .map((c) => c.toLowerCase().trim())
-        .where((c) => c.isNotEmpty)
-        .toSet();
-    final allergies = profile.allergies
-        .map((a) => a.toLowerCase().trim())
-        .where((a) => a.isNotEmpty)
-        .toList();
-
-    final detectedAllergens =
-        allergenResult ?? _allergenDetector.detectDetailed(ingredients, rawText);
-    final highStrictness = profile.strictness >= 75;
-
-    final avoidReasons = <String>[];
-    final cautionReasons = <String>[];
-
-    // ── Rule 1(a): Declared allergens in `contains` ──────────────
-    final handledGroups = <String>{};
-    for (final allergy in allergies) {
-      final group = AllergenDetector.resolveGroup(allergy);
-      if (group != null) {
-        if (!handledGroups.add(group)) continue;
-        if (detectedAllergens.contains.contains(group)) {
-          final src = detectedAllergens.containsSources[group] ?? group;
-          avoidReasons.add(
-            'Contains $group ($src): you listed a $allergy allergy',
-          );
-        } else if (detectedAllergens.mayContain.contains(group)) {
-          final src = detectedAllergens.mayContainSources[group] ?? group;
-          cautionReasons.add(
-            'May contain traces of $group ($src): you listed a $allergy allergy',
-          );
-        }
-      } else {
-        final custom = _allergenDetector.detectCustomAllergy(
-          allergy,
-          ingredients,
-          rawText,
-        );
-        if (custom.inContains) {
-          avoidReasons.add(
-            'Contains $allergy (${custom.source}): you listed a $allergy allergy',
-          );
-        } else if (custom.inMayContain) {
-          cautionReasons.add(
-            'May contain traces of $allergy (${custom.source}): you listed a $allergy allergy',
-          );
-        }
-      }
-    }
-
-    // Gluten allergy condition -> gluten/wheat group
-    if (conditions.any(
-      (c) =>
-          c.contains('gluten') ||
-          c.contains('celiac') ||
-          c.contains('coeliac'),
-    )) {
-      if (detectedAllergens.contains.contains('gluten/wheat')) {
-        final src =
-            detectedAllergens.containsSources['gluten/wheat'] ?? 'gluten';
-        avoidReasons.add(
-          'Contains gluten/wheat ($src): you have a gluten allergy',
-        );
-      } else if (detectedAllergens.mayContain.contains('gluten/wheat')) {
-        final src =
-            detectedAllergens.mayContainSources['gluten/wheat'] ?? 'gluten';
-        cautionReasons.add(
-          'May contain traces of gluten/wheat ($src): you have a gluten allergy',
-        );
-      }
-    }
-
-    // Lactose intolerance condition -> milk group (Caution unless milk allergy already listed)
-    if (conditions.any((c) => c.contains('lactose')) &&
-        !handledGroups.contains('milk')) {
-      if (detectedAllergens.contains.contains('milk')) {
-        final src = detectedAllergens.containsSources['milk'] ?? 'milk';
-        cautionReasons.add(
-          'Contains milk ($src): you have lactose intolerance',
-        );
-      } else if (detectedAllergens.mayContain.contains('milk')) {
-        final src = detectedAllergens.mayContainSources['milk'] ?? 'milk';
-        cautionReasons.add(
-          'May contain traces of milk ($src): you have lactose intolerance',
-        );
-      }
-    }
-
-    // ── Rule 1(b) & Rule 2: Condition-specific red/yellow flags ──
-    if (hasNutrition) {
-      void checkFlag({
-        required String nutrientKey,
-        required String displayName,
-        required String conditionText,
-        bool isSodiumMg = false,
-      }) {
-        final flag = _findFlag(nutritionFlags, nutrientKey: nutrientKey);
-        if (flag == null) return;
-        final amount = isSodiumMg
-            ? '${(flag.value * 1000).toStringAsFixed(0)} mg/100 g'
-            : '${_fmt(flag.value)} g/100 g';
-        if (flag.severity == NutritionSeverity.red) {
-          avoidReasons.add('$displayName $amount is high: $conditionText');
-        } else if (flag.severity == NutritionSeverity.yellow) {
-          if (highStrictness) {
-            avoidReasons.add(
-              '$displayName $amount is moderate (high strictness): $conditionText',
-            );
-          } else {
-            cautionReasons.add(
-              '$displayName $amount is moderate: $conditionText',
-            );
-          }
-        }
-      }
-
-      if (conditions.any((c) => c.contains('diabet'))) {
-        checkFlag(
-          nutrientKey: 'sugars_100g',
-          displayName: 'Sugar',
-          conditionText: 'you have diabetes',
-        );
-      }
-      if (conditions.any(
-          (c) => c.contains('hypertens') || c.contains('blood pressure'))) {
-        checkFlag(
-          nutrientKey: 'sodium_100g',
-          displayName: 'Sodium',
-          conditionText: 'you have hypertension',
-          isSodiumMg: true,
-        );
-      }
-      if (conditions.any((c) => c.contains('heart'))) {
-        checkFlag(
-          nutrientKey: 'sodium_100g',
-          displayName: 'Sodium',
-          conditionText: 'you have heart disease',
-          isSodiumMg: true,
-        );
-        checkFlag(
-          nutrientKey: 'saturated-fat_100g',
-          displayName: 'Saturated fat',
-          conditionText: 'you have heart disease',
-        );
-      }
-      if (conditions
-          .any((c) => c.contains('obes') || c.contains('overweight'))) {
-        checkFlag(
-          nutrientKey: 'fat_100g',
-          displayName: 'Fat',
-          conditionText: 'you selected weight management',
-        );
-        checkFlag(
-          nutrientKey: 'saturated-fat_100g',
-          displayName: 'Saturated fat',
-          conditionText: 'you selected weight management',
-        );
-      }
-    } else {
-      // Nutrition unavailable: condition proxies prevent Safe verdict (Caution, or Avoid if high strictness on top-3)
-      for (final w in warnings) {
-        if (w.type == PersonalWarningType.condition &&
-            w.estimatedFromIngredients) {
-          if (highStrictness && w.severity == WarningSeverity.avoid) {
-            avoidReasons.add('${w.target}: ${w.reason}');
-          } else {
-            cautionReasons.add('${w.target}: ${w.reason}');
-          }
-        }
-      }
-    }
-
-    // ── Rule 1(c): Quality score < 40 ────────────────────────────
-    if (qualityScore < 40) {
-      avoidReasons.add('Product Quality is $qualityScore/100 (below 40)');
-    } else if (qualityScore < 70) {
-      cautionReasons
-          .add('Product Quality is $qualityScore/100 (between 40 and 69)');
-    }
-
-    // ── Rule 2: No matched ingredients ("insufficient data") ─────
-    if (ingredients.isEmpty) {
-      cautionReasons.add(
-        'Insufficient data — no ingredients could be matched',
-      );
-    }
-
-    // ── Final Verdict precedence: AVOID -> CAUTION -> SAFE ───────
-    final Verdict verdict;
-    final List<String> reasons;
-    if (avoidReasons.isNotEmpty) {
-      verdict = Verdict.avoid;
-      reasons = _dedupeStrings([...avoidReasons, ...cautionReasons]);
-    } else if (cautionReasons.isNotEmpty) {
-      verdict = Verdict.caution;
-      reasons = _dedupeStrings(cautionReasons);
-    } else {
-      verdict = Verdict.safe;
-      reasons = [
-        'Product Quality is $qualityScore/100 with no relevant condition or allergen flags',
-      ];
-    }
+    final general = !profile.hasPersonalData;
+    final scoreReason = qualityScore < 40
+        ? 'Product Quality is $qualityScore/100 (below 40)'
+        : qualityScore < 70
+            ? 'Product Quality is $qualityScore/100 (between 40 and 69)'
+            : 'Product Quality is $qualityScore/100';
+    final reasons = <String>[
+      ...warnings.map((w) => w.displayReason),
+      if (qualityScore < 70 || (general && qualityScore < 80)) scoreReason,
+    ];
+    final hasMeasuredAvoid = warnings.any((w) =>
+        w.severity == WarningSeverity.avoid && w.measured);
+    final hasCaution = warnings.any((w) => w.severity == WarningSeverity.caution) ||
+        ingredients.isEmpty || qualityScore < 70 ||
+        (general && !hasNutrition && warnings.any((w) => !w.measured));
+    final verdict = hasMeasuredAvoid || qualityScore < 40
+        ? Verdict.avoid
+        : hasCaution
+            ? Verdict.caution
+            : Verdict.safe;
 
     return PersonalizationVerdictResult(
       verdict: verdict,
       verdictReasons: reasons,
       warnings: warnings,
-      isPersonal: true,
+      isPersonal: !general,
     );
   }
 
-  PersonalizationVerdictResult _resolveGeneralVerdict({
-    required int qualityScore,
-    required List<IngredientModel> ingredients,
-    required List<NutritionFlag> nutritionFlags,
-    required bool hasNutrition,
-  }) {
-    final reasons = <String>[];
-
-    if (qualityScore < 40) {
-      reasons.add('Product Quality is $qualityScore/100 (below 40)');
-    } else if (qualityScore < 70) {
-      reasons.add('Product Quality is $qualityScore/100 (between 40 and 69)');
-    } else {
-      reasons.add('Product Quality is $qualityScore/100');
-    }
-
-    if (ingredients.isEmpty) {
-      reasons.add('Insufficient data — no ingredients could be matched');
-    }
-
-    if (hasNutrition) {
-      for (final f in nutritionFlags) {
-        if (f.severity == NutritionSeverity.red) {
-          final amt = f.nutrientKey == 'sodium_100g'
-              ? '${(f.value * 1000).toStringAsFixed(0)} mg/100 g'
-              : '${_fmt(f.value)} g/100 g';
-          reasons.add('${f.label} $amt is high');
-        }
-      }
-    }
-
-    final Verdict verdict;
-    if (qualityScore < 40) {
-      verdict = Verdict.avoid;
-    } else if (qualityScore < 70 || ingredients.isEmpty) {
-      verdict = Verdict.caution;
-    } else {
-      verdict = Verdict.safe;
-    }
-
-    return PersonalizationVerdictResult(
-      verdict: verdict,
-      verdictReasons: _dedupeStrings(reasons),
-      warnings: const [],
-      isPersonal: false,
-    );
-  }
-
-  /// Structured evaluation returning `{type, severity, target, reason}`.
+  /// Structured evaluation returning `{type, severity, target, reason, measured}`.
   List<PersonalWarning> evaluate({
     required List<IngredientModel> ingredients,
     required List<NutritionFlag> nutritionFlags,
@@ -339,11 +97,20 @@ class Personalizer {
     AllergenDetectionResult? allergenResult,
     bool? nutritionAvailable,
   }) {
-    if (!profile.hasPersonalData) return const [];
-
     final hasNutrition = nutritionAvailable ?? nutritionFlags.isNotEmpty;
     final highStrictness = profile.strictness >= 75;
     final warnings = <PersonalWarning>[];
+    final general = !profile.hasPersonalData;
+    if (ingredients.isEmpty) {
+      warnings.add(const PersonalWarning(
+        type: PersonalWarningType.condition,
+        severity: WarningSeverity.caution,
+        target: 'Ingredients',
+        reason: 'Insufficient data — no ingredients could be matched',
+        measured: false,
+        conditions: ['general'],
+      ));
+    }
     final conditions = profile.healthConditions
         .map((c) => c.toLowerCase().trim())
         .where((c) => c.isNotEmpty)
@@ -356,190 +123,125 @@ class Personalizer {
     final detectedAllergens =
         allergenResult ?? _allergenDetector.detectDetailed(ingredients, rawText);
 
-    final userAllergyGroups = <String>{
-      for (final a in allergies)
-        if (AllergenDetector.resolveGroup(a) != null)
-          AllergenDetector.resolveGroup(a)!,
-    };
-
+    void addMeasured(NutritionFlag? flag, String condition, {bool sodiumMg = false}) {
+      if (flag == null || flag.severity == NutritionSeverity.green) return;
+      final amount = sodiumMg
+          ? '${(flag.value * 1000).toStringAsFixed(0)} mg/100 g'
+          : '${_fmt(flag.value)} g/100 g';
+      final severe = flag.severity == NutritionSeverity.red || highStrictness;
+      warnings.add(PersonalWarning(
+        type: PersonalWarningType.condition,
+        severity: severe ? WarningSeverity.avoid : WarningSeverity.caution,
+        target: flag.label,
+        reason: '${flag.label} $amount is ${flag.severity == NutritionSeverity.red ? 'high' : 'moderate'}',
+        measured: true,
+        conditions: [condition],
+      ));
+    }
     // ── Condition: Diabetes ──────────────────────────────────────
-    if (conditions.any((c) => c.contains('diabet'))) {
-      if (hasNutrition) {
-        final sugarFlag =
-            _findFlag(nutritionFlags, nutrientKey: 'sugars_100g');
-        if (sugarFlag != null &&
-            (sugarFlag.severity == NutritionSeverity.red ||
-                (highStrictness &&
-                    sugarFlag.severity == NutritionSeverity.yellow))) {
-          warnings.add(PersonalWarning(
-            type: PersonalWarningType.condition,
-            severity: WarningSeverity.avoid,
-            target: 'Sugar (${sugarFlag.value.toStringAsFixed(1)}g/100g)',
-            reason:
-                'Sugar ${sugarFlag.value.toStringAsFixed(1)} g/100 g is ${sugarFlag.severity == NutritionSeverity.red ? "high" : "moderate (strict)"}: you have diabetes.',
-          ));
-        }
-      }
-
-      for (final match in _taggedWithPosition(ingredients, 'sugar_source')) {
-        warnings.add(_buildConditionProxyWarning(
-          ing: match.ingredient,
-          index: match.index,
-          hasNutrition: hasNutrition,
-          nutrientWord: 'sugar',
-          conditionLabel: 'diabetes',
-        ));
-      }
-    }
-
     // ── Condition: Hypertension ──────────────────────────────────
-    if (conditions
-        .any((c) => c.contains('hypertens') || c.contains('blood pressure'))) {
-      if (hasNutrition) {
-        final sodiumFlag =
-            _findFlag(nutritionFlags, nutrientKey: 'sodium_100g');
-        if (sodiumFlag != null &&
-            (sodiumFlag.severity == NutritionSeverity.red ||
-                (highStrictness &&
-                    sodiumFlag.severity == NutritionSeverity.yellow))) {
-          warnings.add(PersonalWarning(
-            type: PersonalWarningType.condition,
-            severity: WarningSeverity.avoid,
-            target:
-                'Sodium (${(sodiumFlag.value * 1000).toStringAsFixed(0)}mg/100g)',
-            reason:
-                'Sodium ${(sodiumFlag.value * 1000).toStringAsFixed(0)} mg/100 g is ${sodiumFlag.severity == NutritionSeverity.red ? "high" : "moderate (strict)"}: you have hypertension.',
-          ));
-        }
-      }
-
-      for (final match in _taggedWithPosition(ingredients, 'sodium_source')) {
-        warnings.add(_buildConditionProxyWarning(
-          ing: match.ingredient,
-          index: match.index,
-          hasNutrition: hasNutrition,
-          nutrientWord: 'sodium',
-          conditionLabel: 'hypertension',
-        ));
-      }
-    }
-
     // ── Condition: Heart Disease ─────────────────────────────────
-    if (conditions.any((c) => c.contains('heart'))) {
-      if (hasNutrition) {
-        final sodiumFlag =
-            _findFlag(nutritionFlags, nutrientKey: 'sodium_100g');
-        if (sodiumFlag != null &&
-            (sodiumFlag.severity == NutritionSeverity.red ||
-                (highStrictness &&
-                    sodiumFlag.severity == NutritionSeverity.yellow))) {
-          warnings.add(PersonalWarning(
-            type: PersonalWarningType.condition,
-            severity: WarningSeverity.avoid,
-            target:
-                'Sodium (${(sodiumFlag.value * 1000).toStringAsFixed(0)}mg/100g)',
-            reason:
-                'Sodium ${(sodiumFlag.value * 1000).toStringAsFixed(0)} mg/100 g is high: you have heart disease.',
-          ));
-        }
-
-        final satFatFlag =
-            _findFlag(nutritionFlags, nutrientKey: 'saturated-fat_100g');
-        if (satFatFlag != null &&
-            (satFatFlag.severity == NutritionSeverity.red ||
-                (highStrictness &&
-                    satFatFlag.severity == NutritionSeverity.yellow))) {
-          warnings.add(PersonalWarning(
-            type: PersonalWarningType.condition,
-            severity: WarningSeverity.avoid,
-            target:
-                'Saturated Fat (${satFatFlag.value.toStringAsFixed(1)}g/100g)',
-            reason:
-                'Saturated fat ${satFatFlag.value.toStringAsFixed(1)} g/100 g is high: you have heart disease.',
-          ));
+    // ── Condition: Obesity ───────────────────────────────────────
+    if (hasNutrition) {
+      if (conditions.any((c) => c.contains('diabet'))) addMeasured(_findFlag(nutritionFlags, nutrientKey: 'sugars_100g'), 'diabetes');
+      if (conditions.any((c) => c.contains('hypertens') || c.contains('blood pressure'))) addMeasured(_findFlag(nutritionFlags, nutrientKey: 'sodium_100g'), 'hypertension', sodiumMg: true);
+      if (conditions.any((c) => c.contains('heart'))) {
+        addMeasured(_findFlag(nutritionFlags, nutrientKey: 'sodium_100g'), 'heart disease', sodiumMg: true);
+        addMeasured(_findFlag(nutritionFlags, nutrientKey: 'saturated-fat_100g'), 'heart disease');
+      }
+      if (conditions.any((c) => c.contains('obes') || c.contains('overweight'))) {
+        for (final key in const ['fat_100g', 'saturated-fat_100g', 'sugars_100g']) {
+          addMeasured(_findFlag(nutritionFlags, nutrientKey: key), 'obesity');
         }
       }
-
-      for (final match in _taggedWithPosition(ingredients, 'sodium_source')) {
-        warnings.add(_buildConditionProxyWarning(
-          ing: match.ingredient,
-          index: match.index,
-          hasNutrition: hasNutrition,
-          nutrientWord: 'sodium',
-          conditionLabel: 'heart disease',
-        ));
-      }
-
-      for (final match in _taggedWithPosition(ingredients, 'fat_source')) {
-        warnings.add(_buildConditionProxyWarning(
-          ing: match.ingredient,
-          index: match.index,
-          hasNutrition: hasNutrition,
-          nutrientWord: 'saturated/trans fat',
-          conditionLabel: 'heart disease',
-        ));
+    } else {
+      final conditionDefs = <({String tag, String condition, String word, int limit})>[
+        if (conditions.any((c) => c.contains('diabet')))
+          (tag: 'sugar_source', condition: 'diabetes', word: 'an added sugar', limit: 3),
+        if (conditions.any((c) => c.contains('hypertens') || c.contains('blood pressure')))
+          (tag: 'sodium_source', condition: 'hypertension', word: 'a sodium', limit: 5),
+        if (conditions.any((c) => c.contains('heart')))
+          (tag: 'sodium_source', condition: 'heart disease', word: 'a sodium', limit: 5),
+        if (conditions.any((c) => c.contains('heart')))
+          (tag: 'fat_source', condition: 'heart disease', word: 'a fat', limit: 5),
+        if (conditions.any((c) => c.contains('obes') || c.contains('overweight')))
+          (tag: 'fat_source', condition: 'obesity', word: 'a calorie-dense fat', limit: 5),
+        if (conditions.any((c) => c.contains('obes') || c.contains('overweight')))
+          (tag: 'sugar_source', condition: 'obesity', word: 'an added sugar', limit: 3),
+      ];
+      for (final def in conditionDefs) {
+        for (final match in _taggedWithPosition(ingredients, def.tag).where((m) => m.index < def.limit)) {
+          warnings.add(_buildConditionProxyWarning(
+            ing: match.ingredient,
+            index: match.index,
+            hasNutrition: false,
+            nutrientWord: def.word,
+            conditionLabel: def.condition,
+          ));
+        }
       }
     }
 
-    // ── Condition: Obesity ───────────────────────────────────────
-    if (conditions.any((c) => c.contains('obes') || c.contains('overweight'))) {
-      if (hasNutrition) {
-        for (final key
-            in const ['fat_100g', 'saturated-fat_100g', 'sugars_100g']) {
-          final flag = _findFlag(nutritionFlags, nutrientKey: key);
-          if (flag != null &&
-              (flag.severity == NutritionSeverity.red ||
-                  (highStrictness &&
-                      flag.severity == NutritionSeverity.yellow))) {
-            warnings.add(PersonalWarning(
-              type: PersonalWarningType.condition,
-              severity: WarningSeverity.avoid,
-              target: '${flag.label} (${flag.value.toStringAsFixed(1)}g/100g)',
-              reason:
-                  '${flag.label} ${flag.value.toStringAsFixed(1)} g/100 g is high: you selected weight management.',
-            ));
-          }
+    if (general && !hasNutrition) {
+      for (final match in _taggedWithPosition(ingredients, 'sugar_source').where((m) => m.index < 3)) {
+        if (!warnings.any((w) => w.target == match.ingredient.name && !w.measured)) warnings.add(_buildGeneralProxyWarning(match.ingredient, 'sugar source'));
+      }
+      final seenFat = <String>{};
+      for (final match in _taggedWithPosition(ingredients, 'fat_source').where((m) => m.index < 5)) {
+        if (!seenFat.add(match.ingredient.id)) continue;
+        final name = match.ingredient.name.toLowerCase();
+        final cause = name.contains('palm oil')
+            ? 'palm oil'
+            : (name.contains('hydrogenated') || name.contains('butter'))
+                ? 'fat source'
+                : null;
+        if (cause != null) warnings.add(_buildGeneralProxyWarning(match.ingredient, cause));
+      }
+      for (final match in _taggedWithPosition(ingredients, 'sodium_source').where((m) => m.index < 5)) {
+        if (!warnings.any((w) => w.target == match.ingredient.name && !w.measured)) {
+          warnings.add(_buildGeneralProxyWarning(match.ingredient, 'sodium source'));
         }
       }
-
-      for (var i = 0; i < ingredients.length; i++) {
-        final ing = ingredients[i];
-        final isFat = ing.tags.contains('fat_source');
-        final isSugar = ing.tags.contains('sugar_source');
-        if (!isFat && !isSugar) continue;
-        warnings.add(_buildConditionProxyWarning(
-          ing: ing,
-          index: i,
-          hasNutrition: hasNutrition,
-          nutrientWord: isFat ? 'calorie-dense fat' : 'added sugar',
-          conditionLabel: 'weight management',
+      final additives = ingredients.where(_isAdditiveClass).toList();
+      if (additives.length >= 3) {
+        warnings.add(PersonalWarning(
+          type: PersonalWarningType.condition,
+          severity: WarningSeverity.caution,
+          target: 'Additives',
+          reason: 'Estimated from ingredients: 3 or more additive-class ingredients',
+          estimatedFromIngredients: true,
+          measured: false,
         ));
       }
     }
 
     // ── Condition: Lactose Intolerance ───────────────────────────
     if (conditions.any((c) => c.contains('lactose'))) {
-      final hasMilkAllergy = userAllergyGroups.contains('milk');
       if (detectedAllergens.contains.contains('milk')) {
         final src = detectedAllergens.containsSources['milk'] ?? 'milk';
         warnings.add(PersonalWarning(
-          type: PersonalWarningType.condition,
-          severity: hasMilkAllergy
-              ? WarningSeverity.avoid
-              : WarningSeverity.caution,
+          type: PersonalWarningType.allergen,
+          severity: WarningSeverity.caution,
           target: src,
           reason: 'Contains dairy/lactose ($src).',
+          measured: true,
+          conditions: const ['lactose intolerance'],
         ));
       } else if (detectedAllergens.mayContain.contains('milk')) {
         final src = detectedAllergens.mayContainSources['milk'] ?? 'milk';
         warnings.add(PersonalWarning(
-          type: PersonalWarningType.condition,
+          type: PersonalWarningType.allergen,
           severity: WarningSeverity.caution,
           target: src,
           reason: 'May contain traces of dairy/lactose ($src).',
+          measured: true,
+          conditions: const ['lactose intolerance'],
         ));
       }
     }
+
+    // Milk warnings are grouped after detection so allergy and intolerance
+    // share one cause with the combined condition list.
 
     // ── Condition: Gluten Allergy ────────────────────────────────
     if (conditions.any(
@@ -552,19 +254,21 @@ class Personalizer {
         final src =
             detectedAllergens.containsSources['gluten/wheat'] ?? 'gluten';
         warnings.add(PersonalWarning(
-          type: PersonalWarningType.condition,
+          type: PersonalWarningType.allergen,
           severity: WarningSeverity.avoid,
           target: src,
           reason: 'Contains gluten/wheat ($src) — avoid for gluten allergy.',
+          conditions: const ['gluten allergy'],
         ));
       } else if (detectedAllergens.mayContain.contains('gluten/wheat')) {
         final src =
             detectedAllergens.mayContainSources['gluten/wheat'] ?? 'gluten';
         warnings.add(PersonalWarning(
-          type: PersonalWarningType.condition,
+          type: PersonalWarningType.allergen,
           severity: WarningSeverity.caution,
           target: src,
           reason: 'May contain traces of gluten/wheat ($src).',
+          conditions: const ['gluten allergy'],
         ));
       }
     }
@@ -582,6 +286,7 @@ class Personalizer {
             severity: WarningSeverity.avoid,
             target: src,
             reason: 'Contains $group ($src): you listed a $allergy allergy.',
+            conditions: ['$allergy allergy'],
           ));
         } else if (detectedAllergens.mayContain.contains(group)) {
           final src = detectedAllergens.mayContainSources[group] ?? group;
@@ -591,6 +296,7 @@ class Personalizer {
             target: src,
             reason:
                 'May contain traces of $group ($src): you listed a $allergy allergy.',
+            conditions: ['$allergy allergy'],
           ));
         }
       } else {
@@ -606,6 +312,7 @@ class Personalizer {
             target: custom.source,
             reason:
                 'Contains $allergy (${custom.source}): you listed a $allergy allergy.',
+            conditions: ['$allergy allergy'],
           ));
         } else if (custom.inMayContain) {
           warnings.add(PersonalWarning(
@@ -614,12 +321,167 @@ class Personalizer {
             target: custom.source,
             reason:
                 'May contain traces of $allergy (${custom.source}): you listed a $allergy allergy.',
+            conditions: ['$allergy allergy'],
           ));
         }
       }
     }
 
-    return _dedupe(warnings);
+    // ── Food Intolerances ────────────────────────────────────────
+    final intolerances = profile.foodIntolerances
+        .map((i) => i.toLowerCase().trim())
+        .where((i) => i.isNotEmpty)
+        .toList();
+    for (final intol in intolerances) {
+      final group = AllergenDetector.resolveGroup(intol);
+      if (group != null) {
+        if (detectedAllergens.contains.contains(group)) {
+          final src = detectedAllergens.containsSources[group] ?? group;
+          warnings.add(PersonalWarning(
+            type: PersonalWarningType.condition,
+            severity: highStrictness ? WarningSeverity.avoid : WarningSeverity.caution,
+            target: src,
+            reason:
+                'Contains $group ($src): listed in your food intolerances ($intol).',
+            measured: true,
+            conditions: ['$intol intolerance'],
+          ));
+        }
+      } else {
+        final custom = _allergenDetector.detectCustomAllergy(
+          intol,
+          ingredients,
+          rawText,
+        );
+        if (custom.inContains) {
+          warnings.add(PersonalWarning(
+            type: PersonalWarningType.condition,
+            severity: highStrictness ? WarningSeverity.avoid : WarningSeverity.caution,
+            target: custom.source,
+            reason:
+                'Contains $intol (${custom.source}): listed in your food intolerances.',
+            measured: true,
+            conditions: ['$intol intolerance'],
+          ));
+        }
+      }
+    }
+
+    // ── Foods to Avoid ───────────────────────────────────────────
+    final foodsToAvoid = profile.foodsToAvoid
+        .map((f) => f.toLowerCase().trim())
+        .where((f) => f.isNotEmpty)
+        .toList();
+    for (final item in foodsToAvoid) {
+      final custom = _allergenDetector.detectCustomAllergy(
+        item,
+        ingredients,
+        rawText,
+      );
+      if (custom.inContains) {
+        warnings.add(PersonalWarning(
+          type: PersonalWarningType.condition,
+          severity: highStrictness ? WarningSeverity.avoid : WarningSeverity.caution,
+          target: custom.source,
+          reason: 'Contains ${custom.source}: listed in your foods to avoid.',
+          measured: true,
+          conditions: ['avoid: $item'],
+        ));
+      }
+    }
+
+    // ── Diet Type & Dietary Restrictions ─────────────────────────
+    final diet = profile.dietType.trim().toLowerCase();
+    final rawLower = rawText.toLowerCase();
+    bool hasTerm(List<String> terms) {
+      for (final term in terms) {
+        if (RegExp(r'\b' + RegExp.escape(term) + r'\b', caseSensitive: false)
+            .hasMatch(rawLower)) {
+          return true;
+        }
+        for (final ing in ingredients) {
+          if (ing.name.toLowerCase().contains(term)) return true;
+        }
+      }
+      return false;
+    }
+
+    if (diet == 'vegan') {
+      const nonVegan = [
+        'milk', 'dairy', 'butter', 'ghee', 'paneer', 'cheese', 'cream',
+        'whey', 'casein', 'lactose', 'egg', 'honey', 'chicken', 'meat',
+        'beef', 'pork', 'mutton', 'fish', 'shrimp', 'gelatin',
+      ];
+      if (hasTerm(nonVegan)) {
+        warnings.add(PersonalWarning(
+          type: PersonalWarningType.condition,
+          severity: highStrictness ? WarningSeverity.avoid : WarningSeverity.caution,
+          target: 'Vegan diet',
+          reason: 'Contains animal-derived ingredients that conflict with a Vegan diet.',
+          measured: true,
+          conditions: ['diet: vegan'],
+        ));
+      }
+    } else if (diet == 'vegetarian' || diet == 'jain') {
+      const nonVeg = [
+        'chicken', 'meat', 'beef', 'pork', 'mutton', 'lamb', 'fish',
+        'anchovy', 'shrimp', 'crab', 'lobster', 'gelatin', 'lard', 'tallow',
+        'egg',
+      ];
+      if (hasTerm(nonVeg)) {
+        warnings.add(PersonalWarning(
+          type: PersonalWarningType.condition,
+          severity: highStrictness ? WarningSeverity.avoid : WarningSeverity.caution,
+          target: '${profile.dietType} diet',
+          reason:
+              'Contains non-vegetarian/egg ingredients that conflict with your ${profile.dietType} diet.',
+          measured: true,
+          conditions: ['diet: $diet'],
+        ));
+      }
+      if (diet == 'jain' &&
+          hasTerm(const ['onion', 'garlic', 'potato', 'carrot', 'radish', 'beetroot'])) {
+        warnings.add(PersonalWarning(
+          type: PersonalWarningType.condition,
+          severity: highStrictness ? WarningSeverity.avoid : WarningSeverity.caution,
+          target: 'Jain diet',
+          reason: 'Contains root/allium ingredients (onion, garlic, or potato) restricted in a Jain diet.',
+          measured: true,
+          conditions: ['diet: jain'],
+        ));
+      }
+    } else if (diet == 'eggetarian') {
+      const meatFish = [
+        'chicken', 'meat', 'beef', 'pork', 'mutton', 'lamb', 'fish',
+        'anchovy', 'shrimp', 'crab', 'lobster', 'gelatin', 'lard', 'tallow',
+      ];
+      if (hasTerm(meatFish)) {
+        warnings.add(PersonalWarning(
+          type: PersonalWarningType.condition,
+          severity: highStrictness ? WarningSeverity.avoid : WarningSeverity.caution,
+          target: 'Eggetarian diet',
+          reason: 'Contains meat/fish ingredients that conflict with an Eggetarian diet.',
+          measured: true,
+          conditions: ['diet: eggetarian'],
+        ));
+      }
+    } else if (diet == 'pescatarian') {
+      const landMeat = [
+        'chicken', 'meat', 'beef', 'pork', 'mutton', 'lamb', 'gelatin', 'lard', 'tallow',
+      ];
+      if (hasTerm(landMeat)) {
+        warnings.add(PersonalWarning(
+          type: PersonalWarningType.condition,
+          severity: highStrictness ? WarningSeverity.avoid : WarningSeverity.caution,
+          target: 'Pescatarian diet',
+          reason: 'Contains meat/poultry ingredients that conflict with a Pescatarian diet.',
+          measured: true,
+          conditions: ['diet: pescatarian'],
+        ));
+      }
+    }
+
+    return _groupWarnings(warnings);
   }
 
   /// Formatted string list wrapper for UI display and legacy callers.
@@ -649,26 +511,42 @@ class Personalizer {
     if (hasNutrition) {
       return PersonalWarning(
         type: PersonalWarningType.condition,
-        severity: ing.risk == RiskLevel.avoid
-            ? WarningSeverity.avoid
-            : WarningSeverity.caution,
+      severity: WarningSeverity.caution,
         target: ing.name,
-        reason:
-            '${ing.name} is a $nutrientWord source — limit for $conditionLabel.',
+      reason: '${ing.name}: $nutrientWord source ($conditionLabel)',
         estimatedFromIngredients: false,
+        measured: true,
+        conditions: [conditionLabel],
       );
     }
 
-    final isTop3 = index < 3;
     return PersonalWarning(
       type: PersonalWarningType.condition,
-      severity: isTop3 ? WarningSeverity.avoid : WarningSeverity.caution,
+      severity: WarningSeverity.caution,
       target: ing.name,
-      reason: isTop3
-          ? 'Top-${index + 1} ingredient is a $nutrientWord source for $conditionLabel (estimated from ingredients).'
-          : 'Ingredient #${index + 1} is a $nutrientWord source for $conditionLabel (estimated from ingredients).',
+      reason: 'Estimated from ingredients: ${ing.name} is $nutrientWord source ($conditionLabel)',
       estimatedFromIngredients: true,
+      measured: false,
+      conditions: [conditionLabel],
     );
+  }
+
+  PersonalWarning _buildGeneralProxyWarning(IngredientModel ingredient, String cause) =>
+      PersonalWarning(
+        type: PersonalWarningType.condition,
+        severity: WarningSeverity.caution,
+        target: ingredient.name,
+        reason: 'Estimated from ingredients: ${ingredient.name} is a $cause',
+        estimatedFromIngredients: true,
+        measured: false,
+        conditions: const ['general'],
+      );
+
+  bool _isAdditiveClass(IngredientModel ingredient) {
+    if (ingredient.tags.contains('whole_food')) return false;
+    final type = ingredient.type.toLowerCase().trim();
+    return type != 'whole food' && type != 'compound' &&
+        type != 'neutral food ingredient';
   }
 
   NutritionFlag? _findFlag(
@@ -697,21 +575,49 @@ class Personalizer {
   String _fmt(double v) =>
       v == v.roundToDouble() ? v.toStringAsFixed(0) : v.toStringAsFixed(1);
 
-  List<PersonalWarning> _dedupe(List<PersonalWarning> input) {
-    final seen = <PersonalWarning>{};
-    final out = <PersonalWarning>[];
-    for (final w in input) {
-      if (seen.add(w)) out.add(w);
+  List<PersonalWarning> _groupWarnings(List<PersonalWarning> input) {
+    final grouped = <String, PersonalWarning>{};
+    for (final warning in input) {
+      final normalizedTarget = warning.target.toLowerCase().contains('milk') ? 'milk' : warning.target.toLowerCase();
+      final key = '${warning.type.name}|$normalizedTarget|${warning.measured}';
+      final prior = grouped[key];
+      if (prior == null) {
+        grouped[key] = warning;
+        continue;
+      }
+      final conditions = <String>{...prior.conditions, ...warning.conditions}.toList();
+      final severity = prior.severity == WarningSeverity.avoid || warning.severity == WarningSeverity.avoid
+          ? WarningSeverity.avoid
+          : WarningSeverity.caution;
+      final cause = _causeFromReason(prior.reason);
+      final target = normalizedTarget == 'milk' ? 'Milk' : prior.target;
+      grouped[key] = PersonalWarning(
+        type: prior.type,
+        severity: severity,
+        target: target,
+        reason: normalizedTarget == 'milk'
+            ? '$target: contains dairy (${conditions.join(', ')})'
+            : '$target: $cause (${conditions.join(', ')})',
+        estimatedFromIngredients: prior.estimatedFromIngredients || warning.estimatedFromIngredients,
+        measured: prior.measured || warning.measured,
+        conditions: conditions,
+      );
     }
+    final out = grouped.values.toList();
+    out.sort((a, b) {
+      final rankA = a.severity == WarningSeverity.avoid ? 0 : 1;
+      final rankB = b.severity == WarningSeverity.avoid ? 0 : 1;
+      return rankA.compareTo(rankB);
+    });
     return out;
   }
 
-  List<String> _dedupeStrings(List<String> input) {
-    final seen = <String>{};
-    final out = <String>[];
-    for (final s in input) {
-      if (seen.add(s)) out.add(s);
-    }
-    return out;
+  String _causeFromReason(String reason) {
+    final lower = reason.toLowerCase();
+    if (lower.contains('sodium')) return 'sodium source';
+    if (lower.contains('sugar')) return 'sugar source';
+    if (lower.contains('fat')) return 'fat source';
+    if (lower.contains('contains') || lower.contains('milk')) return 'contains milk';
+    return 'condition relevant';
   }
 }

@@ -64,19 +64,36 @@ class KYBApp extends StatelessWidget {
           case '/forgot-password':
             return _buildRoute(const ForgotPasswordScreen(), settings);
           case '/onboarding':
+            final args = settings.arguments;
+            if (args is OnboardingArgs) {
+              return _buildRoute(
+                OnboardingScreen(
+                  mode: args.mode,
+                  editStep: args.editStep,
+                  initialProfile: args.initialProfile,
+                ),
+                settings,
+              );
+            }
             return _buildRoute(const OnboardingScreen(), settings);
           case '/main':
-            return _buildRoute(const MainShell(), settings);
+            return _buildRoute(MainShell(
+              initialIndex: settings.arguments is int ? settings.arguments as int : 0,
+            ), settings);
           case '/product':
-            final product = settings.arguments as ProductModel;
+            final args = settings.arguments;
+            if (args is! ProductModel) {
+              return _buildRoute(const SplashScreen(), settings);
+            }
             return _buildRoute(
-              ProductResultScreen(product: product),
+              ProductResultScreen(product: args),
               settings,
             );
           case '/search':
             return _buildRoute(const SearchScreen(), settings);
           case '/ocr':
-            final fallback = settings.arguments as OcrFallbackContext?;
+            final args = settings.arguments;
+            final fallback = args is OcrFallbackContext ? args : null;
             return _buildRoute(
               OcrScannerScreen(fallbackContext: fallback),
               settings,
