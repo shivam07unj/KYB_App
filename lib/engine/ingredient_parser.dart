@@ -7,100 +7,178 @@ import '../models/ingredient_model.dart';
 /// into matched IngredientModel entries and a list of unrecognised tokens.
 ///
 /// Strategy:
-///   1. Normalise: lowercase, strip parentheses, replace bullet chars with commas
-///   2. Extract E/INS codes first (highest confidence)
-///   3. Split remaining text by commas → try exact name & alias lookups
-///   4. Anything unresolved goes to unmatched list
+///   1. Strip only cross-contamination advisory clauses ("may contain ...",
+///      "traces of ...", "made in a facility ..."), which are handled by
+///      AllergenDetector on the untouched raw text.
+///   2. Preserve parenthesised sub-ingredient lists (e.g.
+///      "chocolate (sugar, cocoa butter, milk solids)") by turning brackets
+///      into separators and stripping leading "contains:" prefixes.
+///   3. Extract E/INS codes first (highest confidence).
+///   4. Split remaining text by commas → try exact name & alias lookups.
+///   5. Anything unresolved goes to unmatched list.
 
 class IngredientParser {
   final IngredientDB _db;
 
   IngredientParser(this._db);
 
+  static final RegExp _advisoryClauseRegex = RegExp(
+    r'\b(?:may\s+contain(?:\s+traces\s+of)?|traces\s+of|(?:made|manufactured|processed|packed)\s+in\s+a\s+facility\s+(?:that\s+)?(?:handles|processes|uses))\b[^.;)]*',
+    caseSensitive: false,
+  );
+
+  static final RegExp _containsPrefixRegex = RegExp(
+    r'^\s*(?:contains|includes|allergens?)\s*:?\s*',
+    caseSensitive: false,
+  );
+
+  static final RegExp _freeFromClaimRegex = RegExp(
+    r'(?:^[\w\s/-]+[\s-]free$|^(?:no|without|free\s+from)\s+)',
+    caseSensitive: false,
+  );
+
+  static final RegExp _inlineFreeQualifierRegex = RegExp(
+    r'\b(?:[a-z]+[\s-]+free|(?:no|without|free\s+from)\s+[a-z]+)\b',
+    caseSensitive: false,
+  );
+
+  static final Set<String> _sectionHeadings = {
+    'soup', 'powder', 'seasoning', 'sauce', 'topping', 'noodle', 'base',
+  };
+  static final Set<String> _functionalClasses = {
+    'acidity regulator', 'thickener', 'stabilizer', 'emulsifier',
+    'antioxidant', 'flavour enhancer', 'colour', 'preservative',
+    'raising agent', 'humectant', 'firming agent',
+  };
+  static final RegExp _functionalClassPrefix = RegExp(
+    r'^(?:acidity\s+regulator|thickener|stabilizer|emulsifier|antioxidant|flavour\s+enhancer|colour|preservative|raising\s+agent|humectant|firming\s+agent)(?:\s+\([^)]*\))?\s*$',
+    caseSensitive: false,
+  );
+
   ParseResult parse(String rawText) {
     if (rawText.trim().isEmpty) {
-      return ParseResult(matched: [], unmatched: []);
+      return const ParseResult(matched: [], unmatched: []);
     }
 
     final List<IngredientModel> matched = [];
     final List<String> unmatched = [];
 
-    // ── Step 1: Normalise ────────────────────────────────────────
+    // ── Step 1: Normalise without deleting parenthesised ingredients ─
     String text = rawText.toLowerCase();
-    // Remove parenthesised content (e.g. "(may contain traces of nuts)")
-    text = text.replaceAll(RegExp(r'\(.*?\)'), ' ');
-    // Handle "noise" from OCR or fast typing: convert dots/dashes between letters to spaces,
-    // but keep them if they look like part of a number (e.g. 0.5%)
-    text = text.replaceAllMapped(RegExp(r'([a-z])[\.\-]([a-z])'), (m) => '${m[1]} ${m[2]}');
-    // Replace common non-comma separators with commas
-    text = text.replaceAll(RegExp(r'[*•–—\|;]'), ',');
-    // Collapse multiple spaces / newlines
+    // Remove advisory cross-contamination statements so they aren't treated as
+    // definite ingredients (AllergenDetector parses them from untouched rawText).
+    text = text.replaceAll(_advisoryClauseRegex, ',');
+    // Expand parenthesised sub-ingredient lists into comma-separated tokens.
+    text = text.replaceAll(RegExp(r'[{}\[\]()]'), ',');
+    // Remove sentence-ending periods (e.g. after items) while keeping decimals.
+    text = text.replaceAllMapped(
+      RegExp(r'([a-z])\.([a-z])'),
+      (m) => '${m[1]} ${m[2]}',
+    );
+    text = text.replaceAll(RegExp(r'\.(?!\d)'), ',');
+    // Replace common non-comma separators with commas.
+    text = text.replaceAll(RegExp(r'[*•–—\|;:]'), ',');
+    // Collapse multiple spaces / newlines.
     text = text.replaceAll(RegExp(r'\s+'), ' ');
 
-    // ── Step 2: Extract E-codes and INS-codes ────────────────────
-    // Match patterns like "E100", "e 100a", "INS 100", "ins100"
+    // ── Step 2: Parse tokens in label order (preserving top-3 positions) ─
     final codeRegex =
         RegExp(r'\b(?:e|ins)\s*(\d{3,4}[a-z]?)\b', caseSensitive: false);
 
     final matchedIds = <String>{};
-
-    for (final match in codeRegex.allMatches(text)) {
-      final numPart = match.group(1)!.toLowerCase(); // e.g. "100"
-      // Try "e100" first, then just the numeric part
-      final ingredient = _db.getByCode('e$numPart') ??
-          _db.getByCode(numPart) ??
-          _db.getByCode('ins$numPart');
-      if (ingredient != null && !matchedIds.contains(ingredient.id)) {
-        matched.add(ingredient);
-        matchedIds.add(ingredient.id);
-      }
-    }
-
-    // ── Step 3: Split by comma and try name/alias lookup ─────────
+    final unmatchedKeys = <String>{};
     final tokens = text.split(',');
 
     for (final token in tokens) {
-      final clean = token.trim().replaceAll(RegExp(r'\s+'), ' ');
+      var clean = token
+          .replaceFirst(_containsPrefixRegex, '')
+          .replaceAll(RegExp(r'\b\d+(?:\.\d+)?%'), '')
+          .trim()
+          .replaceAll(RegExp(r'\s+'), ' ');
 
-      // Skip tokens that are too short or purely numeric
       if (clean.isEmpty || clean.length < 3) continue;
-      if (RegExp(r'^\d+(\.\d+)?%?$').hasMatch(clean)) continue;
 
-      // Skip if already captured via code regex above
-      // (the token probably just contains the code inline)
-      final containsCode = codeRegex.hasMatch(clean);
-      if (containsCode) {
-        // Still try a name lookup on the surrounding text after stripping codes
+      // These are section labels or functional class descriptors, not
+      // ingredients. Their parenthesized contents remain separate tokens.
+      final normalized = _normalizePlural(clean);
+      if (_sectionHeadings.contains(normalized)) continue;
+      if (_functionalClasses.contains(normalized) ||
+          _functionalClassPrefix.hasMatch(normalized)) continue;
+      if (RegExp(r'^\d+(\.\d+)?%?$').hasMatch(clean)) continue;
+      if (_freeFromClaimRegex.hasMatch(clean)) continue;
+      // Strip inline free-from qualifiers (e.g. "gluten-free oats" -> "oats",
+      // "dairy-free chocolate" -> "chocolate") so the negated noun isn't matched.
+      clean = clean
+          .replaceAll(_inlineFreeQualifierRegex, ' ')
+          .replaceAll(RegExp(r'\s+'), ' ')
+          .trim();
+      if (clean.isEmpty || clean.length < 3) continue;
+
+      final codeMatches = codeRegex.allMatches(clean).toList();
+      if (codeMatches.isNotEmpty) {
         final nameOnly = clean
             .replaceAll(codeRegex, '')
             .trim()
             .replaceAll(RegExp(r'\s+'), ' ');
         if (nameOnly.isNotEmpty && nameOnly.length >= 3) {
-          final byName = _db.getByName(nameOnly) ?? _db.getByAlias(nameOnly);
+          final byName = _lookupByNameOrAlias(nameOnly);
           if (byName != null && !matchedIds.contains(byName.id)) {
             matched.add(byName);
             matchedIds.add(byName.id);
           }
         }
+        for (final match in codeMatches) {
+          final numPart = match.group(1)!.toLowerCase();
+          final ingredient = _db.getByCode('e$numPart') ??
+              _db.getByCode(numPart) ??
+              _db.getByCode('ins$numPart');
+          if (ingredient != null) {
+            if (!matchedIds.contains(ingredient.id)) {
+              matched.add(ingredient);
+              matchedIds.add(ingredient.id);
+            }
+          } else {
+          final unknownCode = match.group(0)!.trim();
+          if (unmatchedKeys.add(unknownCode.toLowerCase())) {
+            unmatched.add(unknownCode);
+          }
+          }
+        }
         continue;
       }
 
-      // Try exact name match, then alias match
-      final byName = _db.getByName(clean) ?? _db.getByAlias(clean);
+      final byName = _lookupByNameOrAlias(clean);
       if (byName != null) {
         if (!matchedIds.contains(byName.id)) {
           matched.add(byName);
           matchedIds.add(byName.id);
         }
       } else {
-        // Only add to unmatched if it looks like an ingredient (no digits)
         if (!clean.contains(RegExp(r'\d'))) {
-          unmatched.add(clean);
+          if (unmatchedKeys.add(normalized)) unmatched.add(normalized);
         }
       }
     }
 
     return ParseResult(matched: matched, unmatched: unmatched);
+  }
+
+  IngredientModel? _lookupByNameOrAlias(String token) {
+    final normalized = _normalizePlural(token);
+    final direct = _db.getByName(normalized) ?? _db.getByAlias(normalized);
+    if (direct != null) return direct;
+    if (token.contains('-')) {
+      final unhyphenated = token.replaceAll('-', ' ').replaceAll(RegExp(r'\s+'), ' ').trim();
+      return _db.getByName(unhyphenated) ?? _db.getByAlias(unhyphenated);
+    }
+    return null;
+  }
+
+  String _normalizePlural(String token) {
+    final value = token.trim().toLowerCase();
+    if (value == 'lecithins') return 'lecithin';
+    if (value == 'carbonates') return 'carbonate';
+    return value;
   }
 }
 

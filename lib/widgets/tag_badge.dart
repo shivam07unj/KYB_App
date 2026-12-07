@@ -56,11 +56,11 @@ class TagBadge extends StatelessWidget {
     IconData ic;
 
     switch (rec.toUpperCase()) {
-      case 'EAT':
+      case 'SAFE':
         c = AppColors.success;
         ic = Icons.check_circle;
         break;
-      case 'LIMIT':
+      case 'CAUTION':
         c = AppColors.warning;
         ic = Icons.warning_rounded;
         break;

@@ -1,14 +1,16 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../theme/app_theme.dart';
-import '../../models/user_profile_model.dart';
 import '../../services/api_service.dart';
 import '../../services/history_service.dart';
-import '../../services/user_profile_service.dart';
+import '../../services/meal_input.dart';
+import '../../services/openfoodfacts_service.dart';
+import '../../models/dish_model.dart';
 import '../../models/product_model.dart';
 import '../../widgets/kyb_loading_widget.dart';
+import '../../widgets/scan/missing_ingredients_sheet.dart';
 import 'barcode_scanner_screen.dart';
-import 'ocr_scanner_screen.dart';
 
 class ScanScreen extends StatefulWidget {
   const ScanScreen({super.key});
@@ -21,6 +23,8 @@ class _ScanScreenState extends State<ScanScreen> {
   bool _isLoading = false;
   final TextEditingController _barcodeController = TextEditingController();
   final TextEditingController _ingredientsController = TextEditingController();
+  final TextEditingController _mealSearchController = TextEditingController();
+  final MealInput _mealInput = DishNameMealInput();
   List<ProductModel> _recentScans = [];
 
   @override
@@ -33,6 +37,7 @@ class _ScanScreenState extends State<ScanScreen> {
   void dispose() {
     _barcodeController.dispose();
     _ingredientsController.dispose();
+    _mealSearchController.dispose();
     super.dispose();
   }
 
@@ -43,12 +48,6 @@ class _ScanScreenState extends State<ScanScreen> {
         _recentScans = history.take(2).toList();
       });
     }
-  }
-
-  Future<UserProfileModel> _loadUserProfile() async {
-    // Load real profile from Supabase; fall back to empty profile for guest users
-    final profile = await UserProfileService().getProfile();
-    return profile ?? UserProfileModel();
   }
 
   // ── Manual Barcode Entry ─────────────────────────────────────────
@@ -94,11 +93,24 @@ class _ScanScreenState extends State<ScanScreen> {
   Future<void> _analyseBarcode(String barcode) async {
     setState(() => _isLoading = true);
     try {
-      final userProfile = await _loadUserProfile();
-      final product = await ApiService.scanBarcode(barcode: barcode, userProfile: userProfile);
+      final product = await ApiService.scanBarcode(barcode: barcode);
       await HistoryService.addScan(product);
       _loadHistory(); // Refresh history
       _navigateToResult(product);
+    } on ProductNotFoundException catch (_) {
+      if (mounted) {
+        setState(() => _isLoading = false);
+        showMissingIngredientsOcrSheet(context, barcode: barcode);
+      }
+    } on MissingIngredientsException catch (e) {
+      if (mounted) {
+        setState(() => _isLoading = false);
+        showMissingIngredientsOcrSheet(
+          context,
+          barcode: e.barcode,
+          fallbackContext: e.toFallbackContext(),
+        );
+      }
     } catch (e) {
       _showError('Could not find product.\n$e');
     } finally {
@@ -149,13 +161,186 @@ class _ScanScreenState extends State<ScanScreen> {
   Future<void> _analyseText(String text) async {
     setState(() => _isLoading = true);
     try {
-      final userProfile = await _loadUserProfile();
-      final product = await ApiService.analyzeIngredients(ingredients: text, productName: 'Scanned Product', userProfile: userProfile);
+      final product = await ApiService.analyzeIngredients(
+        ingredients: text,
+        productName: 'Scanned Product',
+        scanSource: 'manual entry',
+      );
       await HistoryService.addScan(product);
       _loadHistory();
       _navigateToResult(product);
     } catch (e) {
       _showError('Analysis failed.\n$e');
+    } finally {
+      if (mounted) setState(() => _isLoading = false);
+    }
+  }
+
+  /// Opens a searchable dish selector powered by [MealInput] (`DishNameMealInput`).
+  /// Photo-based meal recognition is a future step: an image classifier can
+  /// later supply a predicted dish name straight into the same [MealInput].
+  Future<void> _openMealPickerSheet() async {
+    _mealSearchController.clear();
+    List<DishModel> filteredDishes = await _mealInput.searchDishes('');
+    if (!mounted) return;
+    int searchSeq = 0;
+
+    final selected = await showModalBottomSheet<DishModel>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setSheetState) {
+          final bottomInset = MediaQuery.of(ctx).viewInsets.bottom;
+          return Container(
+            height: MediaQuery.of(ctx).size.height * 0.78,
+            padding: EdgeInsets.fromLTRB(
+              AppSpacing.xl,
+              AppSpacing.lg,
+              AppSpacing.xl,
+              bottomInset + AppSpacing.lg,
+            ),
+            decoration: const BoxDecoration(
+              color: AppColors.card,
+              borderRadius:
+                  BorderRadius.vertical(top: Radius.circular(AppRadius.xl)),
+            ),
+            child: SafeArea(
+              top: false,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Center(
+                    child: Container(
+                      width: 40,
+                      height: 4,
+                      decoration: BoxDecoration(
+                        color: AppColors.divider,
+                        borderRadius: BorderRadius.circular(2),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.md),
+                  const Text(
+                    'Search a Meal / Dish',
+                    style: TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w800,
+                      color: AppColors.textPrimary,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  const Text(
+                    'Pick a dish to estimate its score & personal verdict from reference recipes.',
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.md),
+                  TextField(
+                    controller: _mealSearchController,
+                    autofocus: true,
+                    onChanged: (q) async {
+                      final seq = ++searchSeq;
+                      final matches = await _mealInput.searchDishes(q);
+                      if (ctx.mounted && seq == searchSeq) {
+                        setSheetState(() => filteredDishes = matches);
+                      }
+                    },
+                    decoration: InputDecoration(
+                      hintText: 'e.g. dal tadka, vada pav, masala dosa...',
+                      prefixIcon: const Icon(Icons.search_rounded,
+                          color: AppColors.textHint),
+                      filled: true,
+                      fillColor: AppColors.background,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(AppRadius.lg),
+                        borderSide: BorderSide.none,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.md),
+                  Expanded(
+                    child: filteredDishes.isEmpty
+                        ? Center(
+                            child: Text(
+                              _mealSearchController.text.trim().isEmpty
+                                  ? 'Dishes database not loaded. Run a full app restart (or flutter clean on Web).'
+                                  : 'No matching dish found. Try another name or alias.',
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(color: AppColors.textHint),
+                            ),
+                          )
+                        : ListView.separated(
+                            itemCount: filteredDishes.length,
+                            separatorBuilder: (_, __) =>
+                                const Divider(height: 1, color: AppColors.divider),
+                            itemBuilder: (_, index) {
+                              final dish = filteredDishes[index];
+                              return ListTile(
+                                contentPadding: const EdgeInsets.symmetric(
+                                    vertical: 4, horizontal: 4),
+                                leading: Container(
+                                  width: 42,
+                                  height: 42,
+                                  decoration: BoxDecoration(
+                                    color: Colors.deepOrange
+                                        .withValues(alpha: 0.12),
+                                    borderRadius:
+                                        BorderRadius.circular(AppRadius.base),
+                                  ),
+                                  child: const Icon(
+                                    Icons.restaurant_menu_rounded,
+                                    color: Colors.deepOrange,
+                                    size: 20,
+                                  ),
+                                ),
+                                title: Text(
+                                  dish.name,
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w700,
+                                    color: AppColors.textPrimary,
+                                  ),
+                                ),
+                                subtitle: Text(
+                                  '${dish.category} • ~${dish.typicalPortionG}g portion',
+                                  style: const TextStyle(
+                                    fontSize: 12,
+                                    color: AppColors.textSecondary,
+                                  ),
+                                ),
+                                trailing: const Icon(
+                                  Icons.chevron_right_rounded,
+                                  color: AppColors.textHint,
+                                ),
+                                onTap: () => Navigator.pop(ctx, dish),
+                              );
+                            },
+                          ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+
+    if (selected != null) {
+      await _analyseDish(selected);
+    }
+  }
+
+  Future<void> _analyseDish(DishModel dish) async {
+    setState(() => _isLoading = true);
+    try {
+      final product = await _mealInput.analyzeMeal(dish);
+      await HistoryService.addScan(product);
+      _loadHistory();
+      _navigateToResult(product);
+    } catch (e) {
+      _showError('Meal analysis failed.\n$e');
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
@@ -215,14 +400,32 @@ class _ScanScreenState extends State<ScanScreen> {
                   // Option 2: OCR Scanner
                   _buildOptionCard(
                     title: 'Scan Label',
-                    subtitle: 'Point camera at the ingredients list on the pack',
+                    subtitle: kIsWeb
+                        ? 'Paste the ingredients from the label'
+                        : 'Point camera at the ingredients list on the pack',
                     tagText: 'Works without barcode',
                     tagColor: Colors.blueAccent,
                     icon: Icons.document_scanner_rounded,
                     onTap: () {
                       HapticFeedback.selectionClick();
-                      Navigator.of(context).push(MaterialPageRoute(builder: (_) => const OcrScannerScreen()));
+                      Navigator.of(context).pushNamed('/ocr');
                     },
+                  ),
+                  const SizedBox(height: AppSpacing.lg),
+
+                  // Option 3: Meal / Dish Estimate (dish-name lookup via MealInput)
+                  _buildOptionCard(
+                    title: 'Meal',
+                    subtitle: 'Search ~40 Indian dishes by name for an estimated verdict',
+                    tagText: 'Reference recipe estimate',
+                    tagColor: Colors.deepOrange,
+                    icon: Icons.restaurant_menu_rounded,
+                    onTap: _isLoading
+                        ? () {}
+                        : () {
+                            HapticFeedback.selectionClick();
+                            _openMealPickerSheet();
+                          },
                   ),
 
                   // Divider
@@ -302,7 +505,12 @@ class _ScanScreenState extends State<ScanScreen> {
                     ..._recentScans.map((product) => Padding(
                           padding: const EdgeInsets.only(bottom: AppSpacing.md),
                           child: InkWell(
-                            onTap: () => _navigateToResult(product),
+                            onTap: () async {
+                              final refreshed = await ApiService
+                                  .reanalyzeWithCurrentProfile(product);
+                              if (!mounted) return;
+                              _navigateToResult(refreshed);
+                            },
                             borderRadius: BorderRadius.circular(AppRadius.lg),
                             child: Container(
                               padding: const EdgeInsets.all(AppSpacing.md),

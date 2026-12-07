@@ -14,7 +14,9 @@ class NutritionTableWidget extends StatelessWidget {
 
   NutritionSeverity _getSeverityFor(String label) {
     for (final flag in flags) {
-      if (flag.label.toLowerCase() == label.toLowerCase()) {
+      if (flag.label.toLowerCase() == label.toLowerCase() ||
+          (label.toLowerCase() == 'salt' &&
+              flag.nutrientKey == 'sodium_100g')) {
         return flag.severity;
       }
     }
@@ -57,7 +59,8 @@ class NutritionTableWidget extends StatelessWidget {
             Icon(Icons.qr_code_scanner_rounded, size: 40, color: AppColors.textHint.withOpacity(0.5)),
             const SizedBox(height: 12),
             const Text(
-              'Scan barcode for nutrition data',
+              'Nutrition values not available for this scan',
+              textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 15,
                 fontWeight: FontWeight.w500,

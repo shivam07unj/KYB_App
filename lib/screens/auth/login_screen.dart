@@ -1,8 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../services/auth_service.dart';
+import '../../services/user_profile_service.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/glass_container.dart';
+
+class AuthReturnDestination {
+  final String route;
+  final Object? arguments;
+  const AuthReturnDestination({required this.route, this.arguments});
+}
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -60,8 +67,21 @@ class _LoginScreenState extends State<LoginScreen>
 
     try {
       await _auth.loginUser(email: email, password: password);
+      final destination = ModalRoute.of(context)?.settings.arguments;
+      if (destination is AuthReturnDestination) {
+        final service = UserProfileService();
+        service.clearCache();
+        await service.getProfile(forceRefresh: true);
+        if (mounted) Navigator.of(context).pushNamedAndRemoveUntil(
+          destination.route, (route) => route.isFirst,
+          arguments: destination.arguments);
+        return;
+      }
+      final completed = await UserProfileService().isOnboardingCompleted();
       if (mounted) {
-        Navigator.of(context).pushReplacementNamed('/main');
+        Navigator.of(context).pushReplacementNamed(
+          completed ? '/main' : '/onboarding',
+        );
       }
     } on AuthException catch (e) {
       _showError(e.message);

@@ -1,4 +1,5 @@
 import 'analysis_result.dart';
+import 'verdict.dart';
 
 class ProductModel {
   final String id;
@@ -13,6 +14,8 @@ class ProductModel {
   final bool isVeg;
   final String healthSummary;
   final String recommendation;
+  final Verdict verdict;
+  final List<String> verdictReasons;
   final String personalAdvice;
   final DateTime scannedAt;
   final AnalysisResult? analysis;
@@ -30,14 +33,32 @@ class ProductModel {
     required this.isVeg,
     required this.healthSummary,
     required this.recommendation,
+    Verdict? verdict,
+    List<String>? verdictReasons,
     required this.personalAdvice,
     this.analysis,
     DateTime? scannedAt,
-  }) : scannedAt = scannedAt ?? DateTime.now();
+  })  : verdict = verdict ?? analysis?.verdict ?? verdictFromString(recommendation),
+        verdictReasons = verdictReasons ?? analysis?.verdictReasons ?? const [],
+        scannedAt = scannedAt ?? DateTime.now();
 
   int get healthScore => analysis?.healthScore ?? (rating * 20).clamp(0, 100);
 
   factory ProductModel.fromJson(Map<String, dynamic> json) {
+    final parsedAnalysis = json['analysis'] != null
+        ? AnalysisResult.fromJson(json['analysis'] as Map<String, dynamic>)
+        : null;
+
+    final rawRec = json['recommendation'] as String?;
+    final rawVerdict = json['verdict'] as String?;
+    final migratedVerdict = rawVerdict != null
+        ? verdictFromString(rawVerdict)
+        : (parsedAnalysis?.verdict ?? verdictFromString(rawRec));
+
+    final reasons = json['verdictReasons'] != null
+        ? List<String>.from(json['verdictReasons'] as List)
+        : (parsedAnalysis?.verdictReasons ?? const <String>[]);
+
     return ProductModel(
       id: json['id'] ?? DateTime.now().millisecondsSinceEpoch.toString(),
       name: json['name'] ?? json['productName'] ?? 'Unknown Product',
@@ -50,11 +71,11 @@ class ProductModel {
       allergens: List<String>.from(json['allergens'] ?? []),
       isVeg: json['isVeg'] ?? true,
       healthSummary: json['healthSummary'] ?? '',
-      recommendation: json['recommendation'] ?? 'MODERATE',
+      recommendation: migratedVerdict.label,
+      verdict: migratedVerdict,
+      verdictReasons: reasons,
       personalAdvice: json['personalAdvice'] ?? '',
-      analysis: json['analysis'] != null
-          ? AnalysisResult.fromJson(json['analysis'])
-          : null,
+      analysis: parsedAnalysis,
       scannedAt: json['scannedAt'] != null
           ? DateTime.parse(json['scannedAt'])
           : DateTime.now(),
@@ -73,7 +94,9 @@ class ProductModel {
         'allergens': allergens,
         'isVeg': isVeg,
         'healthSummary': healthSummary,
-        'recommendation': recommendation,
+        'recommendation': verdict.label,
+        'verdict': verdict.name,
+        'verdictReasons': verdictReasons,
         'personalAdvice': personalAdvice,
         'analysis': analysis?.toJson(),
         'scannedAt': scannedAt.toIso8601String(),
@@ -91,8 +114,10 @@ class ProductModel {
       allergens: ['Gluten', 'Soy'],
       isVeg: true,
       healthSummary: 'Processed instant noodles with high sodium and MSG content.',
-      recommendation: 'MODERATE',
-      personalAdvice: 'Limit to once a week. Add vegetables for better nutrition.',
+      recommendation: 'Caution',
+      verdict: Verdict.caution,
+      verdictReasons: ['High sodium and saturated fat'],
+      personalAdvice: '',
       scannedAt: DateTime.now().subtract(const Duration(hours: 2)),
     ),
     ProductModel(
@@ -106,8 +131,10 @@ class ProductModel {
       allergens: ['Milk', 'Soy'],
       isVeg: true,
       healthSummary: 'Dark chocolate with good cocoa content and moderate sugar levels.',
-      recommendation: 'EAT',
-      personalAdvice: '1–2 squares daily is heart-healthy. Great for mood boost!',
+      recommendation: 'Safe',
+      verdict: Verdict.safe,
+      verdictReasons: ['Good cocoa content and moderate sugar'],
+      personalAdvice: '',
       scannedAt: DateTime.now().subtract(const Duration(days: 1)),
     ),
     ProductModel(
@@ -121,8 +148,10 @@ class ProductModel {
       allergens: [],
       isVeg: true,
       healthSummary: 'High-sugar carbonated beverage with no nutritional benefits.',
-      recommendation: 'AVOID',
-      personalAdvice: 'Switch to sparkling water with lime for a healthier alternative.',
+      recommendation: 'Avoid',
+      verdict: Verdict.avoid,
+      verdictReasons: ['Very high sugar carbonated beverage'],
+      personalAdvice: '',
       scannedAt: DateTime.now().subtract(const Duration(days: 3)),
     ),
   ];

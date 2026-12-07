@@ -3,8 +3,26 @@ import '../../../theme/app_theme.dart';
 
 class AllergenBanner extends StatelessWidget {
   final List<String> allergens;
+  final List<String> userAllergies;
 
-  const AllergenBanner({super.key, required this.allergens});
+  const AllergenBanner({
+    super.key,
+    required this.allergens,
+    this.userAllergies = const [],
+  });
+
+  bool _matchesUserAllergy() {
+    if (userAllergies.isEmpty) return false;
+    final userLower =
+        userAllergies.map((u) => u.trim().toLowerCase()).where((u) => u.isNotEmpty);
+    for (final a in allergens) {
+      final aLower = a.toLowerCase();
+      for (final u in userLower) {
+        if (aLower.contains(u) || u.contains(aLower)) return true;
+      }
+    }
+    return false;
+  }
 
   void _showAllergenInfo(BuildContext context, String allergen) {
     showModalBottomSheet(
@@ -93,34 +111,54 @@ class AllergenBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (allergens.isEmpty) return const SizedBox.shrink();
+    final isWarning = _matchesUserAllergy();
+    final Color accent = isWarning ? AppColors.error : AppColors.primary;
+    final String noteText = isWarning
+        ? 'Warning: Contains ${allergens.join(', ')} (matches your declared allergy).'
+        : 'Contains ${allergens.join(', ')}';
 
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(AppSpacing.xl),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.error.withOpacity(0.08),
-        borderRadius: BorderRadius.circular(AppRadius.base),
-        border: Border.all(color: AppColors.error.withOpacity(0.3)),
+        color: accent.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: accent.withValues(alpha: 0.3)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              const Icon(Icons.warning_rounded, color: AppColors.error, size: 24),
-              const SizedBox(width: 12),
-              const Text(
-                'Contains Allergens',
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.error,
-                  letterSpacing: -0.5,
+              Icon(
+                isWarning ? Icons.warning_rounded : Icons.info_outline_rounded,
+                color: accent,
+                size: 22,
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  'Contains Allergens',
+                  style: TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.w700,
+                    color: accent,
+                    letterSpacing: -0.3,
+                  ),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 6),
+          Text(
+            noteText,
+            style: TextStyle(
+              fontSize: 13,
+              fontWeight: isWarning ? FontWeight.w600 : FontWeight.w500,
+              color: isWarning ? AppColors.error : AppColors.textSecondary,
+            ),
+          ),
+          const SizedBox(height: 10),
           Wrap(
             spacing: 8,
             runSpacing: 8,
@@ -132,7 +170,7 @@ class AllergenBanner extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(AppRadius.md),
-                    border: Border.all(color: AppColors.error.withOpacity(0.5)),
+                    border: Border.all(color: accent.withValues(alpha: 0.45)),
                     boxShadow: AppShadows.soft,
                   ),
                   child: Row(
@@ -140,14 +178,15 @@ class AllergenBanner extends StatelessWidget {
                     children: [
                       Text(
                         allergen,
-                        style: const TextStyle(
-                          fontSize: 14,
+                        style: TextStyle(
+                          fontSize: 13,
                           fontWeight: FontWeight.w600,
-                          color: AppColors.error,
+                          color: accent,
                         ),
                       ),
                       const SizedBox(width: 4),
-                      Icon(Icons.touch_app_rounded, size: 14, color: AppColors.error.withOpacity(0.6)),
+                      Icon(Icons.touch_app_rounded,
+                          size: 14, color: accent.withValues(alpha: 0.6)),
                     ],
                   ),
                 ),
