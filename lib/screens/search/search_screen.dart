@@ -2,9 +2,11 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import '../../theme/app_theme.dart';
 import '../../services/api_service.dart';
+import '../../services/openfoodfacts_service.dart';
 import '../../models/search_result_model.dart';
 import '../../widgets/search_result_card.dart';
 import '../../widgets/kyb_loading_widget.dart';
+import '../../widgets/scan/missing_ingredients_sheet.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 class SearchScreen extends StatefulWidget {
@@ -97,6 +99,16 @@ class _SearchScreenState extends State<SearchScreen> {
       if (!mounted) return;
       
       Navigator.of(context).pushNamed('/product', arguments: product);
+    } on ProductNotFoundException catch (_) {
+      if (!mounted) return;
+      showMissingIngredientsOcrSheet(context, barcode: result.code);
+    } on MissingIngredientsException catch (e) {
+      if (!mounted) return;
+      showMissingIngredientsOcrSheet(
+        context,
+        barcode: e.barcode,
+        fallbackContext: e.toFallbackContext(),
+      );
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(

@@ -1,9 +1,21 @@
 import '../models/nutrition_flag.dart';
 
+/// Result of [NutritionAnalyzer.analyze], explicitly tracking whether
+/// quantitative nutrition values were available for the scan.
+class NutritionAnalysisResult {
+  final bool available;
+  final List<NutritionFlag> flags;
+
+  const NutritionAnalysisResult({
+    required this.available,
+    required this.flags,
+  });
+}
+
 /// NutritionAnalyzer
 /// ──────────────────
 /// Applies WHO/FSSAI traffic-light thresholds (per 100g) to an
-/// OpenFoodFacts nutriments map and returns a list of NutritionFlag items.
+/// OpenFoodFacts nutriments map and returns a [NutritionAnalysisResult].
 ///
 /// Thresholds (per 100g):
 ///   Sugar         green <5g     | yellow 5–15g  | red >15g
@@ -14,65 +26,73 @@ import '../models/nutrition_flag.dart';
 /// OpenFoodFacts keys used:
 ///   sugars_100g, sodium_100g, fat_100g, saturated-fat_100g
 ///
-/// Returns an empty list if the nutriments map is null/empty.
-/// Never throws — missing values default to 0.0 (treated as green).
-
+/// Accepts both numeric and string values via `num.tryParse`.
+/// Returns `available: false` with an empty list if nutriments is null,
+/// empty, or contains none of the tracked nutrient keys as valid numbers.
 class NutritionAnalyzer {
   static const _sugarKey = 'sugars_100g';
   static const _sodiumKey = 'sodium_100g';
   static const _fatKey = 'fat_100g';
   static const _satFatKey = 'saturated-fat_100g';
 
-  List<NutritionFlag> analyze(Map<String, dynamic>? nutriments) {
-    if (nutriments == null || nutriments.isEmpty) return [];
+  NutritionAnalysisResult analyze(Map<String, dynamic>? nutriments) {
+    if (nutriments == null || nutriments.isEmpty) {
+      return const NutritionAnalysisResult(available: false, flags: []);
+    }
 
-    final flags = <NutritionFlag>[];
+    final parsedSugar = _parseDouble(nutriments, _sugarKey);
+    final parsedSodium = _parseDouble(nutriments, _sodiumKey);
+    final parsedFat = _parseDouble(nutriments, _fatKey);
+    final parsedSatFat = _parseDouble(nutriments, _satFatKey);
 
-    // Sugar
-    final sugar = _safeDouble(nutriments, _sugarKey);
-    flags.add(NutritionFlag(
-      label: 'Sugar',
-      value: sugar,
-      unit: 'g',
-      severity: _sugarSeverity(sugar),
-      message: _sugarMessage(sugar),
-      nutrientKey: _sugarKey,
-    ));
+    if (parsedSugar == null &&
+        parsedSodium == null &&
+        parsedFat == null &&
+        parsedSatFat == null) {
+      return const NutritionAnalysisResult(available: false, flags: []);
+    }
 
-    // Sodium
-    final sodium = _safeDouble(nutriments, _sodiumKey);
-    flags.add(NutritionFlag(
-      label: 'Sodium',
-      value: sodium,
-      unit: 'g',
-      severity: _sodiumSeverity(sodium),
-      message: _sodiumMessage(sodium),
-      nutrientKey: _sodiumKey,
-    ));
+    final sugar = parsedSugar ?? 0.0;
+    final sodium = parsedSodium ?? 0.0;
+    final fat = parsedFat ?? 0.0;
+    final satFat = parsedSatFat ?? 0.0;
 
-    // Total Fat
-    final fat = _safeDouble(nutriments, _fatKey);
-    flags.add(NutritionFlag(
-      label: 'Fat',
-      value: fat,
-      unit: 'g',
-      severity: _fatSeverity(fat),
-      message: _fatMessage(fat),
-      nutrientKey: _fatKey,
-    ));
+    final flags = <NutritionFlag>[
+      NutritionFlag(
+        label: 'Sugar',
+        value: sugar,
+        unit: 'g',
+        severity: _sugarSeverity(sugar),
+        message: _sugarMessage(sugar),
+        nutrientKey: _sugarKey,
+      ),
+      NutritionFlag(
+        label: 'Sodium',
+        value: sodium,
+        unit: 'g',
+        severity: _sodiumSeverity(sodium),
+        message: _sodiumMessage(sodium),
+        nutrientKey: _sodiumKey,
+      ),
+      NutritionFlag(
+        label: 'Fat',
+        value: fat,
+        unit: 'g',
+        severity: _fatSeverity(fat),
+        message: _fatMessage(fat),
+        nutrientKey: _fatKey,
+      ),
+      NutritionFlag(
+        label: 'Saturated Fat',
+        value: satFat,
+        unit: 'g',
+        severity: _satFatSeverity(satFat),
+        message: _satFatMessage(satFat),
+        nutrientKey: _satFatKey,
+      ),
+    ];
 
-    // Saturated Fat
-    final satFat = _safeDouble(nutriments, _satFatKey);
-    flags.add(NutritionFlag(
-      label: 'Saturated Fat',
-      value: satFat,
-      unit: 'g',
-      severity: _satFatSeverity(satFat),
-      message: _satFatMessage(satFat),
-      nutrientKey: _satFatKey,
-    ));
-
-    return flags;
+    return NutritionAnalysisResult(available: true, flags: flags);
   }
 
   // ── Severity classifiers ──────────────────────────────────────
@@ -110,7 +130,9 @@ class NutritionAnalyzer {
   }
 
   String _sodiumMessage(double v) {
-    if (v > 0.6) return 'High sodium — watch blood pressure (${_fmtMg(v)} mg/100g)';
+    if (v > 0.6) {
+      return 'High sodium — watch blood pressure (${_fmtMg(v)} mg/100g)';
+    }
     if (v >= 0.1) return 'Moderate sodium (${_fmtMg(v)} mg/100g)';
     return 'Low sodium (${_fmtMg(v)} mg/100g)';
   }
@@ -122,21 +144,20 @@ class NutritionAnalyzer {
   }
 
   String _satFatMessage(double v) {
-    if (v > 5) return 'High saturated fat — cardiovascular risk (${_fmt(v)}g/100g)';
+    if (v > 5) {
+      return 'High saturated fat — cardiovascular risk (${_fmt(v)}g/100g)';
+    }
     if (v >= 1.5) return 'Moderate saturated fat (${_fmt(v)}g/100g)';
     return 'Low saturated fat (${_fmt(v)}g/100g)';
   }
 
   // ── Helpers ───────────────────────────────────────────────────
 
-  double _safeDouble(Map<String, dynamic> map, String key) {
-    try {
-      final val = map[key];
-      if (val == null) return 0.0;
-      return (val as num).toDouble();
-    } catch (_) {
-      return 0.0;
-    }
+  double? _parseDouble(Map<String, dynamic> map, String key) {
+    final val = map[key];
+    if (val == null) return null;
+    if (val is num) return val.toDouble();
+    return num.tryParse(val.toString().trim())?.toDouble();
   }
 
   String _fmt(double v) => v.toStringAsFixed(1);

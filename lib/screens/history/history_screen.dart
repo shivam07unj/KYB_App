@@ -3,6 +3,8 @@ import '../../theme/app_theme.dart';
 import '../../widgets/product_card.dart';
 import '../../widgets/glass_container.dart';
 import '../../models/product_model.dart';
+import '../../models/verdict.dart';
+import '../../services/api_service.dart';
 import '../../services/history_service.dart';
 import '../../widgets/shimmer_card.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -23,7 +25,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
   final List<String> _filters = [
     'All',
     'Safe',
-    'Moderate',
+    'Caution',
     'Avoid',
   ];
 
@@ -53,16 +55,16 @@ class _HistoryScreenState extends State<HistoryScreen> {
   List<ProductModel> get _filteredProducts {
     var list = _allHistory;
 
-    // Filter by recommendation
+    // Filter by verdict
     if (_selectedFilter != 'All') {
       list = list.where((p) {
         switch (_selectedFilter) {
           case 'Safe':
-            return p.recommendation.toUpperCase() == 'EAT';
-          case 'Moderate':
-            return p.recommendation.toUpperCase() == 'MODERATE';
+            return p.verdict == Verdict.safe;
+          case 'Caution':
+            return p.verdict == Verdict.caution;
           case 'Avoid':
-            return p.recommendation.toUpperCase() == 'AVOID';
+            return p.verdict == Verdict.avoid;
           default:
             return true;
         }
@@ -299,10 +301,13 @@ class _HistoryScreenState extends State<HistoryScreen> {
                                   child: ProductCard(
                                     product: p,
                                     compact: false,
-                                    onTap: () {
+                                    onTap: () async {
+                                      final refreshed = await ApiService
+                                          .reanalyzeWithCurrentProfile(p);
+                                      if (!context.mounted) return;
                                       Navigator.of(context).pushNamed(
                                         '/product',
-                                        arguments: p,
+                                        arguments: refreshed,
                                       );
                                     },
                                   ),

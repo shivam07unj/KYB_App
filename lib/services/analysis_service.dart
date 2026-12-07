@@ -8,8 +8,10 @@ import '../engine/nutriscore_calculator.dart';
 import '../engine/allergen_detector.dart';
 import '../engine/diet_classifier.dart';
 import '../models/analysis_result.dart';
-import '../models/ingredient_model.dart';
 import '../models/user_profile_model.dart';
+import '../models/verdict.dart';
+import 'openfoodfacts_service.dart';
+import 'user_profile_service.dart';
 
 /// AnalysisService
 /// ────────────────
@@ -46,6 +48,40 @@ class AnalysisService {
 
   // ── Public API ───────────────────────────────────────────────
 
+  /// Loads the active profile via [UserProfileService.current] and runs
+  /// ingredient + nutrition analysis. Never throws.
+  Future<AnalysisResult> analyzeCurrent({
+    required String ingredientsText,
+    Map<String, dynamic>? nutriments,
+    String productName = '',
+    String brand = '',
+    String? imageUrl,
+    OFFProduct? offProduct,
+    OffCrossCheck? existingOffData,
+    Map<String, OffTokenLookup> tokenLookups = const {},
+    String scanSource = '',
+    bool isMealEstimate = false,
+    String mealSource = '',
+    int? mealPortionG,
+  }) async {
+    final profile = await UserProfileService().current();
+    return analyze(
+      ingredientsText: ingredientsText,
+      nutriments: nutriments,
+      productName: productName,
+      brand: brand,
+      imageUrl: imageUrl,
+      userProfile: profile,
+      offProduct: offProduct,
+      existingOffData: existingOffData,
+      tokenLookups: tokenLookups,
+      scanSource: scanSource,
+      isMealEstimate: isMealEstimate,
+      mealSource: mealSource,
+      mealPortionG: mealPortionG,
+    );
+  }
+
   /// Analyzes [ingredientsText] against the in-memory ingredient DB and
   /// [nutriments] using WHO thresholds, then personalises for [userProfile].
   ///
@@ -58,6 +94,13 @@ class AnalysisService {
     String brand = '',
     String? imageUrl,
     UserProfileModel? userProfile,
+    OFFProduct? offProduct,
+    OffCrossCheck? existingOffData,
+    Map<String, OffTokenLookup> tokenLookups = const {},
+    String scanSource = '',
+    bool isMealEstimate = false,
+    String mealSource = '',
+    int? mealPortionG,
   }) {
     try {
       return _doAnalyze(
@@ -67,6 +110,13 @@ class AnalysisService {
         brand: brand,
         imageUrl: imageUrl,
         userProfile: userProfile ?? UserProfileModel(),
+        offProduct: offProduct,
+        existingOffData: existingOffData,
+        tokenLookups: tokenLookups,
+        scanSource: scanSource,
+        isMealEstimate: isMealEstimate,
+        mealSource: mealSource,
+        mealPortionG: mealPortionG,
       );
     } catch (_) {
       // Absolute safety net — never crash the app
@@ -79,7 +129,8 @@ class AnalysisService {
         nutritionFlags: const [],
         warnings: const ['Analysis encountered an unexpected error.'],
         healthScore: 50,
-        verdict: 'Could not fully analyze',
+        verdict: Verdict.caution,
+        verdictReasons: const ['Analysis encountered an unexpected error.'],
         pros: const [],
         cons: const [],
       );
@@ -95,41 +146,76 @@ class AnalysisService {
     required String brand,
     String? imageUrl,
     required UserProfileModel userProfile,
+    OFFProduct? offProduct,
+    OffCrossCheck? existingOffData,
+    Map<String, OffTokenLookup> tokenLookups = const {},
+    String scanSource = '',
+    bool isMealEstimate = false,
+    String mealSource = '',
+    int? mealPortionG,
   }) {
-    // ─ Step 1: Parse ingredients ─────────────────────────────────
+    // ─ Step 1: Run allergen detection on RAW text first, then parse ─
     final parseResult = IngredientParser(_db).parse(ingredientsText);
     final matched = parseResult.matched;
     final unmatched = parseResult.unmatched;
-
-    // DEBUG: check keys
-    print('nutriments keys: ${nutriments.keys}');
-
-    // ─ Step 2: Nutrition analysis ────────────────────────────────
-    final nutritionFlags = _nutritionAnalyzer.analyze(nutriments);
-
-    // ─ Step 3: Personalise ───────────────────────────────────────
-    final warnings = _personalizer.getWarnings(
+    final allergenResult = _allergenDetector.detectDetailed(
       matched,
-      nutritionFlags,
-      userProfile,
+      ingredientsText,
     );
 
-    // ─ Step 4: Pre-calculate classifications for Scorer ───────────
-    final novaScore = _novaCalculator.calculate(matched);
+    // ─ Step 2: Nutrition analysis ────────────────────────────────
+    final nutritionResult = _nutritionAnalyzer.analyze(nutriments);
+    final nutritionAvailable = nutritionResult.available;
+    final nutritionFlags = nutritionResult.flags;
 
-    // ─ Step 5: Health score calculation ───────────────────────────
+    // ─ Step 3: Pre-calculate NOVA & Quality Score ────────────────
+    final novaScore = _novaCalculator.calculate(matched);
     final scoreResult = _scorer.calculate(
       matched: matched,
       unmatched: unmatched,
       nutritionFlags: nutritionFlags,
       novaScore: novaScore,
+      nutriments: nutriments,
+      nutritionAvailable: nutritionAvailable,
+      productName: productName,
+      rawText: ingredientsText,
     );
 
-    // ─ Step 6: Calculate remaining classifications ────────────────
+    // ─ Step 4: Personalise & Resolve Final Verdict (Rules 1→2→3) ─
+    final hasPersonalData = userProfile.hasPersonalData;
+    final verdictResult = _personalizer.resolveVerdict(
+      qualityScore: scoreResult.score,
+      ingredients: matched,
+      nutritionFlags: nutritionFlags,
+      profile: userProfile,
+      rawText: ingredientsText,
+      allergenResult: allergenResult,
+      nutritionAvailable: nutritionAvailable,
+    );
+    final personalWarnings = verdictResult.warnings;
+    final warnings = personalWarnings.map((w) => w.formatted).toList();
+
+    // ─ Step 5: Calculate remaining classifications ────────────────
     final nutriScore = _nutriScoreCalculator.calculate(nutriments);
-    final allergens = _allergenDetector.detect(matched, ingredientsText);
     final isVegetarian = _dietClassifier.isVegetarian(matched, ingredientsText);
     final isVegan = _dietClassifier.isVegan(matched, ingredientsText);
+
+    // ─ Step 6: Enrich unmatched tokens & cross-check with OFF data ─
+    // (Cross-check only — never overrides rule-based score or verdict.)
+    final offCrossCheck = (offProduct == null &&
+            tokenLookups.isEmpty &&
+            existingOffData != null)
+        ? existingOffData
+        : _buildOffCrossCheck(
+            unmatched: unmatched,
+            offProduct: offProduct,
+            existingOffData: existingOffData,
+            tokenLookups: tokenLookups,
+          );
+
+    final resolvedScanSource = scanSource.isNotEmpty
+        ? scanSource
+        : (offProduct != null ? 'Open Food Facts' : 'label photo');
 
     return AnalysisResult(
       productName: productName,
@@ -140,15 +226,157 @@ class AnalysisService {
       nutritionFlags: nutritionFlags,
       nutriments: nutriments,
       warnings: warnings,
+      personalWarnings: personalWarnings,
       healthScore: scoreResult.score,
-      verdict: scoreResult.verdict,
+      verdict: verdictResult.verdict,
+      verdictReasons: verdictResult.verdictReasons,
       pros: scoreResult.pros,
       cons: scoreResult.cons,
       novaScore: novaScore,
       nutriScore: nutriScore,
-      allergens: allergens,
+      allergens: allergenResult.contains.toList(),
+      allergenMayContain: allergenResult.mayContain.toList(),
       isVegetarian: isVegetarian,
       isVegan: isVegan,
+      hasPersonalData: hasPersonalData,
+      nutritionAvailable: nutritionAvailable,
+      confidence: scoreResult.confidence,
+      breakdown: scoreResult.breakdown,
+      offData: offCrossCheck.isNotEmpty ? offCrossCheck : null,
+      scanSource: resolvedScanSource,
+      isMealEstimate: isMealEstimate,
+      mealSource: mealSource,
+      mealPortionG: mealPortionG,
     );
+  }
+
+  OffCrossCheck _buildOffCrossCheck({
+    required List<String> unmatched,
+    OFFProduct? offProduct,
+    OffCrossCheck? existingOffData,
+    Map<String, OffTokenLookup> tokenLookups = const {},
+  }) {
+    final tokenNotes = <OffTokenNote>[];
+
+    for (final rawToken in unmatched) {
+      final norm = rawToken.trim().toLowerCase();
+      if (norm.isEmpty) continue;
+      final slug = norm
+          .replaceAll(RegExp(r'[^a-z0-9]+'), '-')
+          .replaceAll(RegExp(r'^-+|-+$'), '');
+      final codeMatch = RegExp(r'^(?:e|ins)\s*(\d{3,4}[a-z]?)$',
+              caseSensitive: false)
+          .firstMatch(norm)
+          ?.group(1);
+
+      final notes = <String>[];
+      final matchedTags = <String>[];
+
+      if (offProduct != null) {
+        // 1. additives_tags
+        for (final tag in offProduct.additivesTags) {
+          final low = tag.toLowerCase();
+          if ((codeMatch != null && low.endsWith(':e$codeMatch')) ||
+              (slug.isNotEmpty && low.contains(slug))) {
+            matchedTags.add(tag);
+            final bare = _prettyTag(tag);
+            final baseNum = codeMatch?.replaceAll(RegExp(r'[a-z]+$'), '');
+            final baseIng = baseNum != null ? _db.getByCode('e$baseNum') : null;
+            if (baseIng != null) {
+              notes.add('Additive $bare (related to ${baseIng.name})');
+            } else {
+              notes.add('Additive $bare');
+            }
+          }
+        }
+
+        // 2. allergens_tags / traces_tags
+        for (final tag in [...offProduct.allergensTags, ...offProduct.tracesTags]) {
+          final bare = _prettyTag(tag).toLowerCase();
+          if (bare == norm ||
+              bare.contains(norm) ||
+              norm.contains(bare)) {
+            matchedTags.add(tag);
+            notes.add('Allergen tag: ${_prettyTag(tag)}');
+          }
+        }
+
+        // 3. ingredients_analysis_tags
+        if (norm.contains('palm')) {
+          for (final tag in offProduct.ingredientsAnalysisTags) {
+            if (tag.toLowerCase().contains('palm')) {
+              matchedTags.add(tag);
+              notes.add(_prettyTag(tag));
+            }
+          }
+        }
+
+        // 4. ingredients_tags
+        for (final tag in offProduct.ingredientsTags) {
+          final low = tag.toLowerCase();
+          if (slug.isNotEmpty &&
+              (low == 'en:$slug' || low.endsWith(':$slug') || low.contains(slug))) {
+            matchedTags.add(tag);
+            notes.add('Ingredient tag: ${_prettyTag(tag)}');
+            break;
+          }
+        }
+      }
+
+      // 5. Fallback cached/online per-token OFF lookup
+      final lookup = tokenLookups[norm];
+      if (notes.isEmpty && lookup != null && lookup.found) {
+        for (final tag in lookup.additivesTags) {
+          matchedTags.add(tag);
+          notes.add('Additive ${_prettyTag(tag)}');
+        }
+        for (final tag in lookup.allergensTags) {
+          matchedTags.add(tag);
+          notes.add('Allergen: ${_prettyTag(tag)}');
+        }
+        for (final tag in lookup.ingredientsAnalysisTags) {
+          matchedTags.add(tag);
+          notes.add(_prettyTag(tag));
+        }
+        if (notes.isEmpty && lookup.ingredientsTags.isNotEmpty) {
+          matchedTags.add(lookup.ingredientsTags.first);
+          notes.add('Listed in OFF: ${_prettyTag(lookup.ingredientsTags.first)}');
+        }
+      }
+
+      if (notes.isNotEmpty) {
+        tokenNotes.add(OffTokenNote(
+          token: rawToken,
+          note: notes.toSet().join(' • '),
+          tags: matchedTags.toSet().toList(),
+        ));
+      }
+    }
+
+    return OffCrossCheck(
+      novaGroup: offProduct?.novaGroup ?? existingOffData?.novaGroup,
+      nutriScoreGrade:
+          offProduct?.nutriscoreGrade ?? existingOffData?.nutriScoreGrade,
+      additivesTags: offProduct?.additivesTags ??
+          existingOffData?.additivesTags ??
+          const [],
+      allergensTags: offProduct?.allergensTags ??
+          existingOffData?.allergensTags ??
+          const [],
+      tracesTags:
+          offProduct?.tracesTags ?? existingOffData?.tracesTags ?? const [],
+      ingredientsAnalysisTags: offProduct?.ingredientsAnalysisTags ??
+          existingOffData?.ingredientsAnalysisTags ??
+          const [],
+      tokenNotes: tokenNotes.isNotEmpty
+          ? tokenNotes
+          : (existingOffData?.tokenNotes ?? const []),
+    );
+  }
+
+  static String _prettyTag(String raw) {
+    final colon = raw.indexOf(':');
+    final s = colon >= 0 ? raw.substring(colon + 1) : raw;
+    return s.replaceAll('-', ' ').trim();
   }
 }

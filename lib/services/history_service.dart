@@ -8,10 +8,31 @@ class HistoryService {
   static Future<List<ProductModel>> getHistory() async {
     final prefs = await SharedPreferences.getInstance();
     final historyJson = prefs.getStringList(_historyKey) ?? [];
-    return historyJson
-        .map((item) => ProductModel.fromJson(jsonDecode(item)))
-        .toList()
-      ..sort((a, b) => b.scannedAt.compareTo(a.scannedAt));
+    bool needsMigration = false;
+    final items = <ProductModel>[];
+
+    for (final raw in historyJson) {
+      final decoded = jsonDecode(raw) as Map<String, dynamic>;
+      final rec = (decoded['recommendation'] as String? ?? '').toUpperCase();
+      if (decoded['verdict'] == null ||
+          rec == 'EAT' ||
+          rec == 'MODERATE' ||
+          rec == 'LIMIT') {
+        needsMigration = true;
+      }
+      items.add(ProductModel.fromJson(decoded));
+    }
+
+    items.sort((a, b) => b.scannedAt.compareTo(a.scannedAt));
+
+    if (needsMigration) {
+      await prefs.setStringList(
+        _historyKey,
+        items.map((p) => jsonEncode(p.toJson())).toList(),
+      );
+    }
+
+    return items;
   }
 
   static Future<void> addScan(ProductModel product) async {

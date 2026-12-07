@@ -159,4 +159,8 @@ class UserProfileModel {
 
   bool get hasHealthData =>
       weightKg != null && heightCm != null && bmi != null;
+
+  bool get hasPersonalData =>
+      healthConditions.any((c) => c.trim().isNotEmpty) ||
+      allergies.any((a) => a.trim().isNotEmpty);
 }

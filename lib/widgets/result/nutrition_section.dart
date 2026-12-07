@@ -23,7 +23,8 @@ class NutritionSection extends StatelessWidget {
             Icon(Icons.monitor_weight_outlined, size: 40, color: AppColors.textHint.withOpacity(0.5)),
             const SizedBox(height: 12),
             const Text(
-              'Nutrition data unavailable',
+              'Nutrition values not available for this scan',
+              textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 15,
                 fontWeight: FontWeight.w500,

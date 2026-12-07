@@ -45,7 +45,8 @@
       "EU",
       "FooDB"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "riboflavin": {
     "id": "riboflavin",
@@ -75,7 +76,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "quinoline yellow": {
     "id": "quinoline yellow",
@@ -136,7 +138,8 @@
       "Codex",
       "FooDB"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "sunset yellow fcf": {
     "id": "sunset yellow fcf",
@@ -360,7 +363,8 @@
       "FooDB",
       "EFSA"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "carmines": {
     "id": "carmines",
@@ -692,7 +696,8 @@
       "EU",
       "FooDB"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "azorubine": {
     "id": "azorubine",
@@ -1260,7 +1265,8 @@
       "Codex",
       "FooDB"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "allura red ac": {
     "id": "allura red ac",
@@ -1296,7 +1302,8 @@
       "EU",
       "FDA"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "brilliant blue fcf": {
     "id": "brilliant blue fcf",
@@ -1754,7 +1761,8 @@
       "FooDB",
       "FDA"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "chlorophylls": {
     "id": "chlorophylls",
@@ -1805,7 +1813,8 @@
       "EU",
       "FooDB"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "copper chlorophylls": {
     "id": "copper chlorophylls",
@@ -1874,7 +1883,8 @@
       "EU",
       "FooDB"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "caramels": {
     "id": "caramels",
@@ -1935,7 +1945,8 @@
       "Codex",
       "FooDB"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "vegetable carbon": {
     "id": "vegetable carbon",
@@ -1961,7 +1972,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "brown ht": {
     "id": "brown ht",
@@ -1988,7 +2000,8 @@
       "FSSAI",
       "EU"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "carotenes": {
     "id": "carotenes",
@@ -2098,7 +2111,8 @@
       "Codex",
       "FooDB"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "beet red": {
     "id": "beet red",
@@ -2128,7 +2142,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "anthocyanins": {
     "id": "anthocyanins",
@@ -2158,7 +2173,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "iron oxides": {
     "id": "iron oxides",
@@ -2189,7 +2205,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "sorbic acid": {
     "id": "sorbic acid",
@@ -2218,7 +2235,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "potassium sorbate": {
     "id": "potassium sorbate",
@@ -2247,7 +2265,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "calcium sorbate": {
     "id": "calcium sorbate",
@@ -2275,7 +2294,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "benzoic acid": {
     "id": "benzoic acid",
@@ -2329,7 +2349,8 @@
       "EU",
       "FooDB"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "sodium benzoate": {
     "id": "sodium benzoate",
@@ -2378,7 +2399,10 @@
       "WHO",
       "FooDB"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "sodium_source"
+    ]
   },
   "potassium benzoate": {
     "id": "potassium benzoate",
@@ -2415,7 +2439,8 @@
       "EU",
       "FooDB"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "calcium benzoate": {
     "id": "calcium benzoate",
@@ -2440,7 +2465,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "ethyl para-hydroxybenzoate": {
     "id": "ethyl para-hydroxybenzoate",
@@ -2469,7 +2495,8 @@
       "Codex",
       "EU"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "propyl para-hydroxybenzoate": {
     "id": "propyl para-hydroxybenzoate",
@@ -2497,7 +2524,8 @@
       "FSSAI",
       "EU"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "methyl para-hydroxybenzoate": {
     "id": "methyl para-hydroxybenzoate",
@@ -2525,7 +2553,8 @@
       "Codex",
       "EU"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "sodium sulphite": {
     "id": "sodium sulphite",
@@ -2560,7 +2589,10 @@
       "EU",
       "FooDB"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "sodium_source"
+    ]
   },
   "sodium hydrogen sulphite": {
     "id": "sodium hydrogen sulphite",
@@ -2614,7 +2646,10 @@
       "EU",
       "FooDB"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "sodium_source"
+    ]
   },
   "sodium metabisulphite": {
     "id": "sodium metabisulphite",
@@ -2682,7 +2717,10 @@
       "EU",
       "FooDB"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "sodium_source"
+    ]
   },
   "potassium metabisulphite": {
     "id": "potassium metabisulphite",
@@ -2760,7 +2798,8 @@
       "EU",
       "FooDB"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "nisin": {
     "id": "nisin",
@@ -2789,7 +2828,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "natamycin": {
     "id": "natamycin",
@@ -2818,7 +2858,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "acetic acid": {
     "id": "acetic acid",
@@ -2848,7 +2889,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "lactic acid": {
     "id": "lactic acid",
@@ -2878,7 +2920,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "propionic acid": {
     "id": "propionic acid",
@@ -2906,7 +2949,8 @@
       "Codex",
       "EU"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "sodium propionate": {
     "id": "sodium propionate",
@@ -2934,7 +2978,10 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "sodium_source"
+    ]
   },
   "calcium propionate": {
     "id": "calcium propionate",
@@ -2963,7 +3010,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "potassium propionate": {
     "id": "potassium propionate",
@@ -2988,7 +3036,8 @@
       "Codex",
       "EU"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "boric acid": {
     "id": "boric acid",
@@ -3016,7 +3065,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "sodium tetraborate": {
     "id": "sodium tetraborate",
@@ -3044,7 +3094,10 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "sodium_source"
+    ]
   },
   "malic acid": {
     "id": "malic acid",
@@ -3074,7 +3127,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "fumaric acid": {
     "id": "fumaric acid",
@@ -3104,7 +3158,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "ascorbic acid": {
     "id": "ascorbic acid",
@@ -3134,7 +3189,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "sodium ascorbate": {
     "id": "sodium ascorbate",
@@ -3163,7 +3219,10 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "sodium_source"
+    ]
   },
   "calcium ascorbate": {
     "id": "calcium ascorbate",
@@ -3192,7 +3251,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "ascorbyl palmitate": {
     "id": "ascorbyl palmitate",
@@ -3220,7 +3280,8 @@
       "Codex",
       "EU"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "mixed tocopherols": {
     "id": "mixed tocopherols",
@@ -3268,7 +3329,8 @@
       "EU",
       "FooDB"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "propyl gallate": {
     "id": "propyl gallate",
@@ -3297,7 +3359,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "isoascorbic acid": {
     "id": "isoascorbic acid",
@@ -3325,7 +3388,8 @@
       "Codex",
       "EU"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "sodium isoascorbate": {
     "id": "sodium isoascorbate",
@@ -3362,7 +3426,10 @@
       "EU",
       "FooDB"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "sodium_source"
+    ]
   },
   "tbhq": {
     "id": "tbhq",
@@ -3395,7 +3462,8 @@
       "Codex",
       "EU"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "butylated hydroxyanisole": {
     "id": "butylated hydroxyanisole",
@@ -3430,7 +3498,8 @@
       "IARC",
       "NTP"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "butylated hydroxytoluene": {
     "id": "butylated hydroxytoluene",
@@ -3473,7 +3542,8 @@
       "EU",
       "FooDB"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "lecithins": {
     "id": "lecithins",
@@ -3527,7 +3597,8 @@
       "USDA",
       "FooDB"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "citric acid": {
     "id": "citric acid",
@@ -3558,7 +3629,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "sodium citrates": {
     "id": "sodium citrates",
@@ -3599,7 +3671,10 @@
       "USDA",
       "FooDB"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "sodium_source"
+    ]
   },
   "tartaric acid": {
     "id": "tartaric acid",
@@ -3629,7 +3704,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "orthophosphoric acid": {
     "id": "orthophosphoric acid",
@@ -3763,7 +3839,8 @@
       "EU",
       "FooDB"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "sodium phosphates": {
     "id": "sodium phosphates",
@@ -3796,7 +3873,10 @@
       "EU",
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": [
+      "sodium_source"
+    ]
   },
   "potassium phosphates": {
     "id": "potassium phosphates",
@@ -3825,7 +3905,8 @@
       "Codex",
       "EU"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "calcium phosphates": {
     "id": "calcium phosphates",
@@ -3859,7 +3940,8 @@
       "EU",
       "USDA"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "alginic acid": {
     "id": "alginic acid",
@@ -3887,7 +3969,8 @@
       "Codex",
       "EU"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "sodium alginate": {
     "id": "sodium alginate",
@@ -3915,7 +3998,10 @@
       "Codex",
       "EU"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "sodium_source"
+    ]
   },
   "agar": {
     "id": "agar",
@@ -3946,7 +4032,8 @@
       "Codex",
       "EU"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "carob bean gum": {
     "id": "carob bean gum",
@@ -3986,7 +4073,8 @@
       "EU",
       "FooDB"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "gum arabic": {
     "id": "gum arabic",
@@ -4017,7 +4105,8 @@
       "Codex",
       "EU"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "pectins": {
     "id": "pectins",
@@ -4052,7 +4141,8 @@
       "USDA",
       "JECFA"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "diphosphates": {
     "id": "diphosphates",
@@ -4083,7 +4173,10 @@
       "Codex",
       "EU"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": [
+      "sodium_source"
+    ]
   },
   "triphosphates": {
     "id": "triphosphates",
@@ -4123,7 +4216,10 @@
       "EU",
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": [
+      "sodium_source"
+    ]
   },
   "polyphosphates": {
     "id": "polyphosphates",
@@ -4154,7 +4250,10 @@
       "Codex",
       "EU"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": [
+      "sodium_source"
+    ]
   },
   "sodium carboxymethyl cellulose": {
     "id": "sodium carboxymethyl cellulose",
@@ -4186,7 +4285,10 @@
       "Codex",
       "EU"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "sodium_source"
+    ]
   },
   "mono- and diglycerides of fatty acids": {
     "id": "mono- and diglycerides of fatty acids",
@@ -4221,7 +4323,8 @@
       "EU",
       "USDA"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "sucrose esters of fatty acids": {
     "id": "sucrose esters of fatty acids",
@@ -4250,7 +4353,8 @@
       "Codex",
       "EU"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "polyglycerol esters of fatty acids": {
     "id": "polyglycerol esters of fatty acids",
@@ -4275,7 +4379,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "polyglycerol polyricinoleate": {
     "id": "polyglycerol polyricinoleate",
@@ -4313,7 +4418,8 @@
       "EU",
       "FooDB"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "sodium carbonates": {
     "id": "sodium carbonates",
@@ -4347,7 +4453,10 @@
       "EU",
       "USDA"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "sodium_source"
+    ]
   },
   "potassium carbonates": {
     "id": "potassium carbonates",
@@ -4373,7 +4482,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "ammonium carbonates": {
     "id": "ammonium carbonates",
@@ -4403,7 +4513,8 @@
       "Codex",
       "EU"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "hydrochloric acid": {
     "id": "hydrochloric acid",
@@ -4428,7 +4539,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "potassium chloride": {
     "id": "potassium chloride",
@@ -4454,7 +4566,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "sodium sulfates": {
     "id": "sodium sulfates",
@@ -4479,7 +4592,10 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "sodium_source"
+    ]
   },
   "sodium hydroxide": {
     "id": "sodium hydroxide",
@@ -4508,7 +4624,10 @@
       "Codex",
       "EU"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "sodium_source"
+    ]
   },
   "sodium aluminosilicate": {
     "id": "sodium aluminosilicate",
@@ -4536,7 +4655,10 @@
       "Codex",
       "EU"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": [
+      "sodium_source"
+    ]
   },
   "glutamic acid": {
     "id": "glutamic acid",
@@ -4575,7 +4697,8 @@
       "EU",
       "FooDB"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "cyclamates": {
     "id": "cyclamates",
@@ -4607,7 +4730,10 @@
       "Codex",
       "EU"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "sodium_source"
+    ]
   },
   "neohesperidin dc": {
     "id": "neohesperidin dc",
@@ -4638,7 +4764,8 @@
       "Codex",
       "FooDB"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "steviol glycosides": {
     "id": "steviol glycosides",
@@ -4672,7 +4799,8 @@
       "Codex",
       "EU"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "aspartame-acesulfame salt": {
     "id": "aspartame-acesulfame salt",
@@ -4699,7 +4827,8 @@
       "Codex",
       "EU"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "quillaia extract": {
     "id": "quillaia extract",
@@ -4724,7 +4853,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "distarch phosphate": {
     "id": "distarch phosphate",
@@ -4760,7 +4890,8 @@
       "Codex",
       "EU"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "lutein": {
     "id": "lutein",
@@ -4790,7 +4921,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "acetic acid esters of mono- and diglycerides": {
     "id": "acetic acid esters of mono- and diglycerides",
@@ -4830,7 +4962,8 @@
       "Codex",
       "EU"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "zearalenone": {
     "id": "zearalenone",
@@ -4859,7 +4992,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "acetaldehyde": {
     "id": "acetaldehyde",
@@ -4893,7 +5027,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "amygdalin": {
     "id": "amygdalin",
@@ -4927,7 +5062,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "arsenic": {
     "id": "arsenic",
@@ -4958,7 +5094,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "atropine": {
     "id": "atropine",
@@ -4992,7 +5129,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "cadaverine": {
     "id": "cadaverine",
@@ -5070,7 +5208,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "cadmium": {
     "id": "cadmium",
@@ -5102,7 +5241,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "capsaicin": {
     "id": "capsaicin",
@@ -5144,7 +5284,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "catechin": {
     "id": "catechin",
@@ -5177,7 +5318,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "coumestrol": {
     "id": "coumestrol",
@@ -5238,7 +5380,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "daidzein": {
     "id": "daidzein",
@@ -5280,7 +5423,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "ellagic acid": {
     "id": "ellagic acid",
@@ -5314,7 +5458,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "estradiol": {
     "id": "estradiol",
@@ -5346,7 +5491,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "estriol": {
     "id": "estriol",
@@ -5379,7 +5525,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "estrone": {
     "id": "estrone",
@@ -5412,7 +5559,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "eugenol": {
     "id": "eugenol",
@@ -5540,7 +5688,8 @@
       "EU",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "formaldehyde": {
     "id": "formaldehyde",
@@ -5573,7 +5722,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "gamma-butyrolactone": {
     "id": "gamma-butyrolactone",
@@ -5902,7 +6052,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "genistein": {
     "id": "genistein",
@@ -5975,7 +6126,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "gossypol": {
     "id": "gossypol",
@@ -6005,7 +6157,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "hexane": {
     "id": "hexane",
@@ -6032,7 +6185,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "linamarin": {
     "id": "linamarin",
@@ -6178,7 +6332,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "lycopsamine": {
     "id": "lycopsamine",
@@ -6233,7 +6388,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "mercury": {
     "id": "mercury",
@@ -6264,7 +6420,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "myristicin": {
     "id": "myristicin",
@@ -6315,7 +6472,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "naphthalene": {
     "id": "naphthalene",
@@ -6345,7 +6503,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "ochratoxin a": {
     "id": "ochratoxin a",
@@ -6376,7 +6535,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "prostaglandin e-2": {
     "id": "prostaglandin e-2",
@@ -6401,7 +6561,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "quercetin": {
     "id": "quercetin",
@@ -6454,7 +6615,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "serotonin": {
     "id": "serotonin",
@@ -6539,7 +6701,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "styrene": {
     "id": "styrene",
@@ -6570,7 +6733,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "testosterone": {
     "id": "testosterone",
@@ -6709,7 +6873,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "theobromine": {
     "id": "theobromine",
@@ -6743,7 +6908,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "theophylline": {
     "id": "theophylline",
@@ -6904,7 +7070,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "uranium": {
     "id": "uranium",
@@ -6932,7 +7099,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "(+)-1(10),4-cadinadiene": {
     "id": "(+)-1(10),4-cadinadiene",
@@ -6962,7 +7130,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "(+)-aromadendrene": {
     "id": "(+)-aromadendrene",
@@ -6988,7 +7157,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "(+)-neomenthol": {
     "id": "(+)-neomenthol",
@@ -7034,7 +7204,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "(+)-syringaresinol": {
     "id": "(+)-syringaresinol",
@@ -7057,7 +7228,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "(+)-trans-sabinol": {
     "id": "(+)-trans-sabinol",
@@ -7083,7 +7255,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "(-)-arctigenin": {
     "id": "(-)-arctigenin",
@@ -7113,7 +7286,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "(-)-epiafzelechin": {
     "id": "(-)-epiafzelechin",
@@ -7137,7 +7311,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "(-)-isopulegol": {
     "id": "(-)-isopulegol",
@@ -7170,7 +7345,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "(-)-kaur-16-en-19-oic acid": {
     "id": "(-)-kaur-16-en-19-oic acid",
@@ -7192,7 +7368,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "(-)-maackiain": {
     "id": "(-)-maackiain",
@@ -7212,7 +7389,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "(-)-matairesinol": {
     "id": "(-)-matairesinol",
@@ -7250,7 +7428,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "(-)-myrtenyl acetate": {
     "id": "(-)-myrtenyl acetate",
@@ -7273,7 +7452,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "(11s,13)-dihydro-8-deoxylactucin": {
     "id": "(11s,13)-dihydro-8-deoxylactucin",
@@ -7293,7 +7473,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "(2e,7r,11r)-2-phyten-1-ol": {
     "id": "(2e,7r,11r)-2-phyten-1-ol",
@@ -7319,7 +7500,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "(3e,6e)-alpha-farnesene": {
     "id": "(3e,6e)-alpha-farnesene",
@@ -7354,7 +7536,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "(3r,3'r, all-e)-zeaxanthin": {
     "id": "(3r,3'r, all-e)-zeaxanthin",
@@ -7432,7 +7615,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "(e)-aconitic acid": {
     "id": "(e)-aconitic acid",
@@ -7465,7 +7649,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "(e)-zeatin": {
     "id": "(e)-zeatin",
@@ -7492,7 +7677,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "(r)-ar-turmerone": {
     "id": "(r)-ar-turmerone",
@@ -7522,7 +7708,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "(r)-byakangelicin": {
     "id": "(r)-byakangelicin",
@@ -7549,7 +7736,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "(r)-p-menth-4(8)-en-3-one": {
     "id": "(r)-p-menth-4(8)-en-3-one",
@@ -7579,7 +7767,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "(r)-piperitone": {
     "id": "(r)-piperitone",
@@ -7605,7 +7794,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "(r)-synephrine": {
     "id": "(r)-synephrine",
@@ -7643,7 +7833,8 @@
       "FSSAI",
       "EU"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "(s)-actinidine": {
     "id": "(s)-actinidine",
@@ -7672,7 +7863,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "(s)-dicentrine": {
     "id": "(s)-dicentrine",
@@ -7701,7 +7893,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "(s)-pabulenol": {
     "id": "(s)-pabulenol",
@@ -7723,7 +7916,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "(s)-reticuline": {
     "id": "(s)-reticuline",
@@ -7753,7 +7947,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "(s)-salsolinol": {
     "id": "(s)-salsolinol",
@@ -7777,7 +7972,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "(z)-3-methyl-2-(2-pentenyl)-2-cyclopenten-1-one": {
     "id": "(z)-3-methyl-2-(2-pentenyl)-2-cyclopenten-1-one",
@@ -7807,7 +8003,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "(z,z)-9,12-octadecadienoic acid": {
     "id": "(z,z)-9,12-octadecadienoic acid",
@@ -7847,7 +8044,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "(±)-borneol": {
     "id": "(±)-borneol",
@@ -7904,7 +8102,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "(±)-citronellyl acetate": {
     "id": "(±)-citronellyl acetate",
@@ -7941,7 +8140,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "(±)-isomenthone": {
     "id": "(±)-isomenthone",
@@ -7978,7 +8178,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "(±)-limonene": {
     "id": "(±)-limonene",
@@ -8027,7 +8228,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "1,10-epoxy-3,8-dihydroxy-4,11(13)-germacradien-12,6-olide": {
     "id": "1,10-epoxy-3,8-dihydroxy-4,11(13)-germacradien-12,6-olide",
@@ -8049,7 +8251,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "1,2,4,6-tetragalloyl-beta-d-glucopyranose": {
     "id": "1,2,4,6-tetragalloyl-beta-d-glucopyranose",
@@ -8081,7 +8284,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "1,2,6-trigalloyl-beta-d-glucopyranose": {
     "id": "1,2,6-trigalloyl-beta-d-glucopyranose",
@@ -8114,7 +8318,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "1,4-dimethyl-7-ethylazulene": {
     "id": "1,4-dimethyl-7-ethylazulene",
@@ -8152,7 +8357,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "1,5-bis(4-hydroxy-3-methoxyphenyl)-1,4-pentadien-3-one": {
     "id": "1,5-bis(4-hydroxy-3-methoxyphenyl)-1,4-pentadien-3-one",
@@ -8175,7 +8381,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "1,7-bis(4-hydroxyphenyl)-5-hydroxy-4,6-hepadien-3-one": {
     "id": "1,7-bis(4-hydroxyphenyl)-5-hydroxy-4,6-hepadien-3-one",
@@ -8199,7 +8406,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "10-dehydrogingerdione": {
     "id": "10-dehydrogingerdione",
@@ -8221,7 +8429,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "10-gingerdione": {
     "id": "10-gingerdione",
@@ -8242,7 +8451,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "11b,13-dihydrolactucin": {
     "id": "11b,13-dihydrolactucin",
@@ -8268,7 +8478,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "12-hydroxy-11-methoxy-8,11,13-abietatrien-20-oic acid": {
     "id": "12-hydroxy-11-methoxy-8,11,13-abietatrien-20-oic acid",
@@ -8292,7 +8503,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "19-trachylobanoic acid": {
     "id": "19-trachylobanoic acid",
@@ -8333,7 +8545,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "2,10-di-(gamma,gamma-dimethylallyl)-glycinol": {
     "id": "2,10-di-(gamma,gamma-dimethylallyl)-glycinol",
@@ -8354,7 +8567,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "2,6,10-bisabolatriene": {
     "id": "2,6,10-bisabolatriene",
@@ -8381,7 +8595,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "2,6-di-tert-butyl-4-methylphenol": {
     "id": "2,6-di-tert-butyl-4-methylphenol",
@@ -8407,7 +8622,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "2-hydroxymethylanthraquinone": {
     "id": "2-hydroxymethylanthraquinone",
@@ -8428,7 +8644,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "2-isopropyl-5-methylphenol acetate": {
     "id": "2-isopropyl-5-methylphenol acetate",
@@ -8487,7 +8704,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "2-methylpropyl acetate": {
     "id": "2-methylpropyl acetate",
@@ -8564,7 +8782,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "2-nonanone": {
     "id": "2-nonanone",
@@ -8591,7 +8810,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "2-nonenal": {
     "id": "2-nonenal",
@@ -8616,7 +8836,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "3',4',5,7-tetrahydroxyflavanone": {
     "id": "3',4',5,7-tetrahydroxyflavanone",
@@ -8643,7 +8864,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "3,3',4,4'-tetrahydroxylignan": {
     "id": "3,3',4,4'-tetrahydroxylignan",
@@ -8682,7 +8904,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "3,5,8-megastigmatrien-7-one": {
     "id": "3,5,8-megastigmatrien-7-one",
@@ -8710,7 +8933,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "3-n-butyl-4,5-dihydrophthalide": {
     "id": "3-n-butyl-4,5-dihydrophthalide",
@@ -8734,7 +8958,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "4,6-benzylidene-d-glucose": {
     "id": "4,6-benzylidene-d-glucose",
@@ -8774,7 +8999,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "4-(4-hydroxyphenyl)-2-butanone o-[6-galloylglucoside]": {
     "id": "4-(4-hydroxyphenyl)-2-butanone o-[6-galloylglucoside]",
@@ -8802,7 +9028,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "4-deoxy-2,3-dihydromycosinol": {
     "id": "4-deoxy-2,3-dihydromycosinol",
@@ -8832,7 +9059,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "4-hydroxy-3,5-dimethoxybenzaldehyde": {
     "id": "4-hydroxy-3,5-dimethoxybenzaldehyde",
@@ -8880,7 +9108,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "4-hydroxyproline": {
     "id": "4-hydroxyproline",
@@ -8916,7 +9145,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "5,7-dihydroxy-4h-1-benzopyran-4-one": {
     "id": "5,7-dihydroxy-4h-1-benzopyran-4-one",
@@ -8953,7 +9183,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "6''-(4-hydroxycinnamoyl)astragalin": {
     "id": "6''-(4-hydroxycinnamoyl)astragalin",
@@ -8984,7 +9215,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "6-gingesulfonic acid": {
     "id": "6-gingesulfonic acid",
@@ -9004,7 +9236,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "6-hydroxydaidzein": {
     "id": "6-hydroxydaidzein",
@@ -9032,7 +9265,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "7-methyl-3-methylene-1,6-octadiene": {
     "id": "7-methyl-3-methylene-1,6-octadiene",
@@ -9062,7 +9296,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "8(17),12-labdadiene-15,16-dial": {
     "id": "8(17),12-labdadiene-15,16-dial",
@@ -9085,7 +9320,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "8-deoxylactucin": {
     "id": "8-deoxylactucin",
@@ -9109,7 +9345,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "8-methoxycirsilineol": {
     "id": "8-methoxycirsilineol",
@@ -9130,7 +9367,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "[6]-shogaol": {
     "id": "[6]-shogaol",
@@ -9158,7 +9396,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "acacetin 7-rutinoside": {
     "id": "acacetin 7-rutinoside",
@@ -9327,7 +9566,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "acteoside": {
     "id": "acteoside",
@@ -9355,7 +9595,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "actinodaphnine": {
     "id": "actinodaphnine",
@@ -9381,7 +9622,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "adenine": {
     "id": "adenine",
@@ -9418,7 +9660,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "adenosine": {
     "id": "adenosine",
@@ -9454,7 +9697,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "aesculetin": {
     "id": "aesculetin",
@@ -9499,7 +9743,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "aesculin": {
     "id": "aesculin",
@@ -9529,7 +9774,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "ajoene": {
     "id": "ajoene",
@@ -9559,7 +9805,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "allantoin": {
     "id": "allantoin",
@@ -9589,7 +9836,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "alliin": {
     "id": "alliin",
@@ -9617,7 +9865,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "allithiamine": {
     "id": "allithiamine",
@@ -9645,7 +9894,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "allixin": {
     "id": "allixin",
@@ -9673,7 +9923,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "alpha-allocryptopine": {
     "id": "alpha-allocryptopine",
@@ -9701,7 +9952,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "alpha-amyrin palmitate": {
     "id": "alpha-amyrin palmitate",
@@ -9731,7 +9983,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "alpha-amyrin-acetate": {
     "id": "alpha-amyrin-acetate",
@@ -9752,7 +10005,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "alpha-chaconine": {
     "id": "alpha-chaconine",
@@ -9780,7 +10034,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "alpha-copaene": {
     "id": "alpha-copaene",
@@ -9806,7 +10061,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "alpha-crocin": {
     "id": "alpha-crocin",
@@ -9835,7 +10091,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "alpha-curcumene": {
     "id": "alpha-curcumene",
@@ -9865,7 +10122,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "alpha-eleostearic acid": {
     "id": "alpha-eleostearic acid",
@@ -9893,7 +10151,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "alpha-humulene": {
     "id": "alpha-humulene",
@@ -9922,7 +10181,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "alpha-humulene epoxide": {
     "id": "alpha-humulene epoxide",
@@ -9942,7 +10202,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "alpha-linolenic acid": {
     "id": "alpha-linolenic acid",
@@ -9972,7 +10233,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "alpha-lipoic acid": {
     "id": "alpha-lipoic acid",
@@ -9992,7 +10254,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "alpha-santal-10-en-12-ol": {
     "id": "alpha-santal-10-en-12-ol",
@@ -10016,7 +10279,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "alpha-selinene": {
     "id": "alpha-selinene",
@@ -10042,7 +10306,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "alpha-solanine": {
     "id": "alpha-solanine",
@@ -10069,7 +10334,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "alpha-spinasterol": {
     "id": "alpha-spinasterol",
@@ -10096,7 +10362,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "alpha-terpineol": {
     "id": "alpha-terpineol",
@@ -10126,7 +10393,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "alpha-terpinyl acetate": {
     "id": "alpha-terpinyl acetate",
@@ -10151,7 +10419,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "alpha-ylangene": {
     "id": "alpha-ylangene",
@@ -10175,7 +10444,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "amabiline": {
     "id": "amabiline",
@@ -10195,7 +10465,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "amaranthin": {
     "id": "amaranthin",
@@ -10220,7 +10491,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "anacardic acid": {
     "id": "anacardic acid",
@@ -10260,7 +10532,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "angelicin": {
     "id": "angelicin",
@@ -10297,7 +10570,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "anisatin": {
     "id": "anisatin",
@@ -10324,7 +10598,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "anthecotulide": {
     "id": "anthecotulide",
@@ -10344,7 +10619,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "antheraxanthin": {
     "id": "antheraxanthin",
@@ -10368,7 +10644,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "apiole": {
     "id": "apiole",
@@ -10398,7 +10675,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "arabinogalactan": {
     "id": "arabinogalactan",
@@ -10428,7 +10706,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "arachidonic acid": {
     "id": "arachidonic acid",
@@ -10458,7 +10737,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "arctiopicrin": {
     "id": "arctiopicrin",
@@ -10483,7 +10763,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "arginine": {
     "id": "arginine",
@@ -10533,7 +10814,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "argophyllin a": {
     "id": "argophyllin a",
@@ -10554,7 +10836,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "argophyllin b": {
     "id": "argophyllin b",
@@ -10577,7 +10860,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "arjunolic acid": {
     "id": "arjunolic acid",
@@ -10614,7 +10898,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "arnidenediol": {
     "id": "arnidenediol",
@@ -10637,7 +10922,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "aromadendrin": {
     "id": "aromadendrin",
@@ -10707,7 +10993,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "artecanin": {
     "id": "artecanin",
@@ -10733,7 +11020,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "artemorin": {
     "id": "artemorin",
@@ -10755,7 +11043,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "ascaridole": {
     "id": "ascaridole",
@@ -10785,7 +11074,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "asiatic acid": {
     "id": "asiatic acid",
@@ -10808,7 +11098,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "asperuloside": {
     "id": "asperuloside",
@@ -10834,7 +11125,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "aubergenone": {
     "id": "aubergenone",
@@ -10859,7 +11151,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "aucubin": {
     "id": "aucubin",
@@ -10888,7 +11181,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "azulene": {
     "id": "azulene",
@@ -10943,7 +11237,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "benzaldehyde": {
     "id": "benzaldehyde",
@@ -10973,7 +11268,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "benzyl acetate": {
     "id": "benzyl acetate",
@@ -11003,7 +11299,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "benzyl alcohol": {
     "id": "benzyl alcohol",
@@ -11033,7 +11330,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "benzyl propionate": {
     "id": "benzyl propionate",
@@ -11060,7 +11358,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "benzyl thiocyanate": {
     "id": "benzyl thiocyanate",
@@ -11090,7 +11389,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "bergapten": {
     "id": "bergapten",
@@ -11120,7 +11420,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "beta-2-chaconine": {
     "id": "beta-2-chaconine",
@@ -11141,7 +11442,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "beta-amyrin": {
     "id": "beta-amyrin",
@@ -11171,7 +11473,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "beta-amyrin acetate": {
     "id": "beta-amyrin acetate",
@@ -11194,7 +11497,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "beta-amyrin palmitate": {
     "id": "beta-amyrin palmitate",
@@ -11216,7 +11520,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "beta-caryophyllene": {
     "id": "beta-caryophyllene",
@@ -11261,7 +11566,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "beta-d-glucopyranose": {
     "id": "beta-d-glucopyranose",
@@ -11291,7 +11597,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "beta-d-glucuronic acid": {
     "id": "beta-d-glucuronic acid",
@@ -11319,7 +11626,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "beta-elemene": {
     "id": "beta-elemene",
@@ -11349,7 +11657,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "beta-eudesmol": {
     "id": "beta-eudesmol",
@@ -11379,7 +11688,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "beta-ionone": {
     "id": "beta-ionone",
@@ -11409,7 +11719,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "beta-santalene": {
     "id": "beta-santalene",
@@ -11434,7 +11745,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "beta-santalol": {
     "id": "beta-santalol",
@@ -11461,7 +11773,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "beta-selinene": {
     "id": "beta-selinene",
@@ -11489,7 +11802,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "beta-sesquiphellandrene": {
     "id": "beta-sesquiphellandrene",
@@ -11519,7 +11833,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "beta-sitostenone": {
     "id": "beta-sitostenone",
@@ -11575,7 +11890,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "beta-sitosterol": {
     "id": "beta-sitosterol",
@@ -11631,7 +11947,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "beta-sitosterol 3-o-beta-d-glucuronopyranoside": {
     "id": "beta-sitosterol 3-o-beta-d-glucuronopyranoside",
@@ -11657,7 +11974,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "beta-solamarine": {
     "id": "beta-solamarine",
@@ -11683,7 +12001,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "betagarin": {
     "id": "betagarin",
@@ -11711,7 +12030,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "betaine": {
     "id": "betaine",
@@ -11741,7 +12061,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "betalamic acid": {
     "id": "betalamic acid",
@@ -11764,7 +12085,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "betulin": {
     "id": "betulin",
@@ -11794,7 +12116,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "betulinic acid": {
     "id": "betulinic acid",
@@ -11824,7 +12147,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "biflorin": {
     "id": "biflorin",
@@ -11851,7 +12175,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "biotin": {
     "id": "biotin",
@@ -11880,7 +12205,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "boldine": {
     "id": "boldine",
@@ -11907,7 +12233,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "brevifolincarboxylic acid": {
     "id": "brevifolincarboxylic acid",
@@ -11929,7 +12256,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "bromelains": {
     "id": "bromelains",
@@ -11959,7 +12287,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "bryonolic acid": {
     "id": "bryonolic acid",
@@ -11984,7 +12313,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "butein": {
     "id": "butein",
@@ -12022,7 +12352,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "cadinene": {
     "id": "cadinene",
@@ -12045,7 +12376,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "cafestol": {
     "id": "cafestol",
@@ -12069,7 +12401,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "cajanin": {
     "id": "cajanin",
@@ -12095,7 +12428,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "cajanone": {
     "id": "cajanone",
@@ -12118,7 +12452,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "calcium oxalate": {
     "id": "calcium oxalate",
@@ -12141,7 +12476,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "calebin a": {
     "id": "calebin a",
@@ -12166,7 +12502,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "calmodulin": {
     "id": "calmodulin",
@@ -12188,7 +12525,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "capsanthin": {
     "id": "capsanthin",
@@ -12221,7 +12559,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "capsianoside c": {
     "id": "capsianoside c",
@@ -12244,7 +12583,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "capsianoside d": {
     "id": "capsianoside d",
@@ -12268,7 +12608,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "capsianoside i": {
     "id": "capsianoside i",
@@ -12291,7 +12632,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "capsianside a": {
     "id": "capsianside a",
@@ -12313,7 +12655,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "capsidiol": {
     "id": "capsidiol",
@@ -12339,7 +12682,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "cardanol": {
     "id": "cardanol",
@@ -12361,7 +12705,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "cardanolmonoene": {
     "id": "cardanolmonoene",
@@ -12397,7 +12742,8 @@
       "FSSAI",
       "EU"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "carnosic acid": {
     "id": "carnosic acid",
@@ -12446,7 +12792,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "carnosol": {
     "id": "carnosol",
@@ -12474,7 +12821,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "carnosolic acid": {
     "id": "carnosolic acid",
@@ -12498,7 +12846,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "carpaine": {
     "id": "carpaine",
@@ -12522,7 +12871,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "carrotatoxin": {
     "id": "carrotatoxin",
@@ -12548,7 +12898,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "carthamin": {
     "id": "carthamin",
@@ -12589,7 +12940,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "carveol": {
     "id": "carveol",
@@ -12615,7 +12967,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "castalagin": {
     "id": "castalagin",
@@ -12637,7 +12990,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "casuarictin": {
     "id": "casuarictin",
@@ -12676,7 +13030,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "casuarinin": {
     "id": "casuarinin",
@@ -12699,7 +13054,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "cernuine": {
     "id": "cernuine",
@@ -12724,7 +13080,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "chalconaringenin": {
     "id": "chalconaringenin",
@@ -12750,7 +13107,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "charantin": {
     "id": "charantin",
@@ -12773,7 +13131,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "chavicine": {
     "id": "chavicine",
@@ -12795,7 +13154,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "chelidonic acid": {
     "id": "chelidonic acid",
@@ -12816,7 +13176,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "chicoric acid": {
     "id": "chicoric acid",
@@ -12844,7 +13205,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "chinese tannin": {
     "id": "chinese tannin",
@@ -12884,7 +13246,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "cholesterol": {
     "id": "cholesterol",
@@ -12920,7 +13283,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "chrysophanol": {
     "id": "chrysophanol",
@@ -12959,7 +13323,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "chrysosplenetin": {
     "id": "chrysosplenetin",
@@ -12989,7 +13354,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "chrysosplenol": {
     "id": "chrysosplenol",
@@ -13016,7 +13382,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "cinchonidine": {
     "id": "cinchonidine",
@@ -13049,7 +13416,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "cinnamyl acetate": {
     "id": "cinnamyl acetate",
@@ -13155,7 +13523,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "cirsilineol": {
     "id": "cirsilineol",
@@ -13185,7 +13554,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "cirsiliol": {
     "id": "cirsiliol",
@@ -13234,7 +13604,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "cirsimaritin": {
     "id": "cirsimaritin",
@@ -13262,7 +13633,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "cis-beta-ocimene": {
     "id": "cis-beta-ocimene",
@@ -13290,7 +13662,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "cis-dehydromatricaria ester": {
     "id": "cis-dehydromatricaria ester",
@@ -13312,7 +13685,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "cis-ligustilide": {
     "id": "cis-ligustilide",
@@ -13335,7 +13709,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "citrinin": {
     "id": "citrinin",
@@ -13362,7 +13737,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "cnidilide": {
     "id": "cnidilide",
@@ -13388,7 +13764,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "coenzyme q": {
     "id": "coenzyme q",
@@ -13415,7 +13792,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "coniferin": {
     "id": "coniferin",
@@ -13442,7 +13820,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "copper": {
     "id": "copper",
@@ -13471,7 +13850,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "coriandrin": {
     "id": "coriandrin",
@@ -13496,7 +13876,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "costunolide": {
     "id": "costunolide",
@@ -13525,7 +13906,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "crocetin": {
     "id": "crocetin",
@@ -13555,7 +13937,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "crustecdysone": {
     "id": "crustecdysone",
@@ -13582,7 +13965,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "cucurbitacin a": {
     "id": "cucurbitacin a",
@@ -13602,7 +13986,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "cucurbitacin b": {
     "id": "cucurbitacin b",
@@ -13632,7 +14017,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "cucurbitacin c": {
     "id": "cucurbitacin c",
@@ -13655,7 +14041,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "cucurbitacin e": {
     "id": "cucurbitacin e",
@@ -13685,7 +14072,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "cucurbitacin i": {
     "id": "cucurbitacin i",
@@ -13713,7 +14101,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "cucurbitacin k": {
     "id": "cucurbitacin k",
@@ -13734,7 +14123,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "cucurbitin": {
     "id": "cucurbitin",
@@ -13756,7 +14146,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "curcumenol": {
     "id": "curcumenol",
@@ -13780,7 +14171,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "curcumol": {
     "id": "curcumol",
@@ -13804,7 +14196,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "curdione": {
     "id": "curdione",
@@ -13833,7 +14226,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "curlone": {
     "id": "curlone",
@@ -13862,7 +14256,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "cyanidin": {
     "id": "cyanidin",
@@ -13892,7 +14287,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "cycloalliin": {
     "id": "cycloalliin",
@@ -13918,7 +14314,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "cycloartenol": {
     "id": "cycloartenol",
@@ -13948,7 +14345,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "cyclocurcumin": {
     "id": "cyclocurcumin",
@@ -13968,7 +14366,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "cycloeucalenol": {
     "id": "cycloeucalenol",
@@ -13994,7 +14393,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "cyclokievitone hydrate": {
     "id": "cyclokievitone hydrate",
@@ -14017,7 +14417,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "cyclosadol": {
     "id": "cyclosadol",
@@ -14040,7 +14441,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "d-glucose": {
     "id": "d-glucose",
@@ -14066,7 +14468,10 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": [
+      "sugar_source"
+    ]
   },
   "d-glycero-d-manno-heptitol": {
     "id": "d-glycero-d-manno-heptitol",
@@ -14091,7 +14496,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "d-linalool": {
     "id": "d-linalool",
@@ -14117,7 +14523,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "d-mannose": {
     "id": "d-mannose",
@@ -14145,7 +14552,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "d-xylose": {
     "id": "d-xylose",
@@ -14173,7 +14581,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "dalbergioidin": {
     "id": "dalbergioidin",
@@ -14221,7 +14630,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "dammaradienol": {
     "id": "dammaradienol",
@@ -14247,7 +14657,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "daphnetin": {
     "id": "daphnetin",
@@ -14275,7 +14686,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "dattelic acid": {
     "id": "dattelic acid",
@@ -14298,7 +14710,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "dehydroabietane": {
     "id": "dehydroabietane",
@@ -14326,7 +14739,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "dehydrocostus lactone": {
     "id": "dehydrocostus lactone",
@@ -14349,7 +14763,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "dehydrocurdione": {
     "id": "dehydrocurdione",
@@ -14376,7 +14791,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "delphinidin": {
     "id": "delphinidin",
@@ -14435,7 +14851,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "delphinidin 3-[6''-(4'''-p-coumaroylrhamnosyl)glucoside] 5-glucoside": {
     "id": "delphinidin 3-[6''-(4'''-p-coumaroylrhamnosyl)glucoside] 5-glucoside",
@@ -14461,7 +14878,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "delta-5-avenasterol": {
     "id": "delta-5-avenasterol",
@@ -14481,7 +14899,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "delta-cadinol": {
     "id": "delta-cadinol",
@@ -14505,7 +14924,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "delta-carotene": {
     "id": "delta-carotene",
@@ -14529,7 +14949,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "demethylmedicarpin": {
     "id": "demethylmedicarpin",
@@ -14554,7 +14975,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "demethylvestitol": {
     "id": "demethylvestitol",
@@ -14582,7 +15004,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "demissine": {
     "id": "demissine",
@@ -14607,7 +15030,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "desacetyllaurenobiolide": {
     "id": "desacetyllaurenobiolide",
@@ -14631,7 +15055,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "di-2-propenyl disulfide, 9ci": {
     "id": "di-2-propenyl disulfide, 9ci",
@@ -14661,7 +15086,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "di-2-propenyl heptasulfide": {
     "id": "di-2-propenyl heptasulfide",
@@ -14685,7 +15111,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "di-2-propenyl hexasulfide": {
     "id": "di-2-propenyl hexasulfide",
@@ -14709,7 +15136,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "di-2-propenyl pentasulfide": {
     "id": "di-2-propenyl pentasulfide",
@@ -14734,7 +15162,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "diazepam": {
     "id": "diazepam",
@@ -14764,7 +15193,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "dillapiol": {
     "id": "dillapiol",
@@ -14794,7 +15224,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "dioscin": {
     "id": "dioscin",
@@ -14821,7 +15252,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "diosgenin": {
     "id": "diosgenin",
@@ -14868,7 +15300,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "doconexent": {
     "id": "doconexent",
@@ -14894,7 +15327,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "ecdysone": {
     "id": "ecdysone",
@@ -14919,7 +15353,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "eicosapentaenoic acid": {
     "id": "eicosapentaenoic acid",
@@ -14949,7 +15384,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "elemene": {
     "id": "elemene",
@@ -14971,7 +15407,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "elenaic acid": {
     "id": "elenaic acid",
@@ -14994,7 +15431,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "elenolide": {
     "id": "elenolide",
@@ -15016,7 +15454,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "emodin": {
     "id": "emodin",
@@ -15046,7 +15485,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "epsilon-carotene": {
     "id": "epsilon-carotene",
@@ -15069,7 +15509,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "epsilon-viniferin": {
     "id": "epsilon-viniferin",
@@ -15094,7 +15535,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "eremanthin": {
     "id": "eremanthin",
@@ -15123,7 +15565,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "ergosterol": {
     "id": "ergosterol",
@@ -15153,7 +15596,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "ergothioneine": {
     "id": "ergothioneine",
@@ -15179,7 +15623,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "eruboside b": {
     "id": "eruboside b",
@@ -15203,7 +15648,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "estrogen": {
     "id": "estrogen",
@@ -15231,7 +15677,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "ethyl brevifolincarboxylate": {
     "id": "ethyl brevifolincarboxylate",
@@ -15254,7 +15701,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "ethyl butyrate": {
     "id": "ethyl butyrate",
@@ -15280,7 +15728,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "ethyl dodecanoate": {
     "id": "ethyl dodecanoate",
@@ -15307,7 +15756,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "ethyl formate": {
     "id": "ethyl formate",
@@ -15333,7 +15783,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "ethyl hexadecanoate": {
     "id": "ethyl hexadecanoate",
@@ -15360,7 +15811,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "ethyl pentanoate": {
     "id": "ethyl pentanoate",
@@ -15386,7 +15838,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "ethyl phenylacetate": {
     "id": "ethyl phenylacetate",
@@ -15412,7 +15865,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "ethyl propionate": {
     "id": "ethyl propionate",
@@ -15438,7 +15892,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "ethyl tetradecanoate": {
     "id": "ethyl tetradecanoate",
@@ -15464,7 +15919,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "ethylene": {
     "id": "ethylene",
@@ -15490,7 +15946,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "eupatilin": {
     "id": "eupatilin",
@@ -15524,7 +15981,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "eupatorin": {
     "id": "eupatorin",
@@ -15554,7 +16012,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "euphol": {
     "id": "euphol",
@@ -15580,7 +16039,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "fabatin": {
     "id": "fabatin",
@@ -15603,7 +16063,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "falcarindiol": {
     "id": "falcarindiol",
@@ -15632,7 +16093,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "falcarinone": {
     "id": "falcarinone",
@@ -15658,7 +16120,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "faradiol": {
     "id": "faradiol",
@@ -15685,7 +16148,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "farnesol": {
     "id": "farnesol",
@@ -15715,7 +16179,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "fenchone": {
     "id": "fenchone",
@@ -15742,7 +16207,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "fenugreekine": {
     "id": "fenugreekine",
@@ -15768,7 +16234,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "ficin": {
     "id": "ficin",
@@ -15795,7 +16262,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "fluoride": {
     "id": "fluoride",
@@ -15821,7 +16289,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "folic acid": {
     "id": "folic acid",
@@ -15851,7 +16320,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "formic acid": {
     "id": "formic acid",
@@ -15881,7 +16351,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "fraxinol": {
     "id": "fraxinol",
@@ -15908,7 +16379,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "galangin": {
     "id": "galangin",
@@ -15944,7 +16416,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "galanolactone": {
     "id": "galanolactone",
@@ -15969,7 +16442,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "gallocatechin-(4alpha->8)-gallocatechin-(4alpha->8)-gallocatechin": {
     "id": "gallocatechin-(4alpha->8)-gallocatechin-(4alpha->8)-gallocatechin",
@@ -16007,7 +16481,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "galloyl glucose": {
     "id": "galloyl glucose",
@@ -16027,7 +16502,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "gamma-carotene": {
     "id": "gamma-carotene",
@@ -16051,7 +16527,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "gamma-terpinene": {
     "id": "gamma-terpinene",
@@ -16081,7 +16558,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "gamma-tocopherol": {
     "id": "gamma-tocopherol",
@@ -16117,7 +16595,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "gamolenic acid": {
     "id": "gamolenic acid",
@@ -16147,7 +16626,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "gardenin d": {
     "id": "gardenin d",
@@ -16167,7 +16647,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "gemin d": {
     "id": "gemin d",
@@ -16190,7 +16671,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "gentianine": {
     "id": "gentianine",
@@ -16220,7 +16702,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "geranial": {
     "id": "geranial",
@@ -16281,7 +16764,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "geraniol": {
     "id": "geraniol",
@@ -16320,7 +16804,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "geranylacetone": {
     "id": "geranylacetone",
@@ -16347,7 +16832,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "geranylgeraniol": {
     "id": "geranylgeraniol",
@@ -16377,7 +16863,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "germacrene d": {
     "id": "germacrene d",
@@ -16404,7 +16891,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "germacrone": {
     "id": "germacrone",
@@ -16433,7 +16921,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "gibberellins": {
     "id": "gibberellins",
@@ -16455,7 +16944,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "gingerenone a": {
     "id": "gingerenone a",
@@ -16479,7 +16969,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "gingerenone b": {
     "id": "gingerenone b",
@@ -16503,7 +16994,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "gingerenone c": {
     "id": "gingerenone c",
@@ -16527,7 +17019,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "gitogenin": {
     "id": "gitogenin",
@@ -16552,7 +17045,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "glaucine": {
     "id": "glaucine",
@@ -16578,7 +17072,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "glucobrassicanapin": {
     "id": "glucobrassicanapin",
@@ -16601,7 +17096,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "glyceofuran": {
     "id": "glyceofuran",
@@ -16625,7 +17121,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "glyceollidin ii": {
     "id": "glyceollidin ii",
@@ -16651,7 +17148,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "glyceollin i": {
     "id": "glyceollin i",
@@ -16680,7 +17178,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "glyceollin ii": {
     "id": "glyceollin ii",
@@ -16707,7 +17206,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "glyceollin iii": {
     "id": "glyceollin iii",
@@ -16731,7 +17231,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "glyceollin iv": {
     "id": "glyceollin iv",
@@ -16756,7 +17257,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "glycerol trioleate": {
     "id": "glycerol trioleate",
@@ -16782,7 +17284,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "glycinol": {
     "id": "glycinol",
@@ -16810,7 +17313,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "gold": {
     "id": "gold",
@@ -16838,7 +17342,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "granatin a": {
     "id": "granatin a",
@@ -16861,7 +17366,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "grandiflorolic acid": {
     "id": "grandiflorolic acid",
@@ -16889,7 +17395,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "guaiol": {
     "id": "guaiol",
@@ -16917,7 +17424,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "guanine": {
     "id": "guanine",
@@ -16943,7 +17451,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "harmalol": {
     "id": "harmalol",
@@ -16973,7 +17482,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "harmol": {
     "id": "harmol",
@@ -16999,7 +17509,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "hastatoside": {
     "id": "hastatoside",
@@ -17021,7 +17532,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "heliangin": {
     "id": "heliangin",
@@ -17045,7 +17557,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "helianthoside a": {
     "id": "helianthoside a",
@@ -17067,7 +17580,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "hentriacontane": {
     "id": "hentriacontane",
@@ -17093,7 +17607,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "heraclenin": {
     "id": "heraclenin",
@@ -17117,7 +17632,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "herniarin": {
     "id": "herniarin",
@@ -17155,7 +17671,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "hesperetin": {
     "id": "hesperetin",
@@ -17195,7 +17712,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "heterodendrin": {
     "id": "heterodendrin",
@@ -17219,7 +17737,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "hexacosane": {
     "id": "hexacosane",
@@ -17242,7 +17761,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "hexahydrocurcumin": {
     "id": "hexahydrocurcumin",
@@ -17265,7 +17785,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "hexyl formate": {
     "id": "hexyl formate",
@@ -17291,7 +17812,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "hispiduloside": {
     "id": "hispiduloside",
@@ -17312,7 +17834,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "hordatine a": {
     "id": "hordatine a",
@@ -17336,7 +17859,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "hordatine b": {
     "id": "hordatine b",
@@ -17358,7 +17882,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "hydroxyanigorufone": {
     "id": "hydroxyanigorufone",
@@ -17382,7 +17907,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "hymenoxin": {
     "id": "hymenoxin",
@@ -17409,7 +17935,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "inosine": {
     "id": "inosine",
@@ -17439,7 +17966,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "inulin": {
     "id": "inulin",
@@ -17468,7 +17996,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "iodine": {
     "id": "iodine",
@@ -17497,7 +18026,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "irigenin": {
     "id": "irigenin",
@@ -17523,7 +18053,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "isochlorogenic acid": {
     "id": "isochlorogenic acid",
@@ -17546,7 +18077,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "isofraxidin": {
     "id": "isofraxidin",
@@ -17576,7 +18108,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "isogingerenone b": {
     "id": "isogingerenone b",
@@ -17600,7 +18133,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "isoimperatorin": {
     "id": "isoimperatorin",
@@ -17628,7 +18162,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "isopimpinellin": {
     "id": "isopimpinellin",
@@ -17658,7 +18193,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "isorosmanol": {
     "id": "isorosmanol",
@@ -17681,7 +18217,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "isothymonin": {
     "id": "isothymonin",
@@ -17706,7 +18243,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "jaceidin": {
     "id": "jaceidin",
@@ -17733,7 +18271,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "juglanin": {
     "id": "juglanin",
@@ -17753,7 +18292,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "kaempferitrin": {
     "id": "kaempferitrin",
@@ -17779,7 +18319,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "kaempferol 3-rhamno-glucoside": {
     "id": "kaempferol 3-rhamno-glucoside",
@@ -17802,7 +18343,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "kievitone": {
     "id": "kievitone",
@@ -17830,7 +18372,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "l-theanine": {
     "id": "l-theanine",
@@ -17857,7 +18400,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "l-tryptophan": {
     "id": "l-tryptophan",
@@ -17887,7 +18431,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "l-tyrosine": {
     "id": "l-tyrosine",
@@ -17917,7 +18462,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "lactucin": {
     "id": "lactucin",
@@ -17943,7 +18489,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "lactupicrin": {
     "id": "lactupicrin",
@@ -17971,7 +18518,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "lanosterol": {
     "id": "lanosterol",
@@ -17997,7 +18545,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "laurenobiolide": {
     "id": "laurenobiolide",
@@ -18020,7 +18569,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "leucocyanidin": {
     "id": "leucocyanidin",
@@ -18046,7 +18596,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "leucodelphinidin": {
     "id": "leucodelphinidin",
@@ -18072,7 +18623,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "licoisoflavone a": {
     "id": "licoisoflavone a",
@@ -18101,7 +18653,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "lignans": {
     "id": "lignans",
@@ -18129,7 +18682,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "lignin": {
     "id": "lignin",
@@ -18155,7 +18709,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "ligustilide": {
     "id": "ligustilide",
@@ -18183,7 +18738,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "linalool": {
     "id": "linalool",
@@ -18213,7 +18769,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "linalyl acetate": {
     "id": "linalyl acetate",
@@ -18243,7 +18800,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "linustatin": {
     "id": "linustatin",
@@ -18266,7 +18824,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "lirodenine": {
     "id": "lirodenine",
@@ -18286,7 +18845,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "lithospermic acid": {
     "id": "lithospermic acid",
@@ -18308,7 +18868,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "loliolide": {
     "id": "loliolide",
@@ -18331,7 +18892,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "lormetazepam": {
     "id": "lormetazepam",
@@ -18357,7 +18919,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "lupeol": {
     "id": "lupeol",
@@ -18387,7 +18950,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "luteolin": {
     "id": "luteolin",
@@ -18417,7 +18981,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "luteolin 7-glucoside": {
     "id": "luteolin 7-glucoside",
@@ -18447,7 +19012,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "luteolinidin": {
     "id": "luteolinidin",
@@ -18471,7 +19037,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "luteone": {
     "id": "luteone",
@@ -18500,7 +19067,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "lysozyme": {
     "id": "lysozyme",
@@ -18529,7 +19097,10 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "allergen:egg"
+    ]
   },
   "maysin": {
     "id": "maysin",
@@ -18554,7 +19125,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "medicagol": {
     "id": "medicagol",
@@ -18581,7 +19153,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "menthofuran": {
     "id": "menthofuran",
@@ -18609,7 +19182,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "menthyl valerate": {
     "id": "menthyl valerate",
@@ -18629,7 +19203,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "methyl acetate": {
     "id": "methyl acetate",
@@ -18657,7 +19232,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "methyl benzoate": {
     "id": "methyl benzoate",
@@ -18686,7 +19262,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "methyl butyrate": {
     "id": "methyl butyrate",
@@ -18713,7 +19290,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "methyl caprylate": {
     "id": "methyl caprylate",
@@ -18740,7 +19318,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "methyl hexanoate": {
     "id": "methyl hexanoate",
@@ -18767,7 +19346,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "methyl phenylacetate": {
     "id": "methyl phenylacetate",
@@ -18794,7 +19374,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "methylajoene": {
     "id": "methylajoene",
@@ -18814,7 +19395,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "miltirone": {
     "id": "miltirone",
@@ -18840,7 +19422,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "molybdenum": {
     "id": "molybdenum",
@@ -18868,7 +19451,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "myo-inositol": {
     "id": "myo-inositol",
@@ -18898,7 +19482,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "myricadiol": {
     "id": "myricadiol",
@@ -18923,7 +19508,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "myrtenal": {
     "id": "myrtenal",
@@ -18957,7 +19543,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "n-heneicosane": {
     "id": "n-heneicosane",
@@ -18981,7 +19568,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "n-heptane": {
     "id": "n-heptane",
@@ -19007,7 +19595,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "n-isobutyloctadeca-trans-2-trans-4-dienamide": {
     "id": "n-isobutyloctadeca-trans-2-trans-4-dienamide",
@@ -19028,7 +19617,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "neocnidilide": {
     "id": "neocnidilide",
@@ -19053,7 +19643,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "neocnidolide": {
     "id": "neocnidolide",
@@ -19074,7 +19665,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "neolinustatin": {
     "id": "neolinustatin",
@@ -19096,7 +19688,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "neoxanthin": {
     "id": "neoxanthin",
@@ -19122,7 +19715,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "nerolidiol": {
     "id": "nerolidiol",
@@ -19142,7 +19736,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "nerolidol": {
     "id": "nerolidol",
@@ -19172,7 +19767,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "nevadensin": {
     "id": "nevadensin",
@@ -19211,7 +19807,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "nickel": {
     "id": "nickel",
@@ -19240,7 +19837,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "nicotianamine": {
     "id": "nicotianamine",
@@ -19263,7 +19861,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "niveusin c": {
     "id": "niveusin c",
@@ -19289,7 +19888,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "nobiletin": {
     "id": "nobiletin",
@@ -19319,7 +19919,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "nobilin": {
     "id": "nobilin",
@@ -19341,7 +19942,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "nodakenin glucoside": {
     "id": "nodakenin glucoside",
@@ -19364,7 +19966,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "nomilin": {
     "id": "nomilin",
@@ -19390,7 +19993,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "nootkatol": {
     "id": "nootkatol",
@@ -19411,7 +20015,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "nootkatone": {
     "id": "nootkatone",
@@ -19439,7 +20044,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "nordentatin": {
     "id": "nordentatin",
@@ -19461,7 +20067,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "oenothein a": {
     "id": "oenothein a",
@@ -19481,7 +20088,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "oleanolic acid": {
     "id": "oleanolic acid",
@@ -19519,7 +20127,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "oleanolic acid methyl ester": {
     "id": "oleanolic acid methyl ester",
@@ -19539,7 +20148,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "oleoside": {
     "id": "oleoside",
@@ -19559,7 +20169,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "oleuropein": {
     "id": "oleuropein",
@@ -19583,7 +20194,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "opc": {
     "id": "opc",
@@ -19613,7 +20225,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "osthol": {
     "id": "osthol",
@@ -19643,7 +20256,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "oxypeucedanin hydrate": {
     "id": "oxypeucedanin hydrate",
@@ -19669,7 +20283,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "pantothenic acid": {
     "id": "pantothenic acid",
@@ -19698,7 +20313,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "paraffin wax": {
     "id": "paraffin wax",
@@ -19727,7 +20343,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "parasorbic acid": {
     "id": "parasorbic acid",
@@ -19752,7 +20369,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "patchouli alcohol": {
     "id": "patchouli alcohol",
@@ -19780,7 +20398,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "patuletin": {
     "id": "patuletin",
@@ -19810,7 +20429,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "pectolinarigenin": {
     "id": "pectolinarigenin",
@@ -19837,7 +20457,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "pedunculagin": {
     "id": "pedunculagin",
@@ -19879,7 +20500,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "peonidin": {
     "id": "peonidin",
@@ -19909,7 +20531,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "perillaldehyde": {
     "id": "perillaldehyde",
@@ -19953,7 +20576,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "petunidin": {
     "id": "petunidin",
@@ -19981,7 +20605,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "phaseol": {
     "id": "phaseol",
@@ -20006,7 +20631,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "phaseollin": {
     "id": "phaseollin",
@@ -20035,7 +20661,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "phellandrene": {
     "id": "phellandrene",
@@ -20058,7 +20685,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "phellopterin": {
     "id": "phellopterin",
@@ -20081,7 +20709,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "phenol": {
     "id": "phenol",
@@ -20111,7 +20740,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "phenylmethyl butanoate": {
     "id": "phenylmethyl butanoate",
@@ -20137,7 +20767,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "phloroglucinol": {
     "id": "phloroglucinol",
@@ -20184,7 +20815,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "physcion": {
     "id": "physcion",
@@ -20214,7 +20846,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "phytomenadione": {
     "id": "phytomenadione",
@@ -20244,7 +20877,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "pinene": {
     "id": "pinene",
@@ -20270,7 +20904,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "pinocembrin": {
     "id": "pinocembrin",
@@ -20297,7 +20932,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "piperidine": {
     "id": "piperidine",
@@ -20327,7 +20963,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "pisatin": {
     "id": "pisatin",
@@ -20354,7 +20991,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "plumbagin": {
     "id": "plumbagin",
@@ -20393,7 +21031,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "ponticaepoxide": {
     "id": "ponticaepoxide",
@@ -20415,7 +21054,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "potassium": {
     "id": "potassium",
@@ -20444,7 +21084,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "prangolarin": {
     "id": "prangolarin",
@@ -20470,7 +21111,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "pretazettine": {
     "id": "pretazettine",
@@ -20498,7 +21140,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "proanthocyanidins": {
     "id": "proanthocyanidins",
@@ -20524,7 +21167,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "procurcumenol": {
     "id": "procurcumenol",
@@ -20547,7 +21191,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "procyanidin": {
     "id": "procyanidin",
@@ -20573,7 +21218,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "prostaglandin a-1": {
     "id": "prostaglandin a-1",
@@ -20594,7 +21240,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "prostaglandin e-1": {
     "id": "prostaglandin e-1",
@@ -20615,7 +21262,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "psoralen": {
     "id": "psoralen",
@@ -20655,7 +21303,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "punicacortein c": {
     "id": "punicacortein c",
@@ -20677,7 +21326,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "punicafolin": {
     "id": "punicafolin",
@@ -20700,7 +21350,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "pyridine": {
     "id": "pyridine",
@@ -20728,7 +21379,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "quercetin 3-o-methyl-ether": {
     "id": "quercetin 3-o-methyl-ether",
@@ -20752,7 +21404,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "quercitrin": {
     "id": "quercitrin",
@@ -20791,7 +21444,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "rhamnocitrin": {
     "id": "rhamnocitrin",
@@ -20815,7 +21469,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "riboflavine": {
     "id": "riboflavine",
@@ -20845,7 +21500,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "ribonuclease": {
     "id": "ribonuclease",
@@ -20866,7 +21522,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "rishitin": {
     "id": "rishitin",
@@ -20890,7 +21547,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "rosmadial": {
     "id": "rosmadial",
@@ -20912,7 +21570,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "rosmaridiphenol": {
     "id": "rosmaridiphenol",
@@ -20935,7 +21594,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "rotundifolone": {
     "id": "rotundifolone",
@@ -20963,7 +21623,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "rugosin a": {
     "id": "rugosin a",
@@ -20983,7 +21644,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "rugosin d": {
     "id": "rugosin d",
@@ -21007,7 +21669,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "rugosin e": {
     "id": "rugosin e",
@@ -21028,7 +21691,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "s-allylmercaptocysteine": {
     "id": "s-allylmercaptocysteine",
@@ -21052,7 +21716,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "s-beta-bisabolene": {
     "id": "s-beta-bisabolene",
@@ -21082,7 +21747,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "s-methyl-l-cysteine sulfoxide": {
     "id": "s-methyl-l-cysteine sulfoxide",
@@ -21103,7 +21769,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "salicylates": {
     "id": "salicylates",
@@ -21127,7 +21794,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "salsolinol": {
     "id": "salsolinol",
@@ -21155,7 +21823,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "salviol": {
     "id": "salviol",
@@ -21177,7 +21846,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "santalol (alpha and beta)": {
     "id": "santalol (alpha and beta)",
@@ -21201,7 +21871,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "santamarin": {
     "id": "santamarin",
@@ -21229,7 +21900,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "saponins": {
     "id": "saponins",
@@ -21258,7 +21930,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "sclareol": {
     "id": "sclareol",
@@ -21287,7 +21960,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "secoisolariciresinol": {
     "id": "secoisolariciresinol",
@@ -21313,7 +21987,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "selenomethyl selenocysteine": {
     "id": "selenomethyl selenocysteine",
@@ -21333,7 +22008,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "senkyunolide n": {
     "id": "senkyunolide n",
@@ -21353,7 +22029,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "sennoside a": {
     "id": "sennoside a",
@@ -21384,7 +22061,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "sideritiflavone": {
     "id": "sideritiflavone",
@@ -21413,7 +22091,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "silver": {
     "id": "silver",
@@ -21441,7 +22120,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "sinapaldehyde": {
     "id": "sinapaldehyde",
@@ -21478,7 +22158,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "sodium": {
     "id": "sodium",
@@ -21507,7 +22188,10 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "sodium_source"
+    ]
   },
   "solamargine": {
     "id": "solamargine",
@@ -21533,7 +22217,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "solamine": {
     "id": "solamine",
@@ -21557,7 +22242,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "solasodine": {
     "id": "solasodine",
@@ -21587,7 +22273,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "solasonine": {
     "id": "solasonine",
@@ -21617,7 +22304,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "solavetivone": {
     "id": "solavetivone",
@@ -21644,7 +22332,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "sphondin": {
     "id": "sphondin",
@@ -21669,7 +22358,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "squalene": {
     "id": "squalene",
@@ -21696,7 +22386,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "stachyose": {
     "id": "stachyose",
@@ -21722,7 +22413,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "starch": {
     "id": "starch",
@@ -21749,7 +22441,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "sterculic acid": {
     "id": "sterculic acid",
@@ -21772,7 +22465,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "stigmasterol": {
     "id": "stigmasterol",
@@ -21802,7 +22496,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "strictinin": {
     "id": "strictinin",
@@ -21826,7 +22521,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "sulfur": {
     "id": "sulfur",
@@ -21854,7 +22550,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "supinine": {
     "id": "supinine",
@@ -21880,7 +22577,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "syringin": {
     "id": "syringin",
@@ -21910,7 +22608,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "tamarindienal": {
     "id": "tamarindienal",
@@ -21937,7 +22636,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "tangeritin": {
     "id": "tangeritin",
@@ -21973,7 +22673,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "taraxasterol": {
     "id": "taraxasterol",
@@ -22000,7 +22701,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "taraxasterol acetate": {
     "id": "taraxasterol acetate",
@@ -22026,7 +22728,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "taxifolin 3-rhamnoside": {
     "id": "taxifolin 3-rhamnoside",
@@ -22052,7 +22755,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "tetrahydrocurcumin": {
     "id": "tetrahydrocurcumin",
@@ -22078,7 +22782,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "tetramethylpyrazine": {
     "id": "tetramethylpyrazine",
@@ -22108,7 +22813,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "tetramethylquercetin": {
     "id": "tetramethylquercetin",
@@ -22135,7 +22841,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "theaflavin": {
     "id": "theaflavin",
@@ -22162,7 +22869,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "tomatidine": {
     "id": "tomatidine",
@@ -22189,7 +22897,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "tomatine": {
     "id": "tomatine",
@@ -22219,7 +22928,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "tormentic acid": {
     "id": "tormentic acid",
@@ -22244,7 +22954,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "trachelogenin": {
     "id": "trachelogenin",
@@ -22272,7 +22983,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "tracheloside": {
     "id": "tracheloside",
@@ -22299,7 +23011,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "trans-carveol": {
     "id": "trans-carveol",
@@ -22325,7 +23038,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "trans-ferulic acid": {
     "id": "trans-ferulic acid",
@@ -22363,7 +23077,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "trans-isoasarone": {
     "id": "trans-isoasarone",
@@ -22393,7 +23108,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "triacontanal": {
     "id": "triacontanal",
@@ -22417,7 +23133,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "triacontanol": {
     "id": "triacontanol",
@@ -22439,7 +23156,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "tuberosin": {
     "id": "tuberosin",
@@ -22467,7 +23185,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "tulipinolide": {
     "id": "tulipinolide",
@@ -22490,7 +23209,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "tuliposide a": {
     "id": "tuliposide a",
@@ -22510,7 +23230,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "turmerone": {
     "id": "turmerone",
@@ -22536,7 +23257,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "turmeronol a": {
     "id": "turmeronol a",
@@ -22558,7 +23280,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "turmeronol b": {
     "id": "turmeronol b",
@@ -22581,7 +23304,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "uttronin a": {
     "id": "uttronin a",
@@ -22607,7 +23331,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "uvaol": {
     "id": "uvaol",
@@ -22637,7 +23362,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "verbascose": {
     "id": "verbascose",
@@ -22660,7 +23386,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "verbenalin": {
     "id": "verbenalin",
@@ -22684,7 +23411,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "verbenone": {
     "id": "verbenone",
@@ -22713,7 +23441,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "verlotorin": {
     "id": "verlotorin",
@@ -22737,7 +23466,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "vescalagincarboxylic acid": {
     "id": "vescalagincarboxylic acid",
@@ -22760,7 +23490,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "vicenin": {
     "id": "vicenin",
@@ -22782,7 +23513,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "violaxanthin": {
     "id": "violaxanthin",
@@ -22807,7 +23539,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "viridiflorol": {
     "id": "viridiflorol",
@@ -22832,7 +23565,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "viscidulin c": {
     "id": "viscidulin c",
@@ -22853,7 +23587,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "vulgarin": {
     "id": "vulgarin",
@@ -22882,7 +23617,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "wyerone": {
     "id": "wyerone",
@@ -22906,7 +23642,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "wyerone acid": {
     "id": "wyerone acid",
@@ -22931,7 +23668,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "wyerone epoxide": {
     "id": "wyerone epoxide",
@@ -22955,7 +23693,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "xanthoxyletin": {
     "id": "xanthoxyletin",
@@ -22980,7 +23719,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "xanthyletin": {
     "id": "xanthyletin",
@@ -23006,7 +23746,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "zierin": {
     "id": "zierin",
@@ -23028,7 +23769,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "zingiberene": {
     "id": "zingiberene",
@@ -23058,7 +23800,8 @@
     "source": [
       "FooDB"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "potato": {
     "id": "potato",
@@ -23089,7 +23832,11 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food",
+      "gluten_free"
+    ]
   },
   "tomato": {
     "id": "tomato",
@@ -23118,7 +23865,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "onion": {
     "id": "onion",
@@ -23148,7 +23898,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "garlic": {
     "id": "garlic",
@@ -23178,7 +23931,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "ginger": {
     "id": "ginger",
@@ -23208,7 +23964,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "egg": {
     "id": "egg",
@@ -23238,7 +23997,11 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food",
+      "allergen:egg"
+    ]
   },
   "milk": {
     "id": "milk",
@@ -23268,7 +24031,11 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food",
+      "allergen:milk"
+    ]
   },
   "cream": {
     "id": "cream",
@@ -23298,7 +24065,11 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food",
+      "allergen:milk"
+    ]
   },
   "butter": {
     "id": "butter",
@@ -23328,7 +24099,12 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food",
+      "fat_source",
+      "allergen:milk"
+    ]
   },
   "cheese": {
     "id": "cheese",
@@ -23358,7 +24134,11 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food",
+      "allergen:milk"
+    ]
   },
   "rice": {
     "id": "rice",
@@ -23389,7 +24169,11 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food",
+      "gluten_free"
+    ]
   },
   "wheat": {
     "id": "wheat",
@@ -23420,7 +24204,11 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food",
+      "allergen:gluten/wheat"
+    ]
   },
   "oats": {
     "id": "oats",
@@ -23451,7 +24239,11 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food",
+      "gluten_free"
+    ]
   },
   "corn": {
     "id": "corn",
@@ -23482,7 +24274,11 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food",
+      "gluten_free"
+    ]
   },
   "soy": {
     "id": "soy",
@@ -23513,7 +24309,11 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food",
+      "allergen:soy"
+    ]
   },
   "lemon": {
     "id": "lemon",
@@ -23543,7 +24343,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "lime": {
     "id": "lime",
@@ -23573,7 +24376,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "orange": {
     "id": "orange",
@@ -23603,7 +24409,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "apple": {
     "id": "apple",
@@ -23634,7 +24443,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "banana": {
     "id": "banana",
@@ -23664,7 +24476,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "salt": {
     "id": "salt",
@@ -23694,7 +24509,11 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food",
+      "sodium_source"
+    ]
   },
   "sugar": {
     "id": "sugar",
@@ -23725,7 +24544,11 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food",
+      "sugar_source"
+    ]
   },
   "brown sugar": {
     "id": "brown sugar",
@@ -23755,7 +24578,11 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food",
+      "sugar_source"
+    ]
   },
   "honey": {
     "id": "honey",
@@ -23786,7 +24613,11 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food",
+      "sugar_source"
+    ]
   },
   "vinegar": {
     "id": "vinegar",
@@ -23817,7 +24648,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "water": {
     "id": "water",
@@ -23848,7 +24682,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "yeast": {
     "id": "yeast",
@@ -23878,7 +24715,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "baking soda": {
     "id": "baking soda",
@@ -23908,7 +24748,11 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food",
+      "sodium_source"
+    ]
   },
   "baking powder": {
     "id": "baking powder",
@@ -23937,7 +24781,10 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "cocoa": {
     "id": "cocoa",
@@ -23967,7 +24814,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "chocolate": {
     "id": "chocolate",
@@ -23997,7 +24847,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "vanilla": {
     "id": "vanilla",
@@ -24027,7 +24880,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "cinnamon": {
     "id": "cinnamon",
@@ -24058,7 +24914,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "pepper": {
     "id": "pepper",
@@ -24089,7 +24948,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "paprika": {
     "id": "paprika",
@@ -24119,7 +24981,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "chilli": {
     "id": "chilli",
@@ -24151,7 +25016,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "cumin": {
     "id": "cumin",
@@ -24182,7 +25050,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "coriander": {
     "id": "coriander",
@@ -24213,7 +25084,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "sunflower oil": {
     "id": "sunflower oil",
@@ -24242,7 +25116,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "olive oil": {
     "id": "olive oil",
@@ -24272,7 +25149,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "coconut oil": {
     "id": "coconut oil",
@@ -24302,7 +25182,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "palm oil": {
     "id": "palm oil",
@@ -24332,7 +25215,11 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food",
+      "fat_source"
+    ]
   },
   "palm kernel oil": {
     "id": "palm kernel oil",
@@ -24361,7 +25248,11 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food",
+      "fat_source"
+    ]
   },
   "canola oil": {
     "id": "canola oil",
@@ -24391,7 +25282,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "vegetable oil": {
     "id": "vegetable oil",
@@ -24420,7 +25314,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "soybean oil": {
     "id": "soybean oil",
@@ -24449,7 +25346,11 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food",
+      "allergen:soy"
+    ]
   },
   "corn oil": {
     "id": "corn oil",
@@ -24478,7 +25379,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "lard": {
     "id": "lard",
@@ -24507,7 +25411,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "fat_source"
+    ]
   },
   "ghee": {
     "id": "ghee",
@@ -24537,7 +25444,11 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "fat_source",
+      "allergen:milk"
+    ]
   },
   "margarine": {
     "id": "margarine",
@@ -24567,7 +25478,10 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "fat_source"
+    ]
   },
   "whey": {
     "id": "whey",
@@ -24597,7 +25511,10 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "allergen:milk"
+    ]
   },
   "casein": {
     "id": "casein",
@@ -24627,7 +25544,10 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "allergen:milk"
+    ]
   },
   "lactose": {
     "id": "lactose",
@@ -24656,7 +25576,10 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "allergen:milk"
+    ]
   },
   "skimmed milk powder": {
     "id": "skimmed milk powder",
@@ -24686,7 +25609,10 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "allergen:milk"
+    ]
   },
   "full cream milk powder": {
     "id": "full cream milk powder",
@@ -24716,7 +25642,10 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "allergen:milk"
+    ]
   },
   "gelatin": {
     "id": "gelatin",
@@ -24746,7 +25675,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "collagen": {
     "id": "collagen",
@@ -24776,7 +25706,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "wheat flour": {
     "id": "wheat flour",
@@ -24806,7 +25737,11 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food",
+      "allergen:gluten/wheat"
+    ]
   },
   "refined flour": {
     "id": "refined flour",
@@ -24837,7 +25772,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "allergen:gluten/wheat"
+    ]
   },
   "corn starch": {
     "id": "corn starch",
@@ -24867,7 +25805,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "potato starch": {
     "id": "potato starch",
@@ -24896,7 +25837,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "rice flour": {
     "id": "rice flour",
@@ -24926,7 +25870,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "tapioca starch": {
     "id": "tapioca starch",
@@ -24956,7 +25903,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "maltodextrin": {
     "id": "maltodextrin",
@@ -24986,7 +25936,10 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "sugar_source"
+    ]
   },
   "dextrose": {
     "id": "dextrose",
@@ -25016,7 +25969,10 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "sugar_source"
+    ]
   },
   "fructose": {
     "id": "fructose",
@@ -25045,7 +26001,10 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "sugar_source"
+    ]
   },
   "glucose syrup": {
     "id": "glucose syrup",
@@ -25074,7 +26033,10 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "sugar_source"
+    ]
   },
   "high fructose corn syrup": {
     "id": "high fructose corn syrup",
@@ -25104,7 +26066,10 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "sugar_source"
+    ]
   },
   "invert sugar": {
     "id": "invert sugar",
@@ -25133,7 +26098,10 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "sugar_source"
+    ]
   },
   "molasses": {
     "id": "molasses",
@@ -25163,7 +26131,11 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food",
+      "sugar_source"
+    ]
   },
   "malt extract": {
     "id": "malt extract",
@@ -25193,7 +26165,11 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food",
+      "allergen:gluten/wheat"
+    ]
   },
   "yeast extract": {
     "id": "yeast extract",
@@ -25222,7 +26198,10 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "natural flavour": {
     "id": "natural flavour",
@@ -25252,7 +26231,10 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": [
+      "whole_food"
+    ]
   },
   "artificial flavour": {
     "id": "artificial flavour",
@@ -25282,7 +26264,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "spices": {
     "id": "spices",
@@ -25312,7 +26295,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "mixed spices": {
     "id": "mixed spices",
@@ -25342,7 +26328,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "onion powder": {
     "id": "onion powder",
@@ -25371,7 +26360,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "garlic powder": {
     "id": "garlic powder",
@@ -25400,7 +26392,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "tomato powder": {
     "id": "tomato powder",
@@ -25429,7 +26424,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "milk solids": {
     "id": "milk solids",
@@ -25458,7 +26456,10 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "allergen:milk"
+    ]
   },
   "edible starch": {
     "id": "edible starch",
@@ -25487,7 +26488,10 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "iodised salt": {
     "id": "iodised salt",
@@ -25516,7 +26520,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "rock salt": {
     "id": "rock salt",
@@ -25547,7 +26554,11 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food",
+      "sodium_source"
+    ]
   },
   "sea salt": {
     "id": "sea salt",
@@ -25577,7 +26588,11 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food",
+      "sodium_source"
+    ]
   },
   "soy lecithin": {
     "id": "soy lecithin",
@@ -25607,7 +26622,10 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "allergen:soy"
+    ]
   },
   "pectin": {
     "id": "pectin",
@@ -25637,7 +26655,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "xanthan gum": {
     "id": "xanthan gum",
@@ -25667,7 +26686,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "guar gum": {
     "id": "guar gum",
@@ -25697,7 +26717,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "carrageenan": {
     "id": "carrageenan",
@@ -25727,7 +26748,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "tags": []
   },
   "acacia gum": {
     "id": "acacia gum",
@@ -25757,7 +26779,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "locust bean gum": {
     "id": "locust bean gum",
@@ -25787,7 +26810,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "modified starch": {
     "id": "modified starch",
@@ -25819,7 +26843,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "hydrogenated vegetable oil": {
     "id": "hydrogenated vegetable oil",
@@ -25849,7 +26874,10 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "fat_source"
+    ]
   },
   "partially hydrogenated oil": {
     "id": "partially hydrogenated oil",
@@ -25878,7 +26906,10 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "fat_source"
+    ]
   },
   "sodium nitrite": {
     "id": "sodium nitrite",
@@ -25908,7 +26939,10 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "sodium_source"
+    ]
   },
   "sodium nitrate": {
     "id": "sodium nitrate",
@@ -25938,7 +26972,10 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "sodium_source"
+    ]
   },
   "potassium nitrate": {
     "id": "potassium nitrate",
@@ -25967,7 +27004,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "sulfur dioxide": {
     "id": "sulfur dioxide",
@@ -25997,7 +27035,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "sodium sulfite": {
     "id": "sodium sulfite",
@@ -26026,7 +27065,10 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "sodium_source"
+    ]
   },
   "sodium metabisulfite": {
     "id": "sodium metabisulfite",
@@ -26055,7 +27097,10 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "sodium_source"
+    ]
   },
   "potassium metabisulfite": {
     "id": "potassium metabisulfite",
@@ -26084,7 +27129,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "aspartame": {
     "id": "aspartame",
@@ -26115,7 +27161,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "sucralose": {
     "id": "sucralose",
@@ -26145,7 +27192,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "acesulfame potassium": {
     "id": "acesulfame potassium",
@@ -26176,7 +27224,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "saccharin": {
     "id": "saccharin",
@@ -26206,7 +27255,10 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "sodium_source"
+    ]
   },
   "stevia": {
     "id": "stevia",
@@ -26237,7 +27289,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "erythritol": {
     "id": "erythritol",
@@ -26267,7 +27320,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "xylitol": {
     "id": "xylitol",
@@ -26297,7 +27351,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "maltitol": {
     "id": "maltitol",
@@ -26327,7 +27382,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "sorbitol": {
     "id": "sorbitol",
@@ -26357,7 +27413,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "mannitol": {
     "id": "mannitol",
@@ -26386,7 +27443,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "isomalt": {
     "id": "isomalt",
@@ -26416,7 +27474,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "neotame": {
     "id": "neotame",
@@ -26445,7 +27504,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "advantame": {
     "id": "advantame",
@@ -26473,7 +27533,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "thaumatin": {
     "id": "thaumatin",
@@ -26503,7 +27564,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "glycyrrhizin": {
     "id": "glycyrrhizin",
@@ -26532,7 +27594,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "phosphoric acid": {
     "id": "phosphoric acid",
@@ -26561,7 +27624,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "sodium citrate": {
     "id": "sodium citrate",
@@ -26591,7 +27655,10 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "sodium_source"
+    ]
   },
   "potassium citrate": {
     "id": "potassium citrate",
@@ -26620,7 +27687,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "calcium citrate": {
     "id": "calcium citrate",
@@ -26649,7 +27717,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "sodium lactate": {
     "id": "sodium lactate",
@@ -26678,7 +27747,10 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "sodium_source"
+    ]
   },
   "potassium lactate": {
     "id": "potassium lactate",
@@ -26706,7 +27778,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "calcium lactate": {
     "id": "calcium lactate",
@@ -26734,7 +27807,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "adipic acid": {
     "id": "adipic acid",
@@ -26763,7 +27837,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "succinic acid": {
     "id": "succinic acid",
@@ -26793,7 +27868,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "tocopherol": {
     "id": "tocopherol",
@@ -26823,7 +27899,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "BHA": {
     "id": "BHA",
@@ -26852,7 +27929,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "BHT": {
     "id": "BHT",
@@ -26881,7 +27959,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "TBHQ": {
     "id": "TBHQ",
@@ -26910,7 +27989,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "octyl gallate": {
     "id": "octyl gallate",
@@ -26939,7 +28019,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "dodecyl gallate": {
     "id": "dodecyl gallate",
@@ -26969,7 +28050,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "erythorbic acid": {
     "id": "erythorbic acid",
@@ -26998,7 +28080,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "sodium erythorbate": {
     "id": "sodium erythorbate",
@@ -27026,7 +28109,10 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "sodium_source"
+    ]
   },
   "rosemary extract": {
     "id": "rosemary extract",
@@ -27055,7 +28141,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "green tea extract": {
     "id": "green tea extract",
@@ -27084,7 +28171,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "tartrazine": {
     "id": "tartrazine",
@@ -27114,7 +28202,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "sunset yellow": {
     "id": "sunset yellow",
@@ -27144,7 +28233,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "ponceau 4R": {
     "id": "ponceau 4R",
@@ -27174,7 +28264,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "allura red": {
     "id": "allura red",
@@ -27205,7 +28296,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "brilliant blue": {
     "id": "brilliant blue",
@@ -27235,7 +28327,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "indigo carmine": {
     "id": "indigo carmine",
@@ -27265,7 +28358,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "fast green": {
     "id": "fast green",
@@ -27295,7 +28389,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "caramel color": {
     "id": "caramel color",
@@ -27326,7 +28421,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "beta carotene": {
     "id": "beta carotene",
@@ -27356,7 +28452,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "annatto": {
     "id": "annatto",
@@ -27387,7 +28484,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "turmeric extract": {
     "id": "turmeric extract",
@@ -27417,7 +28515,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "paprika extract": {
     "id": "paprika extract",
@@ -27447,7 +28546,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "chlorophyll": {
     "id": "chlorophyll",
@@ -27477,7 +28577,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "chlorophyllin": {
     "id": "chlorophyllin",
@@ -27506,7 +28607,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "carmine": {
     "id": "carmine",
@@ -27537,7 +28639,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "carmine lake": {
     "id": "carmine lake",
@@ -27566,7 +28669,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "titanium dioxide": {
     "id": "titanium dioxide",
@@ -27596,7 +28700,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "calcium carbonate": {
     "id": "calcium carbonate",
@@ -27627,7 +28732,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "lycopene": {
     "id": "lycopene",
@@ -27657,7 +28763,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "canthaxanthin": {
     "id": "canthaxanthin",
@@ -27687,7 +28794,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "monosodium glutamate": {
     "id": "monosodium glutamate",
@@ -27718,7 +28826,10 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "sodium_source"
+    ]
   },
   "disodium inosinate": {
     "id": "disodium inosinate",
@@ -27748,7 +28859,10 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "sodium_source"
+    ]
   },
   "disodium guanylate": {
     "id": "disodium guanylate",
@@ -27778,7 +28892,10 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "sodium_source"
+    ]
   },
   "disodium ribonucleotides": {
     "id": "disodium ribonucleotides",
@@ -27808,7 +28925,10 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "sodium_source"
+    ]
   },
   "calcium diglutamate": {
     "id": "calcium diglutamate",
@@ -27837,7 +28957,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "monopotassium glutamate": {
     "id": "monopotassium glutamate",
@@ -27866,7 +28987,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "magnesium diglutamate": {
     "id": "magnesium diglutamate",
@@ -27895,7 +29017,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "glycine": {
     "id": "glycine",
@@ -27924,7 +29047,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "5 ribonucleotides": {
     "id": "5 ribonucleotides",
@@ -27953,7 +29077,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "mono and diglycerides": {
     "id": "mono and diglycerides",
@@ -27983,7 +29108,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "polysorbate 80": {
     "id": "polysorbate 80",
@@ -28012,7 +29138,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "polysorbate 60": {
     "id": "polysorbate 60",
@@ -28041,7 +29168,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "sorbitan monostearate": {
     "id": "sorbitan monostearate",
@@ -28071,7 +29199,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "sorbitan tristearate": {
     "id": "sorbitan tristearate",
@@ -28101,7 +29230,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "sodium stearoyl lactylate": {
     "id": "sodium stearoyl lactylate",
@@ -28130,7 +29260,10 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "sodium_source"
+    ]
   },
   "calcium stearoyl lactylate": {
     "id": "calcium stearoyl lactylate",
@@ -28159,7 +29292,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "datem": {
     "id": "datem",
@@ -28187,7 +29321,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "ssl": {
     "id": "ssl",
@@ -28216,7 +29351,10 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "sodium_source"
+    ]
   },
   "propylene glycol esters": {
     "id": "propylene glycol esters",
@@ -28245,7 +29383,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "stearic acid": {
     "id": "stearic acid",
@@ -28274,7 +29413,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "oleic acid": {
     "id": "oleic acid",
@@ -28303,7 +29443,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "silicon dioxide": {
     "id": "silicon dioxide",
@@ -28333,7 +29474,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "calcium silicate": {
     "id": "calcium silicate",
@@ -28362,7 +29504,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "magnesium silicate": {
     "id": "magnesium silicate",
@@ -28391,7 +29534,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "sodium ferrocyanide": {
     "id": "sodium ferrocyanide",
@@ -28420,7 +29564,10 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "sodium_source"
+    ]
   },
   "potassium ferrocyanide": {
     "id": "potassium ferrocyanide",
@@ -28449,7 +29596,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "tricalcium phosphate": {
     "id": "tricalcium phosphate",
@@ -28479,7 +29627,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "magnesium carbonate": {
     "id": "magnesium carbonate",
@@ -28508,7 +29657,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "cellulose": {
     "id": "cellulose",
@@ -28538,7 +29688,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "cellulose gum": {
     "id": "cellulose gum",
@@ -28568,7 +29719,10 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "sodium_source"
+    ]
   },
   "vitamin A": {
     "id": "vitamin A",
@@ -28598,7 +29752,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "vitamin D": {
     "id": "vitamin D",
@@ -28629,7 +29784,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "vitamin E": {
     "id": "vitamin E",
@@ -28659,7 +29815,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "vitamin K": {
     "id": "vitamin K",
@@ -28689,7 +29846,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "thiamine": {
     "id": "thiamine",
@@ -28719,7 +29877,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "riboflavin vitamin": {
     "id": "riboflavin vitamin",
@@ -28748,7 +29907,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "niacin": {
     "id": "niacin",
@@ -28778,7 +29938,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "pyridoxine": {
     "id": "pyridoxine",
@@ -28808,7 +29969,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "cyanocobalamin": {
     "id": "cyanocobalamin",
@@ -28837,7 +29999,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "iron": {
     "id": "iron",
@@ -28867,7 +30030,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "zinc": {
     "id": "zinc",
@@ -28896,7 +30060,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "calcium": {
     "id": "calcium",
@@ -28926,7 +30091,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "magnesium": {
     "id": "magnesium",
@@ -28955,7 +30121,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "phosphorus": {
     "id": "phosphorus",
@@ -28985,7 +30152,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "manganese": {
     "id": "manganese",
@@ -29013,7 +30181,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "selenium": {
     "id": "selenium",
@@ -29041,7 +30210,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "chromium": {
     "id": "chromium",
@@ -29069,7 +30239,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "ammonium bicarbonate": {
     "id": "ammonium bicarbonate",
@@ -29098,7 +30269,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "sodium acid pyrophosphate": {
     "id": "sodium acid pyrophosphate",
@@ -29128,7 +30300,10 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "sodium_source"
+    ]
   },
   "monocalcium phosphate": {
     "id": "monocalcium phosphate",
@@ -29157,7 +30332,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "sodium aluminum phosphate": {
     "id": "sodium aluminum phosphate",
@@ -29186,7 +30362,10 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "sodium_source"
+    ]
   },
   "potassium bitartrate": {
     "id": "potassium bitartrate",
@@ -29215,7 +30394,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "dicalcium phosphate": {
     "id": "dicalcium phosphate",
@@ -29244,7 +30424,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "glycerol": {
     "id": "glycerol",
@@ -29274,7 +30455,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "propylene glycol": {
     "id": "propylene glycol",
@@ -29303,7 +30485,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "sorbitol syrup": {
     "id": "sorbitol syrup",
@@ -29332,7 +30515,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "polydextrose": {
     "id": "polydextrose",
@@ -29361,7 +30545,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "beeswax": {
     "id": "beeswax",
@@ -29391,7 +30576,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "candelilla wax": {
     "id": "candelilla wax",
@@ -29420,7 +30606,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "carnauba wax": {
     "id": "carnauba wax",
@@ -29449,7 +30636,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "shellac": {
     "id": "shellac",
@@ -29479,7 +30667,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "microcrystalline wax": {
     "id": "microcrystalline wax",
@@ -29508,7 +30697,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "calcium chloride": {
     "id": "calcium chloride",
@@ -29538,7 +30728,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "aluminum sulfate": {
     "id": "aluminum sulfate",
@@ -29568,7 +30759,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "sodium aluminum sulfate": {
     "id": "sodium aluminum sulfate",
@@ -29598,7 +30790,10 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "sodium_source"
+    ]
   },
   "benzoyl peroxide": {
     "id": "benzoyl peroxide",
@@ -29628,7 +30823,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "chlorine dioxide": {
     "id": "chlorine dioxide",
@@ -29657,7 +30853,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "azodicarbonamide": {
     "id": "azodicarbonamide",
@@ -29687,7 +30884,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "potassium bromate": {
     "id": "potassium bromate",
@@ -29717,7 +30915,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "ascorbic acid flour": {
     "id": "ascorbic acid flour",
@@ -29747,7 +30946,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "L-cysteine": {
     "id": "L-cysteine",
@@ -29777,7 +30977,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "nitrogen": {
     "id": "nitrogen",
@@ -29807,7 +31008,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "carbon dioxide": {
     "id": "carbon dioxide",
@@ -29837,7 +31039,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "argon": {
     "id": "argon",
@@ -29866,7 +31069,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "helium": {
     "id": "helium",
@@ -29895,7 +31099,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "mustard": {
     "id": "mustard",
@@ -29926,7 +31131,11 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food",
+      "allergen:mustard"
+    ]
   },
   "mustard flour": {
     "id": "mustard flour",
@@ -29955,7 +31164,11 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food",
+      "allergen:mustard"
+    ]
   },
   "fenugreek": {
     "id": "fenugreek",
@@ -29985,7 +31198,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "cardamom": {
     "id": "cardamom",
@@ -30015,7 +31231,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "cloves": {
     "id": "cloves",
@@ -30045,7 +31264,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "nutmeg": {
     "id": "nutmeg",
@@ -30075,7 +31297,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "mace": {
     "id": "mace",
@@ -30105,7 +31330,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "bay leaves": {
     "id": "bay leaves",
@@ -30135,7 +31363,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "star anise": {
     "id": "star anise",
@@ -30165,7 +31396,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "fennel seeds": {
     "id": "fennel seeds",
@@ -30196,7 +31430,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "black salt": {
     "id": "black salt",
@@ -30226,7 +31463,11 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food",
+      "sodium_source"
+    ]
   },
   "asafoetida": {
     "id": "asafoetida",
@@ -30256,7 +31497,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "tamarind": {
     "id": "tamarind",
@@ -30286,7 +31530,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "amchur": {
     "id": "amchur",
@@ -30316,7 +31563,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "curry leaves": {
     "id": "curry leaves",
@@ -30346,7 +31596,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "mint": {
     "id": "mint",
@@ -30377,7 +31630,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "cilantro": {
     "id": "cilantro",
@@ -30407,7 +31663,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "basil": {
     "id": "basil",
@@ -30438,7 +31697,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "turmeric root": {
     "id": "turmeric root",
@@ -30468,7 +31730,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "green chilli": {
     "id": "green chilli",
@@ -30498,7 +31763,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "red chilli": {
     "id": "red chilli",
@@ -30528,7 +31796,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "coconut": {
     "id": "coconut",
@@ -30559,7 +31830,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "coconut milk": {
     "id": "coconut milk",
@@ -30589,7 +31863,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "coconut cream": {
     "id": "coconut cream",
@@ -30618,7 +31895,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "sesame seeds": {
     "id": "sesame seeds",
@@ -30648,7 +31928,11 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food",
+      "allergen:sesame"
+    ]
   },
   "tahini": {
     "id": "tahini",
@@ -30678,7 +31962,11 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food",
+      "allergen:sesame"
+    ]
   },
   "peanuts": {
     "id": "peanuts",
@@ -30708,7 +31996,11 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food",
+      "allergen:peanut"
+    ]
   },
   "peanut butter": {
     "id": "peanut butter",
@@ -30739,7 +32031,11 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food",
+      "allergen:peanut"
+    ]
   },
   "almonds": {
     "id": "almonds",
@@ -30770,7 +32066,11 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food",
+      "allergen:tree nuts"
+    ]
   },
   "cashews": {
     "id": "cashews",
@@ -30800,7 +32100,11 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food",
+      "allergen:tree nuts"
+    ]
   },
   "walnuts": {
     "id": "walnuts",
@@ -30830,7 +32134,11 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food",
+      "allergen:tree nuts"
+    ]
   },
   "pistachios": {
     "id": "pistachios",
@@ -30860,7 +32168,11 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food",
+      "allergen:tree nuts"
+    ]
   },
   "raisins": {
     "id": "raisins",
@@ -30891,7 +32203,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "dates": {
     "id": "dates",
@@ -30921,7 +32236,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "figs": {
     "id": "figs",
@@ -30951,7 +32269,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "apricots": {
     "id": "apricots",
@@ -30981,7 +32302,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "prunes": {
     "id": "prunes",
@@ -31011,7 +32335,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "mango": {
     "id": "mango",
@@ -31042,7 +32369,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "pineapple": {
     "id": "pineapple",
@@ -31072,7 +32402,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "papaya": {
     "id": "papaya",
@@ -31103,7 +32436,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "watermelon": {
     "id": "watermelon",
@@ -31134,7 +32470,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "grapes": {
     "id": "grapes",
@@ -31165,7 +32504,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "strawberries": {
     "id": "strawberries",
@@ -31194,7 +32536,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "blueberries": {
     "id": "blueberries",
@@ -31223,7 +32568,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "pomegranate": {
     "id": "pomegranate",
@@ -31253,7 +32601,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "kiwi": {
     "id": "kiwi",
@@ -31283,7 +32634,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "avocado": {
     "id": "avocado",
@@ -31313,7 +32667,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "coconut water": {
     "id": "coconut water",
@@ -31343,7 +32700,10 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food"
+    ]
   },
   "soy sauce": {
     "id": "soy sauce",
@@ -31374,7 +32734,11 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "sodium_source",
+      "allergen:soy"
+    ]
   },
   "fish sauce": {
     "id": "fish sauce",
@@ -31404,7 +32768,10 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "allergen:fish"
+    ]
   },
   "oyster sauce": {
     "id": "oyster sauce",
@@ -31433,7 +32800,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "hoisin sauce": {
     "id": "hoisin sauce",
@@ -31462,7 +32830,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "sriracha": {
     "id": "sriracha",
@@ -31491,7 +32860,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "ketchup": {
     "id": "ketchup",
@@ -31521,7 +32891,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "mayonnaise": {
     "id": "mayonnaise",
@@ -31551,7 +32922,10 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "allergen:egg"
+    ]
   },
   "mustard sauce": {
     "id": "mustard sauce",
@@ -31581,7 +32955,10 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "allergen:mustard"
+    ]
   },
   "barbecue sauce": {
     "id": "barbecue sauce",
@@ -31611,7 +32988,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "worcestershire sauce": {
     "id": "worcestershire sauce",
@@ -31640,7 +33018,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "teriyaki sauce": {
     "id": "teriyaki sauce",
@@ -31669,7 +33048,11 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "sodium_source",
+      "allergen:soy"
+    ]
   },
   "sweet chilli sauce": {
     "id": "sweet chilli sauce",
@@ -31698,7 +33081,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "tahini paste": {
     "id": "tahini paste",
@@ -31727,7 +33111,11 @@
       "General",
       "FSSAI"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "whole_food",
+      "allergen:sesame"
+    ]
   },
   "miso": {
     "id": "miso",
@@ -31757,7 +33145,10 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "allergen:soy"
+    ]
   },
   "gochujang": {
     "id": "gochujang",
@@ -31786,7 +33177,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "harissa": {
     "id": "harissa",
@@ -31815,7 +33207,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "sambal oelek": {
     "id": "sambal oelek",
@@ -31844,7 +33237,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "chimichurri": {
     "id": "chimichurri",
@@ -31873,7 +33267,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "pesto": {
     "id": "pesto",
@@ -31903,7 +33298,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "hummus": {
     "id": "hummus",
@@ -31933,7 +33329,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "guacamole": {
     "id": "guacamole",
@@ -31963,7 +33360,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "salsa": {
     "id": "salsa",
@@ -31993,7 +33391,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "relish": {
     "id": "relish",
@@ -32023,7 +33422,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "chutney": {
     "id": "chutney",
@@ -32053,7 +33453,8 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   },
   "raita": {
     "id": "raita",
@@ -32083,7 +33484,10 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": [
+      "allergen:milk"
+    ]
   },
   "pickle": {
     "id": "pickle",
@@ -32114,6 +33518,7 @@
       "FSSAI",
       "Codex"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "tags": []
   }
 }

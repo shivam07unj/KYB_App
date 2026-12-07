@@ -6,10 +6,9 @@ import '../../widgets/section_header.dart';
 import '../../widgets/product_card.dart';
 import '../../widgets/glass_container.dart';
 import '../../models/product_model.dart';
-import '../../models/user_profile_model.dart';
 import '../../services/history_service.dart';
 import '../../services/api_service.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import '../../services/user_profile_service.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -30,11 +29,11 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Future<void> _loadData() async {
-    final prefs = await SharedPreferences.getInstance();
+    final profile = await UserProfileService().current();
     final history = await HistoryService.getHistory();
     if (mounted) {
       setState(() {
-        _userName = prefs.getString('profile_name') ?? 'User';
+        _userName = profile.name;
         _history = history;
         _historyLoading = false;
       });
@@ -296,10 +295,13 @@ class _HomeScreenState extends State<HomeScreen> {
                                 return ProductCard(
                                   product: product,
                                   compact: true,
-                                  onTap: () {
+                                  onTap: () async {
+                                    final refreshed = await ApiService
+                                        .reanalyzeWithCurrentProfile(product);
+                                    if (!context.mounted) return;
                                     Navigator.of(context).pushNamed(
                                       '/product',
-                                      arguments: product,
+                                      arguments: refreshed,
                                     );
                                   },
                                 );
@@ -447,36 +449,13 @@ class _HomeScreenState extends State<HomeScreen> {
                                 setModalState(
                                     () => isLoading = true);
                                 try {
-                                  final prefs =
-                                      await SharedPreferences
-                                          .getInstance();
-                                  final profile = UserProfileModel(
-                                    name: prefs.getString(
-                                            'profile_name') ??
-                                        'User',
-                                    email: prefs.getString(
-                                            'profile_email') ??
-                                        '',
-                                    healthConditions:
-                                        prefs.getStringList(
-                                                'health_conditions') ??
-                                            [],
-                                    allergies: prefs.getStringList(
-                                            'allergies') ??
-                                        [],
-                                    dietType: prefs.getString(
-                                            'diet_type') ??
-                                        'Standard',
-                                    goal: prefs.getString('goal') ??
-                                        'Maintain health',
-                                  );
                                   final product =
                                       await ApiService.analyzeIngredients(
                                     ingredients: ings,
                                     productName: name.isEmpty
                                         ? 'Scanned Product'
                                         : name,
-                                    userProfile: profile,
+                                    scanSource: 'manual entry',
                                   );
                                   if (ctx.mounted) {
                                     Navigator.pop(ctx);

@@ -1,15 +1,15 @@
 import 'dart:async';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/scan/scanner_overlay_widget.dart';
-import '../../widgets/kyb_loading_widget.dart';
+import '../../widgets/scan/missing_ingredients_sheet.dart';
+import '../../models/ocr_fallback_context.dart';
 import '../../services/api_service.dart';
 import '../../services/openfoodfacts_service.dart';
-import '../../services/user_profile_service.dart';
 
 class BarcodeScannerScreen extends StatefulWidget {
   const BarcodeScannerScreen({super.key});
@@ -53,21 +53,41 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen>
   }
 
   Future<void> _checkPermissionAndStart() async {
-    final status = await Permission.camera.status;
-    if (status.isGranted) {
-      setState(() {
-        _cameraStatus = status;
-        _isCheckingPermission = false;
-      });
-      _startStabilityTimer();
-    } else {
-      final requested = await Permission.camera.request();
-      setState(() {
-        _cameraStatus = requested;
-        _isCheckingPermission = false;
-      });
-      if (requested.isGranted) {
+    if (kIsWeb) {
+      if (mounted) {
+        setState(() {
+          _cameraStatus = PermissionStatus.denied;
+          _isCheckingPermission = false;
+        });
+      }
+      return;
+    }
+    try {
+      final status = await Permission.camera.status;
+      if (status.isGranted) {
+        if (!mounted) return;
+        setState(() {
+          _cameraStatus = status;
+          _isCheckingPermission = false;
+        });
         _startStabilityTimer();
+      } else {
+        final requested = await Permission.camera.request();
+        if (!mounted) return;
+        setState(() {
+          _cameraStatus = requested;
+          _isCheckingPermission = false;
+        });
+        if (requested.isGranted) {
+          _startStabilityTimer();
+        }
+      }
+    } catch (_) {
+      if (mounted) {
+        setState(() {
+          _cameraStatus = PermissionStatus.denied;
+          _isCheckingPermission = false;
+        });
       }
     }
   }
@@ -149,11 +169,9 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen>
     try {
       // Show loading mini-sheet while fetching from OpenFoodFacts
       _showMiniLoadingSheet(barcode);
-      
-      final profile = await UserProfileService().getProfile();
+
       final product = await ApiService.scanBarcode(
         barcode: barcode,
-        userProfile: profile,
       );
       
       if (!mounted) return;
@@ -167,7 +185,15 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen>
       if (!mounted) return;
       Navigator.of(context).pop(); // Close mini sheet
       HapticFeedback.heavyImpact();
-      _showProductNotFoundSheet(barcode);
+      _showMissingIngredientsFallback(barcode: barcode);
+    } on MissingIngredientsException catch (e) {
+      if (!mounted) return;
+      Navigator.of(context).pop(); // Close mini sheet
+      HapticFeedback.heavyImpact();
+      _showMissingIngredientsFallback(
+        barcode: e.barcode,
+        fallbackContext: e.toFallbackContext(),
+      );
     } catch (e) {
       // Basic Error State (network/other API issue)
       if (!mounted) return;
@@ -218,97 +244,33 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen>
     );
   }
 
-  void _showProductNotFoundSheet(String barcode) {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (ctx) => Container(
-        padding: const EdgeInsets.all(AppSpacing.xxl),
-        decoration: BoxDecoration(
-          color: AppColors.card,
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(AppRadius.xl)),
-        ),
-        child: SafeArea(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                padding: const EdgeInsets.all(AppSpacing.xl),
-                decoration: BoxDecoration(
-                  color: AppColors.error.withOpacity(0.1),
-                  shape: BoxShape.circle,
-                ),
-                child: const Icon(Icons.search_off_rounded, color: AppColors.error, size: 40),
-              ),
-              const SizedBox(height: AppSpacing.lg),
-              const Text(
-                'Product not in database yet',
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: AppColors.textPrimary),
-              ),
-              const SizedBox(height: AppSpacing.base),
-              const Text(
-                "We couldn't find this barcode in our global database. You can still scan the ingredients label directly!",
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 15, color: AppColors.textSecondary, height: 1.4),
-              ),
-              const SizedBox(height: AppSpacing.xl),
-              // Options to fallback
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton.icon(
-                  onPressed: () {
-                    Navigator.pop(ctx);
-                    // Open OCR screen
-                    Navigator.of(context).pushReplacementNamed('/ocr'); // assumes routing map has it
-                  },
-                  icon: const Icon(Icons.document_scanner, color: Colors.white),
-                  label: const Text('Scan ingredients label instead', style: TextStyle(color: Colors.white)),
-                  style: ElevatedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(vertical: 16),
-                    backgroundColor: AppColors.primary,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.lg)),
-                  ),
-                ),
-              ),
-              const SizedBox(height: AppSpacing.md),
-              SizedBox(
-                width: double.infinity,
-                child: TextButton(
-                  onPressed: () {
-                    Navigator.pop(ctx);
-                    // Open manual entry or go back
-                    _openManualEntrySheet();
-                  },
-                  style: TextButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(vertical: 16),
-                  ),
-                  child: const Text('Enter barcode manually', style: TextStyle(color: AppColors.primary, fontSize: 16, fontWeight: FontWeight.w600)),
-                ),
-              ),
-              const SizedBox(height: AppSpacing.md),
-              SizedBox(
-                width: double.infinity,
-                child: TextButton(
-                  onPressed: () {
-                    Navigator.pop(ctx);
-                    setState(() => _isProcessing = false);
-                    _scannerController.start();
-                    _startStabilityTimer();
-                  },
-                  child: const Text('Try another product', style: TextStyle(color: AppColors.textHint)),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    ).then((_) {
-      if (!_isProcessing) {
+  void _showMissingIngredientsFallback({
+    required String barcode,
+    OcrFallbackContext? fallbackContext,
+  }) {
+    showMissingIngredientsOcrSheet(
+      context,
+      barcode: barcode,
+      fallbackContext: fallbackContext,
+      replaceCurrentRouteOnOcr: true,
+      onEnterBarcodeManually: _openManualEntrySheet,
+      onTryAnother: () {
+        if (!mounted) return;
+        setState(() => _isProcessing = false);
         _scannerController.start();
         _startStabilityTimer();
-      }
-    });
+      },
+      onClosedWithoutAction: () {
+        if (!mounted) return;
+        if (_isProcessing) {
+          setState(() => _isProcessing = false);
+        }
+        if (!kIsWeb && _cameraStatus.isGranted) {
+          _scannerController.start();
+          _startStabilityTimer();
+        }
+      },
+    );
   }
 
   void _showErrorSheet(String message) {
@@ -606,25 +568,31 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen>
           SizedBox(
             width: double.infinity,
             child: ElevatedButton(
-              onPressed: () async {
-                if (_cameraStatus.isPermanentlyDenied) {
-                  await openAppSettings();
-                } else {
-                  await _checkPermissionAndStart();
-                }
-              },
+              onPressed: kIsWeb
+                  ? _openManualEntrySheet
+                  : () async {
+                      if (_cameraStatus.isPermanentlyDenied) {
+                        await openAppSettings();
+                      } else {
+                        await _checkPermissionAndStart();
+                      }
+                    },
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.primary,
                 padding: const EdgeInsets.symmetric(vertical: 16),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.lg)),
               ),
               child: Text(
-                _cameraStatus.isPermanentlyDenied ? 'Open Settings' : 'Allow Camera Access',
+                kIsWeb
+                    ? 'Enter barcode manually'
+                    : (_cameraStatus.isPermanentlyDenied
+                        ? 'Open Settings'
+                        : 'Allow Camera Access'),
                 style: const TextStyle(fontSize: 16, color: Colors.white, fontWeight: FontWeight.w600),
               ),
             ),
           ),
-          if (_cameraStatus.isPermanentlyDenied)
+          if (!kIsWeb && _cameraStatus.isPermanentlyDenied)
             const Padding(
               padding: EdgeInsets.only(top: 12),
               child: Text(
@@ -636,8 +604,16 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen>
           SizedBox(
             width: double.infinity,
             child: TextButton(
+              onPressed: () =>
+                  Navigator.of(context).pushReplacementNamed('/ocr'),
+              child: const Text('Scan or paste label ingredients instead', style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.w600)),
+            ),
+          ),
+          SizedBox(
+            width: double.infinity,
+            child: TextButton(
               onPressed: () => Navigator.of(context).pop(),
-              child: const Text('Cancel & enter manually instead', style: TextStyle(color: AppColors.textSecondary, fontWeight: FontWeight.w600)),
+              child: const Text('Back', style: TextStyle(color: AppColors.textSecondary, fontWeight: FontWeight.w600)),
             ),
           ),
         ],

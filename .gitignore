@@ -1,4 +1,5 @@
 # Miscellaneous
+tool/.cache/
 *.class
 *.log
 *.pyc

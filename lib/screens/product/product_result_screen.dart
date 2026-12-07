@@ -5,14 +5,19 @@ import '../../theme/app_theme.dart';
 import '../../widgets/health_score_widget.dart';
 import '../../widgets/tag_badge.dart';
 import '../../widgets/info_card.dart';
+import '../../models/analysis_result.dart';
 import '../../models/product_model.dart';
+import '../../models/verdict.dart';
+import '../../services/api_service.dart';
 import '../../services/history_service.dart';
+import '../../services/user_profile_service.dart';
 import '../../widgets/result/nova_score_card.dart';
 import '../../widgets/result/nutri_score_widget.dart';
 import '../../widgets/result/allergen_banner.dart';
 import '../../widgets/result/ingredients_section.dart';
 import '../../widgets/result/nutrition_section.dart';
 import '../../widgets/result/nutrition_table_widget.dart';
+import '../../engine/scorer.dart';
 import '../../models/nutrition_flag.dart';
 
 class ProductResultScreen extends StatefulWidget {
@@ -27,51 +32,73 @@ class ProductResultScreen extends StatefulWidget {
 class _ProductResultScreenState extends State<ProductResultScreen> {
   bool _saved = false;
   bool _saving = false;
+  late ProductModel _displayProduct;
+  bool _hasPersonalData = false;
 
-  ProductModel get product => widget.product;
+  ProductModel get product => _displayProduct;
+
+  @override
+  void initState() {
+    super.initState();
+    _displayProduct = widget.product;
+    _hasPersonalData = widget.product.analysis?.hasPersonalData ?? false;
+    _refreshForCurrentProfile();
+  }
+
+  Future<void> _refreshForCurrentProfile() async {
+    final profile = await UserProfileService().current();
+    final refreshed =
+        await ApiService.reanalyzeWithCurrentProfile(widget.product);
+    if (!mounted) return;
+    setState(() {
+      _displayProduct = refreshed;
+      _hasPersonalData = profile.hasPersonalData;
+    });
+  }
 
   Color get _recommendationColor {
-    switch (product.recommendation.toUpperCase()) {
-      case 'EAT':
+    switch (product.verdict) {
+      case Verdict.safe:
         return AppColors.success;
-      case 'AVOID':
+      case Verdict.avoid:
         return AppColors.error;
-      default:
+      case Verdict.caution:
         return AppColors.warning;
     }
   }
 
   IconData get _recommendationIcon {
-    switch (product.recommendation.toUpperCase()) {
-      case 'EAT':
-        return Icons.check_circle;
-      case 'AVOID':
-        return Icons.cancel;
-      default:
-        return Icons.info;
+    switch (product.verdict) {
+      case Verdict.safe:
+        return Icons.check_circle_rounded;
+      case Verdict.avoid:
+        return Icons.cancel_rounded;
+      case Verdict.caution:
+        return Icons.warning_rounded;
     }
   }
 
   Gradient get _headerGradient {
-    if (product.healthScore >= 70) {
-      return const LinearGradient(
-        colors: [Color(0xFF22C55E), Color(0xFF16A34A)],
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-      );
+    switch (product.verdict) {
+      case Verdict.safe:
+        return const LinearGradient(
+          colors: [Color(0xFF22C55E), Color(0xFF16A34A)],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        );
+      case Verdict.caution:
+        return const LinearGradient(
+          colors: [Color(0xFFF59E0B), Color(0xFFD97706)],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        );
+      case Verdict.avoid:
+        return const LinearGradient(
+          colors: [Color(0xFFEF4444), Color(0xFFDC2626)],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        );
     }
-    if (product.healthScore >= 40) {
-      return const LinearGradient(
-        colors: [Color(0xFFF59E0B), Color(0xFFD97706)],
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-      );
-    }
-    return const LinearGradient(
-      colors: [Color(0xFFEF4444), Color(0xFFDC2626)],
-      begin: Alignment.topLeft,
-      end: Alignment.bottomRight,
-    );
   }
 
   String _generateSummarySentence() {
@@ -354,12 +381,7 @@ class _ProductResultScreenState extends State<ProductResultScreen> {
                               ? TagBadge.veg()
                               : TagBadge.nonVeg(),
                           TagBadge.nutriScore(product.analysis!.nutriScore),
-                          // Determine limit type based on score
-                          TagBadge.recommendation(
-                            product.healthScore >= 70
-                                ? 'EAT'
-                                : (product.healthScore >= 40 ? 'LIMIT' : 'AVOID'),
-                          ),
+                          TagBadge.recommendation(product.verdict.upperLabel),
                         ],
                       ),
                     ),
@@ -378,7 +400,7 @@ class _ProductResultScreenState extends State<ProductResultScreen> {
                     child: Column(
                       children: [
                         const Text(
-                          'Overall Health Score',
+                          'Product Quality',
                           style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.w600,
@@ -387,18 +409,67 @@ class _ProductResultScreenState extends State<ProductResultScreen> {
                         ),
                         const SizedBox(height: AppSpacing.lg),
                         HealthScoreWidget(score: product.healthScore.toDouble(), size: 160),
-                        const SizedBox(height: AppSpacing.sm),
-                        Text(
-                          product.analysis?.verdict ?? product.recommendation,
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
-                            color: _recommendationColor,
-                          ),
-                          textAlign: TextAlign.center,
-                        ),
                         if (product.analysis != null) ...[
-                          if (product.analysis!.ingredients.isEmpty || (product.analysis!.ingredients.length / (product.analysis!.ingredients.length + product.analysis!.unknownIngredients.length)) < 0.3)
+                          const SizedBox(height: 10),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 10, vertical: 4),
+                            decoration: BoxDecoration(
+                              color: (product.analysis!.confidence ==
+                                          ScoreConfidence.high
+                                      ? AppColors.success
+                                      : (product.analysis!.confidence ==
+                                              ScoreConfidence.partial
+                                          ? AppColors.warning
+                                          : AppColors.error))
+                                  .withOpacity(0.12),
+                              borderRadius:
+                                  BorderRadius.circular(AppRadius.full),
+                            ),
+                            child: Text(
+                              product.analysis!.confidenceLabel,
+                              style: TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w700,
+                                color: product.analysis!.confidence ==
+                                        ScoreConfidence.high
+                                    ? AppColors.success
+                                    : (product.analysis!.confidence ==
+                                            ScoreConfidence.partial
+                                        ? AppColors.warning
+                                        : AppColors.error),
+                              ),
+                            ),
+                          ),
+                          if (!product.analysis!.nutritionAvailable)
+                            const Padding(
+                              padding: EdgeInsets.only(top: 6),
+                              child: Text(
+                                'Nutrition values not available for this scan',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w500,
+                                  color: AppColors.textSecondary,
+                                ),
+                                textAlign: TextAlign.center,
+                              ),
+                            ),
+                          if (product.analysis!.breakdown != null) ...[
+                            const SizedBox(height: 12),
+                            _buildScoreBreakdownRow(
+                                product.analysis!.breakdown!),
+                          ],
+                          if (product.analysis!.ingredients.isEmpty ||
+                              ((product.analysis!.ingredients.length +
+                                          product.analysis!.unknownIngredients
+                                              .length) >
+                                      0 &&
+                                  (product.analysis!.ingredients.length /
+                                          (product.analysis!.ingredients
+                                                  .length +
+                                              product.analysis!
+                                                  .unknownIngredients.length)) <
+                                      0.3))
                             const Padding(
                               padding: EdgeInsets.only(top: 4, bottom: 4),
                               child: Text(
@@ -412,13 +483,92 @@ class _ProductResultScreenState extends State<ProductResultScreen> {
                             ),
                           const SizedBox(height: 4),
                           Text(
-                            'Analyzed ${product.analysis!.ingredients.length} of ${product.analysis!.ingredients.length + product.analysis!.unknownIngredients.length} ingredients',
+                            'Ingredients analysed: ${product.analysis!.ingredients.length} of ${product.analysis!.ingredients.length + product.analysis!.unknownIngredients.length}',
                             style: const TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w500,
                               color: AppColors.textHint,
                             ),
                           ),
+                          const SizedBox(height: 4),
+                          Text(
+                            'Source: ${product.analysis!.displayScanSource}',
+                            style: const TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.textSecondary,
+                            ),
+                          ),
+                          if (product.analysis!.displayScanSource ==
+                                  'label photo' &&
+                              product.analysis!.nutritionAvailable)
+                            const Padding(
+                              padding: EdgeInsets.only(top: 2),
+                              child: Text(
+                                'Nutrition values merged from Open Food Facts',
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  color: AppColors.textHint,
+                                ),
+                              ),
+                            ),
+                          if (product.analysis!.isMealEstimate) ...[
+                            const SizedBox(height: 10),
+                            Container(
+                              width: double.infinity,
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 12, vertical: 8),
+                              decoration: BoxDecoration(
+                                color: Colors.deepOrange.withValues(alpha: 0.08),
+                                borderRadius:
+                                    BorderRadius.circular(AppRadius.sm),
+                                border: Border.all(
+                                  color:
+                                      Colors.deepOrange.withValues(alpha: 0.25),
+                                ),
+                              ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  const Row(
+                                    children: [
+                                      Icon(Icons.restaurant_menu_rounded,
+                                          size: 16, color: Colors.deepOrange),
+                                      SizedBox(width: 6),
+                                      Expanded(
+                                        child: Text(
+                                          'Meal estimate from a reference recipe, not a measured value',
+                                          style: TextStyle(
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w700,
+                                            color: Colors.deepOrange,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  if (product.analysis!.mealSource.isNotEmpty ||
+                                      product.analysis!.mealPortionG != null) ...[
+                                    const SizedBox(height: 4),
+                                    Text(
+                                      [
+                                        if (product.analysis!.mealPortionG !=
+                                            null)
+                                          'Typical portion: ~${product.analysis!.mealPortionG} g (values per 100 g)',
+                                        if (product
+                                            .analysis!.mealSource.isNotEmpty)
+                                          'Ref: ${product.analysis!.mealSource}',
+                                      ].join(' • '),
+                                      style: const TextStyle(
+                                        fontSize: 11,
+                                        color: AppColors.textSecondary,
+                                      ),
+                                    ),
+                                  ],
+                                ],
+                              ),
+                            ),
+                          ],
                         ],
                       ],
                     ),
@@ -449,6 +599,10 @@ class _ProductResultScreenState extends State<ProductResultScreen> {
                     const SizedBox(height: AppSpacing.md),
                   ],
 
+                  // 3c. PERSONAL VERDICT OR SETUP BANNER
+                  _buildPersonalSection(),
+                  const SizedBox(height: AppSpacing.md),
+
                   if (product.analysis != null) ...[
                     // 4. ALLERGEN BANNER (only if not empty)
                     if (product.analysis!.allergens.isNotEmpty) ...[
@@ -460,6 +614,11 @@ class _ProductResultScreenState extends State<ProductResultScreen> {
                     NovaScoreCard(novaScore: product.analysis!.novaScore),
                     const SizedBox(height: AppSpacing.md),
                     NutriScoreWidget(score: product.analysis!.nutriScore),
+                    if (product.analysis!.offData != null &&
+                        product.analysis!.offData!.isNotEmpty) ...[
+                      const SizedBox(height: AppSpacing.md),
+                      _buildOffCrossCheckCard(product.analysis!.offData!),
+                    ],
                     const SizedBox(height: AppSpacing.xl),
 
                     // 6. NUTRITION TABLE (New Widget)
@@ -581,6 +740,356 @@ class _ProductResultScreenState extends State<ProductResultScreen> {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildPersonalSection() {
+    final verdictColor = _recommendationColor;
+    final reasons = product.verdictReasons;
+    final hasEstimatedProxy = _hasPersonalData &&
+        (product.analysis?.personalWarnings
+                .any((w) => w.estimatedFromIngredients) ??
+            false);
+
+    return Column(
+      children: [
+        // Verdict card: labelled "Personal Verdict" when hasPersonalData, "General" otherwise
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(AppSpacing.lg),
+          decoration: BoxDecoration(
+            color: verdictColor.withOpacity(0.08),
+            borderRadius: BorderRadius.circular(AppRadius.base),
+            border: Border.all(color: verdictColor.withOpacity(0.35)),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Text(
+                    _hasPersonalData ? 'Personal Verdict' : 'General',
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.textSecondary,
+                      letterSpacing: 0.3,
+                    ),
+                  ),
+                  const Spacer(),
+                  if (product.analysis != null)
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 8, vertical: 3),
+                      decoration: BoxDecoration(
+                        color: (product.analysis!.nutritionAvailable
+                                ? AppColors.success
+                                : AppColors.warning)
+                            .withOpacity(0.15),
+                        borderRadius: BorderRadius.circular(AppRadius.full),
+                      ),
+                      child: Text(
+                        product.analysis!.confidenceLabel,
+                        style: TextStyle(
+                          fontSize: 10,
+                          fontWeight: FontWeight.w700,
+                          color: product.analysis!.nutritionAvailable
+                              ? AppColors.success
+                              : AppColors.warning,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              // Large coloured Verdict badge (Safe / Caution / Avoid)
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+                decoration: BoxDecoration(
+                  color: verdictColor,
+                  borderRadius: BorderRadius.circular(AppRadius.full),
+                  boxShadow: [
+                    BoxShadow(
+                      color: verdictColor.withOpacity(0.28),
+                      blurRadius: 10,
+                      offset: const Offset(0, 3),
+                    ),
+                  ],
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(_recommendationIcon, color: Colors.white, size: 22),
+                    const SizedBox(width: 8),
+                    Text(
+                      product.verdict.label,
+                      style: const TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.w800,
+                        color: Colors.white,
+                        letterSpacing: 0.3,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              if (reasons.isNotEmpty) ...[
+                const SizedBox(height: 12),
+                ...reasons.map(
+                  (r) => Padding(
+                    padding: const EdgeInsets.only(bottom: 6),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Icon(
+                          Icons.circle,
+                          size: 6,
+                          color: verdictColor,
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                r,
+                                style: const TextStyle(
+                                  fontSize: 13,
+                                  color: AppColors.textPrimary,
+                                  height: 1.4,
+                                ),
+                              ),
+                              if (hasEstimatedProxy &&
+                                  r.toLowerCase().contains(
+                                      'estimated from ingredients'))
+                                Padding(
+                                  padding: const EdgeInsets.only(top: 3),
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 6, vertical: 2),
+                                    decoration: BoxDecoration(
+                                      color:
+                                          AppColors.warning.withOpacity(0.12),
+                                      borderRadius: BorderRadius.circular(4),
+                                    ),
+                                    child: const Text(
+                                      'estimated from ingredients',
+                                      style: TextStyle(
+                                        fontSize: 10,
+                                        fontWeight: FontWeight.w600,
+                                        color: AppColors.warning,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+        if (!_hasPersonalData) ...[
+          const SizedBox(height: AppSpacing.md),
+          GestureDetector(
+            onTap: () => Navigator.of(context)
+                .pushNamed('/onboarding')
+                .then((_) => _refreshForCurrentProfile()),
+            child: Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(AppSpacing.base),
+              decoration: BoxDecoration(
+                color: AppColors.primary.withOpacity(0.06),
+                borderRadius: BorderRadius.circular(AppRadius.base),
+                border: Border.all(color: AppColors.primary.withOpacity(0.2)),
+              ),
+              child: const Row(
+                children: [
+                  Icon(Icons.person_add_alt_1_rounded,
+                      color: AppColors.primary, size: 22),
+                  SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Add conditions or allergies for a personal verdict',
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.primary,
+                          ),
+                        ),
+                        SizedBox(height: 2),
+                        Text(
+                          'Set up your profile for a personal verdict',
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Icon(Icons.chevron_right_rounded,
+                      color: AppColors.primary, size: 20),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _buildOffCrossCheckCard(OffCrossCheck off) {
+    final parts = <String>[
+      if (off.novaGroup != null) 'NOVA ${off.novaGroup}',
+      if (off.nutriScoreGrade != null && off.nutriScoreGrade!.isNotEmpty)
+        'Nutri-Score ${off.nutriScoreGrade!.toUpperCase()}',
+    ];
+    final cleanTags = (List<String> tags) => tags
+        .map((t) => t.contains(':') ? t.split(':').last : t)
+        .map((t) => t.replaceAll('-', ' '))
+        .where((t) => t.isNotEmpty)
+        .toList();
+
+    final additives = cleanTags(off.additivesTags);
+    final allergens = cleanTags(off.allergensTags);
+    final analysisTags = cleanTags(off.ingredientsAnalysisTags);
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(AppSpacing.base),
+      decoration: BoxDecoration(
+        color: AppColors.card,
+        borderRadius: BorderRadius.circular(AppRadius.base),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                decoration: BoxDecoration(
+                  color: AppColors.primary.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(AppRadius.full),
+                ),
+                child: const Text(
+                  'OFF data',
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.primary,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              const Expanded(
+                child: Text(
+                  'Cross-check only (does not alter score)',
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.textHint,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          if (parts.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Text(
+              parts.join(' • '),
+              style: const TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                color: AppColors.textPrimary,
+              ),
+            ),
+          ],
+          if (additives.isNotEmpty) ...[
+            const SizedBox(height: 6),
+            Text(
+              'Additives tags: ${additives.join(', ')}',
+              style: const TextStyle(
+                fontSize: 12,
+                color: AppColors.textSecondary,
+              ),
+            ),
+          ],
+          if (allergens.isNotEmpty) ...[
+            const SizedBox(height: 4),
+            Text(
+              'Allergens tags: ${allergens.join(', ')}',
+              style: const TextStyle(
+                fontSize: 12,
+                color: AppColors.textSecondary,
+              ),
+            ),
+          ],
+          if (analysisTags.isNotEmpty) ...[
+            const SizedBox(height: 4),
+            Text(
+              'Analysis tags: ${analysisTags.join(', ')}',
+              style: const TextStyle(
+                fontSize: 12,
+                color: AppColors.textSecondary,
+              ),
+            ),
+          ],
+          const SizedBox(height: 6),
+          const Text(
+            'Source: Open Food Facts (ODbL)',
+            style: TextStyle(
+              fontSize: 10,
+              color: AppColors.textHint,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildScoreBreakdownRow(dynamic breakdown) {
+    final nutritionText =
+        breakdown.nutrition != null ? '${breakdown.nutrition}/60' : 'N/A';
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      alignment: WrapAlignment.center,
+      children: [
+        _buildBreakdownChip('Nutrition', nutritionText),
+        _buildBreakdownChip('Additives', '${breakdown.additives}/25'),
+        _buildBreakdownChip('Processing', '${breakdown.processing}/15'),
+      ],
+    );
+  }
+
+  Widget _buildBreakdownChip(String label, String value) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      decoration: BoxDecoration(
+        color: AppColors.background,
+        borderRadius: BorderRadius.circular(AppRadius.sm),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: Text(
+        '$label: $value',
+        style: const TextStyle(
+          fontSize: 12,
+          fontWeight: FontWeight.w600,
+          color: AppColors.textPrimary,
+        ),
       ),
     );
   }

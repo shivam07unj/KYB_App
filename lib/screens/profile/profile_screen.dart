@@ -45,7 +45,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Future<void> _signOut() async {
     setState(() => _isSigningOut = true);
     try {
-      _profileService.clearCache();
       await _auth.logoutUser();
       if (mounted) {
         Navigator.of(context).pushReplacementNamed('/login');
@@ -93,9 +92,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             ),
                           ),
                           const Spacer(),
-                          if (_auth.isLoggedIn)
-                            GestureDetector(
-                              onTap: _editProfile,
+                          GestureDetector(
+                            onTap: _editProfile,
                               child: Container(
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 16, vertical: 8),

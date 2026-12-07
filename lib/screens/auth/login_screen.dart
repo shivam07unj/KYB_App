@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../services/auth_service.dart';
+import '../../services/user_profile_service.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/glass_container.dart';
 
@@ -60,8 +61,11 @@ class _LoginScreenState extends State<LoginScreen>
 
     try {
       await _auth.loginUser(email: email, password: password);
+      final hasProfile = await UserProfileService().hasProfile();
       if (mounted) {
-        Navigator.of(context).pushReplacementNamed('/main');
+        Navigator.of(context).pushReplacementNamed(
+          hasProfile ? '/main' : '/onboarding',
+        );
       }
     } on AuthException catch (e) {
       _showError(e.message);

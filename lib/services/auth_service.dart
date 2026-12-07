@@ -1,4 +1,5 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'user_profile_service.dart';
 
 /// AuthService
 /// ───────────
@@ -52,6 +53,7 @@ class AuthService {
         statusCode: '500',
       );
     }
+    await UserProfileService().clearAll();
     return response.user!;
   }
 
@@ -75,11 +77,13 @@ class AuthService {
         statusCode: '400',
       );
     }
+    await UserProfileService().clearAll();
     return response.user!;
   }
 
   // ── Logout ────────────────────────────────────────────────────
   Future<void> logoutUser() async {
+    await UserProfileService().clearAll();
     await _client.auth.signOut();
   }
 

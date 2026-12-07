@@ -155,7 +155,11 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     try {
       await UserProfileService().saveProfile(profile);
       if (mounted) {
-        Navigator.of(context).pushReplacementNamed('/main');
+        if (Navigator.of(context).canPop()) {
+          Navigator.of(context).pop(true);
+        } else {
+          Navigator.of(context).pushReplacementNamed('/main');
+        }
       }
     } catch (e, stack) {
       debugPrint('SAVE PROFILE ERROR: $e\n$stack');

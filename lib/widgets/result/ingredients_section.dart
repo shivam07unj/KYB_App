@@ -24,9 +24,9 @@ class IngredientsSection extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 2),
-        const Text(
-          'Full list from product label',
-          style: TextStyle(
+        Text(
+          'Ingredients analysed: ${analysisResult.ingredients.length} of ${analysisResult.ingredients.length + analysisResult.unknownIngredients.length}',
+          style: const TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w500,
             color: AppColors.textHint,
@@ -64,29 +64,73 @@ class IngredientsSection extends StatelessWidget {
         // ── PART C: Unidentified ──
         if (analysisResult.unknownIngredients.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.xl),
-          const Text(
-            'Not in our database yet',
-            style: TextStyle(
+          Text(
+            'Unknown ingredients (${analysisResult.unknownIngredients.length})',
+            style: const TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w700,
               color: AppColors.textPrimary,
             ),
           ),
           const SizedBox(height: 8),
-          Text(
-            analysisResult.unknownIngredients.join(', '),
-            style: TextStyle(
-              fontSize: 14,
-              fontStyle: FontStyle.italic,
-              color: AppColors.textSecondary.withOpacity(0.8),
-              height: 1.5,
-            ),
-          ),
-          const SizedBox(height: 8),
+          ...analysisResult.unknownIngredients.map((unknown) {
+            final offNote = analysisResult.offData?.noteForToken(unknown);
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 6),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    '• $unknown',
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontStyle: FontStyle.italic,
+                      color: AppColors.textSecondary.withValues(alpha: 0.9),
+                    ),
+                  ),
+                  if (offNote != null)
+                    Padding(
+                      padding: const EdgeInsets.only(left: 14, top: 2),
+                      child: Row(
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 6, vertical: 2),
+                            decoration: BoxDecoration(
+                              color: AppColors.primary.withValues(alpha: 0.1),
+                              borderRadius: BorderRadius.circular(4),
+                            ),
+                            child: const Text(
+                              'OFF data',
+                              style: TextStyle(
+                                fontSize: 10,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.primary,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 6),
+                          Expanded(
+                            child: Text(
+                              offNote.note,
+                              style: const TextStyle(
+                                fontSize: 12,
+                                color: AppColors.textSecondary,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                ],
+              ),
+            );
+          }),
+          const SizedBox(height: 4),
           const Text(
-            "We're continuously expanding our ingredient database.",
+            'Ingredients not matched in our local database are listed above.',
             style: TextStyle(
-              fontSize: 13,
+              fontSize: 12,
               color: AppColors.textHint,
             ),
           ),

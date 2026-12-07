@@ -41,12 +41,10 @@ class DietClassifier {
     for (final ing in ingredients) {
       final nameLower = ing.name.toLowerCase();
       final aliasLower = ing.aliases.map((a) => a.toLowerCase()).toList();
-      final effectsLower = ing.effects.map((e) => e.toLowerCase()).toList();
 
       for (final kw in indicators) {
         if (nameLower.contains(kw) ||
-            aliasLower.any((a) => a.contains(kw)) ||
-            effectsLower.any((e) => e.contains(kw))) {
+            aliasLower.any((a) => a.contains(kw))) {
           return true;
         }
       }

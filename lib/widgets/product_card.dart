@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 import '../models/product_model.dart';
+import '../models/verdict.dart';
 
 class ProductCard extends StatelessWidget {
   final ProductModel product;
@@ -15,12 +16,12 @@ class ProductCard extends StatelessWidget {
   });
 
   Color _getRecommendationColor() {
-    switch (product.recommendation.toUpperCase()) {
-      case 'EAT':
+    switch (product.verdict) {
+      case Verdict.safe:
         return AppColors.success;
-      case 'AVOID':
+      case Verdict.avoid:
         return AppColors.error;
-      default:
+      case Verdict.caution:
         return AppColors.warning;
     }
   }
@@ -174,7 +175,7 @@ class ProductCard extends StatelessWidget {
                           BorderRadius.circular(AppRadius.full),
                     ),
                     child: Text(
-                      product.recommendation,
+                      product.verdict.label,
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
@@ -292,7 +293,7 @@ class ProductCard extends StatelessWidget {
                             BorderRadius.circular(AppRadius.full),
                       ),
                       child: Text(
-                        product.recommendation,
+                        product.verdict.label,
                         style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w600,

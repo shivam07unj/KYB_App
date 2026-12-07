@@ -11,14 +11,17 @@ import 'screens/main_shell.dart';
 import 'screens/product/product_result_screen.dart';
 import 'screens/search/search_screen.dart';
 import 'screens/scan/ocr_scanner_screen.dart';
+import 'models/ocr_fallback_context.dart';
 import 'models/product_model.dart';
 import 'data/db_loader.dart';
+import 'data/dish_db.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Load the JSON ingredient DB (723 entries) into memory before runApp
+  // Load the extended JSON ingredient DB and reference dish DB into memory
   await IngredientDB().init();
+  await DishDB().init();
 
   // Initialize Supabase
   await Supabase.initialize(
@@ -73,7 +76,11 @@ class KYBApp extends StatelessWidget {
           case '/search':
             return _buildRoute(const SearchScreen(), settings);
           case '/ocr':
-            return _buildRoute(const OcrScannerScreen(), settings);
+            final fallback = settings.arguments as OcrFallbackContext?;
+            return _buildRoute(
+              OcrScannerScreen(fallbackContext: fallback),
+              settings,
+            );
           default:
             return _buildRoute(const SplashScreen(), settings);
         }
